@@ -20,6 +20,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void Defeated() // 전투 종료 확인
     {
+        if (king!=null && king.hp<=0) // 왕 처치 확인
+        {
+            Victory(); // 즉시 지역 종료
+            return; // 부하 보상 제외
+        }
         foreach (var m in mobs) // 쓰러진 적 확인
         {
             if (m.hp<=0 && wave<3) // 일반전 처치 확인

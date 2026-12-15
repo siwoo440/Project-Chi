@@ -1,0 +1,27 @@
+using System; // 기본 자료형
+using System.Collections.Generic; // 목록과 사전
+using UnityEngine; // 게임 엔진 기능
+using UnityEngine.InputSystem; // 키보드와 마우스
+using static UnityEngine.Mathf; // 수치 계산
+using Rng = UnityEngine.Random; // 무작위 추첨
+
+public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
+{
+    bool cleared; // 지역 완료 여부
+    void Victory() // 보스 처치 처리
+    {
+        if (cleared) // 중복 지급 검사
+        {
+            return; // 보상 중복 차단
+        }
+        cleared = true; // 완료 상태 저장
+        mobs.Clear(); // 잔여 소환수 제거
+        king = target = null; // 대상 정리
+        Loot(7); // 왕의 골드와 재료 한 번 지급
+        gems += 3; // 보석 보상
+        Make(Pick(),Max(2,Tier()),Queue); // 희귀 이상 장비
+        tokens++; // 해금 재료
+        SaveMeta(); // 영구 성장 기록
+        mode = "win"; // 지역 완료 화면
+    }
+}

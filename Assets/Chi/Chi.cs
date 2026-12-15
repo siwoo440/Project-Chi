@@ -58,6 +58,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         species ??= JsonUtility.FromJson<Bestiary>(Resources.Load<TextAsset>("Forest").text).entries; // 적 능력 읽기
         poison = trap = 0; // 상태 해제
         mobs.Clear(); // 기존 적 정리
+        cleared = false; // 지역 보상 초기화
         king = null; // 보스 초기화
         summon = slam = 0; // 패턴 초기화
         phaseTwo = false; // 첫 단계 복원
@@ -84,6 +85,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Waves(dt); // 적 등장
         Skills(dt); // 기술 입력
         Fight(dt); // 자동 공격
+        if (cleared) // 승리 확인
+        {
+            return; // 사망과 중복 처리 방지
+        }
         invincible -= dt; // 피격 보호 종료 검사
         Ailment(dt); // 지속 피해
         Advance(dt); // 적 접근
