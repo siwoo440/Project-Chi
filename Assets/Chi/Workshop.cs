@@ -115,7 +115,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Text(new Rect(r.x+142,r.y+10,235,32),(i+1)+"   "+Shop(i),21,Gold); // 시설명
             string price = i==0 ? "8 G   ·   철 "+iron : i==1 ? "12 G   ·   가루 "+dust : "15 G   ·   강화석 "+stones; // 비용과 보유 재료
             Text(new Rect(r.x+142,r.y+44,235,26),price,16,Cream); // 재화 표시
-            Text(new Rect(r.x+142,r.y+86,235,36),it==null ? "장비 넣기" : it.remaining.ToString("0.0")+"초",17,Cream); // 상태 안내
+            Text(new Rect(r.x+142,r.y+86,235,36),it==null ? "장비 넣기" : it.remaining>0 ? it.remaining.ToString("0.0")+"초" : "완료 · 끌어서 회수",17,Cream); // 상태 안내
+            if (it!=null && it.remaining<=0 && it!=hand) // 완료품 확인
+            {
+                Panel(new Rect(r.x+42,r.y+50,66,66),Gold); // 결과물 받침
+                Pic("gear"+it.type,new Rect(r.x+46,r.y+54,58,58)); // 회수 장비 표시
+            }
         }
     }
 }

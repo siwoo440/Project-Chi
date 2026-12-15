@@ -10,7 +10,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     Item hand; // 잡은 장비
     Rect Bounds(Item it) // 선택 영역
     {
-        return it.slot==Belt ? OnBelt(it) : Slot(it.slot); // 레일 위치
+        return it.slot>=18 ? Station(it.slot-18) : it.slot==Belt ? OnBelt(it) : Slot(it.slot); // 레일 위치
     }
     void Release(Item it,Vector2 p) // 드롭 처리
     {
@@ -53,7 +53,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         float best = float.MaxValue; // 가장 짧은 거리
         foreach (var it in items) // 선택 가능한 장비 검색
         {
-            if (it.slot==Queue || it.slot>=18 || it.remaining>0) // 작업 중 장비 제외
+            if (it.slot==Queue || it.remaining>0) // 작업 중 장비 제외
             {
                 continue; // 다음 장비
             }
@@ -75,6 +75,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Release(hand,p); // 이동 판정
             hand = null; // 보호 종료
             e.Use(); // 드롭 입력 완료
+        }
+        if (hover!=null && hand==null) // 장비 정보 확인
+        {
+            Tooltip(hover,p); // 가공 결과 안내
         }
         if (hand!=null) // 드래그 중 확인
         {
