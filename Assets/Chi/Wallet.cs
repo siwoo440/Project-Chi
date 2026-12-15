@@ -21,6 +21,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void Wallet() // 시작 재화 지급
     {
         rules = JsonUtility.FromJson<Rules>(Resources.Load<TextAsset>("Balance").text); // 수치표 읽기
+        Pool(); // 기본 무기 목록 구성
         gold = rules.gold; // 시작 금액
         gems = rules.gems; // 보석 지급
         iron = rules.iron; // 철 지급
@@ -34,6 +35,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Tell("보석이 부족합니다"); // 비용 부족 안내
             return; // 결제 차단
         }
+        Tell("장비 번호 "+Pick()+"  ·  등급 "+Tier()); // 추첨 확인
         gems--; // 비용 지불
     }
     void WalletView() // 자원 표시
