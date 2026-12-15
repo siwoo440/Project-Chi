@@ -1,0 +1,125 @@
+using System; // 기본 자료형
+using System.Collections.Generic; // 목록과 사전
+using UnityEngine; // 게임 엔진 기능
+using UnityEngine.InputSystem; // 키보드와 마우스
+using static UnityEngine.Mathf; // 수치 계산
+using Rng = UnityEngine.Random; // 무작위 추첨
+
+public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
+{
+    const int Width = 1280, Height = 720; // 기준 화면 크기
+    float clock; // 플레이 시간
+    Font korean; // 한글 글꼴
+    GUIStyle label; // 글자 표시 방식
+    readonly Dictionary<string,Texture2D> art = new Dictionary<string,Texture2D>(); // 그림 보관함
+    static readonly Color Gold = new Color32(255,211,112,255), Ink = new Color32(23,17,34,250), Cream = new Color32(255,244,217,255); // 기본 색상
+    string mode = "play"; // 현재 화면
+    string note = ""; // 임시 안내 문구
+    float notice; // 안내 남은 시간
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] // 씬 로드 후 시작
+    static void Boot() // 게임 자동 연결
+    {
+        new GameObject("룰렛 대장간").AddComponent<Chi>(); // 게임 객체 생성
+    }
+
+    void Awake() // 첫 화면 준비
+    {
+        Application.targetFrameRate = 60; // 초당 목표 화면 수
+        korean = Font.CreateDynamicFontFromOSFont(new string[] { "Malgun Gothic", "맑은 고딕", "Arial" }, 22); // 윈도우 한글 글꼴 선택
+        Camera.main.orthographic = true; // 원근 없는 카메라
+        Camera.main.backgroundColor = Color.black; // 화면 밖 여백
+        ResetRun(); // 플레이 데이터 준비
+    }
+
+    void ResetRun() // 새 도전 준비
+    {
+        clock = 0; // 시간 초기화
+        notice = 0; // 안내 초기화
+    }
+
+    void Update() // 한 프레임 진행
+    {
+        if (mode != "play") // 플레이 여부 검사
+        {
+            return; // 정지 상태 유지
+        }
+        float dt = Time.deltaTime; // 경과 시간
+        clock += dt; // 진행 시간 누적
+        notice -= dt; // 안내 시간 차감
+    }
+
+    void Tell(string message) // 짧은 알림
+    {
+        note = message; // 안내 저장
+        notice = 2; // 표시 시간 지정
+    }
+
+    void Box(Rect r, Color c) // 색상 영역 표시
+    {
+        GUI.color = c; // 색상 적용
+        GUI.DrawTexture(r,Texture2D.whiteTexture); // 사각형 그리기
+        GUI.color = Color.white; // 색상 복원
+    }
+
+    void Panel(Rect r, Color rim) // 금속 테두리 표시
+    {
+        Box(r,Ink); // 외곽 그림자
+        Box(new Rect(r.x+2,r.y+2,r.width-4,r.height-5),rim); // 테두리
+        Box(new Rect(r.x+4,r.y+4,r.width-8,r.height-9),new Color32(45,31,46,255)); // 안쪽 바탕
+        Box(new Rect(r.x+6,r.y+5,r.width-12,2),new Color32(113,76,61,255)); // 윗면 반사광
+    }
+
+    void Text(Rect r,string s,int size,Color c) // 가운데 한글 표시
+    {
+        label.fontSize = size; // 글자 크기
+        label.normal.textColor = Color.black; // 그림자 색
+        GUI.Label(new Rect(r.x+1,r.y+2,r.width,r.height),s,label); // 글자 그림자
+        label.normal.textColor = c; // 글자 색
+        GUI.Label(r,s,label); // 본문
+    }
+
+    bool Button(Rect r,string s,int size=18) // 마우스 버튼
+    {
+        bool hover = r.Contains(Event.current.mousePosition); // 마우스 위치 확인
+        Panel(r,hover ? Cream : Gold); // 강조 표시
+        Text(r,s,size,hover ? Gold : Cream); // 버튼 이름
+        return GUI.Button(r,GUIContent.none,GUIStyle.none); // 선택 여부 반환
+    }
+
+    void Pic(string key,Rect r,float x=0,float y=0,float w=1,float h=1) // 그림 영역 표시
+    {
+        if (!art.TryGetValue(key,out var tex)) // 첫 사용 검사
+        {
+            tex = Resources.Load<Texture2D>(key); // 그림 읽기
+            if (tex == null) // 파일 누락 확인
+            {
+                return; // 표시 생략
+            }
+            tex.filterMode = FilterMode.Point; // 픽셀 경계 보존
+            art.Add(key,tex); // 그림 재사용
+        }
+        GUI.DrawTextureWithTexCoords(r,tex,new Rect(x,y,w,h)); // 선택 영역 그리기
+    }
+
+    void OnGUI() // 기준 해상도 화면 구성
+    {
+        float scale = Min(Screen.width/1280f,Screen.height/720f); // 화면 맞춤 비율
+        GUI.matrix = Matrix4x4.TRS(new Vector3(Round((Screen.width-Width*scale)/2),Round((Screen.height-Height*scale)/2),0),Quaternion.identity,Vector3.one*scale); // 화면 중앙 정렬
+        GUI.BeginGroup(new Rect(0,0,Width,Height)); // 게임 표시 범위
+        label ??= new GUIStyle(GUI.skin.label) { font = korean, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold }; // 기본 한글 모양
+        Box(new Rect(0,0,Width,Height),Ink); // 배경 초기화
+        PlayView(); // 전투 화면
+        if (notice > 0) // 알림 확인
+        {
+            Panel(new Rect(340,15,600,42),Gold); // 알림 바탕
+            Text(new Rect(340,15,600,42),note,17,Cream); // 안내 문구
+        }
+        GUI.EndGroup(); // 화면 범위 종료
+    }
+
+    void PlayView() // 게임 화면 그리기
+    {
+        Text(new Rect(0,300,1280,120),"룰렛 대장간",50,Gold); // 게임 이름
+    }
+}
