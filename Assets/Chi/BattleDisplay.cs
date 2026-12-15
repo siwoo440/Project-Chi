@@ -44,9 +44,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         page.Label("gold",gold+" G"); // 소지 골드
         page.Label("gems","◆   보석 "+gems); // 보석 수
         page.Label("queue","레일  "+CountSlot(Belt)+" / 10      대기  "+CountSlot(Queue)); // 운송 현황
-        page.Show("alert",notice>0); // 알림 확인
-        page.Label("note",note); // 알림 내용
-        page.Show("wave",notice<=0 && king==null); // 현재 구간 표시
+        bool overFurnace = hand!=null && Bin.Contains(pointer); // 실제 폐기 범위에 든 장비 확인
+        page.Show("alert",overFurnace || notice>0); // 폐기 전 안내와 전투 알림
+        page.Label("note",overFurnace ? "용광로에 놓으면 장비가 사라집니다  ·  우클릭으로 취소" : note); // 놓기 전 경고
+        page.Show("wave",!overFurnace && notice<=0 && king==null); // 알림이 없을 때 구간 표시
         string title = wave<3 ? "왕국 외곽 숲    "+(wave+1)+" / 3     처치 "+kills+" / 29" : "고블린 왕 등장까지 "+CeilToInt(Max(0,spawnTime))+"초"; // 구간 제목
         page.Label("stage",cleared ? "왕국 외곽 숲   ·   자유 정비" : title); // 완료 안내
         page.Show("boss",king!=null); // 보스 체력 표시
@@ -143,7 +144,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         page.Show("hand",hand!=null); // 드래그 그림
         if (hand!=null) // 잡은 장비 유무
         {
-            page["hand"].image.color = Rim(hand.tier); // 선택 장비의 불투명 등급 테두리
+            page["hand"].image.color = overFurnace ? Color.red : Rim(hand.tier); // 용광로 위에서만 빨간 테두리 표시
             page["handIcon"].image.texture = page.equipment[hand.type]; // 원본 장비 그림
             page["handIcon"].image.color = Color.white; // 그림의 본래 색과 밝기 유지
             page.Shift("hand",pointer.x-30,pointer.y-30); // 마우스 따라가기

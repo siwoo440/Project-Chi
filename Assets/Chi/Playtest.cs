@@ -284,8 +284,17 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         hand = At(Belt); // 직접 폐기할 장비
         var removed = hand; // 폐기 대상 보관
         int beforeLoss = lost; // 기존 폐기 횟수
-        EndDrag(Bin.center); // 폐기구 안에 놓기
+        Check(page["bin"].image.texture!=null && page["bin"].image.texture.name=="DisposalFurnace","용광로 그림 연결"); // 실제 씬의 그림 확인
+        pointer = new Vector2(Bin.center.x,Bin.yMin+12); // 용광로 입구에 장비 올리기
+        yield return Shot("furnace"); // 폐기 직전 안내 화면
+        Check(page["note"].text.text.Contains("용광로") && page["hand"].image.color==Color.red && lost==beforeLoss,"폐기 전 경고"); // 놓기 전 장비 보존
+        EndDrag(); // 용광로 위에서 선택 취소
+        yield return Ready(); // 알림 복구 대기
+        Check(items.Contains(removed) && lost==beforeLoss && !page["note"].text.text.Contains("용광로"),"용광로 위 취소"); // 장비와 기존 알림 복구
+        hand = removed; // 같은 장비 재선택
+        EndDrag(Bin.center); // 용광로 안에 놓기
         Check(!items.Contains(removed) && lost==beforeLoss+1,"직접 폐기"); // 선택한 장비 한 개만 제거
+        Debug.Log("CHI_FURNACE_OK"); // 용광로 그림과 폐기 동작 확인
         Press("pause","pause"); // 정지 버튼
         yield return Shot("pause"); // 메뉴 촬영
         Press("play","play"); // 계속하기 버튼
