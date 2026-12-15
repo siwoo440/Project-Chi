@@ -7,6 +7,10 @@ using Rng = UnityEngine.Random; // 무작위 추첨
 
 public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
 {
+    bool Magic(int flag) // 착용 효과 확인
+    {
+        return items.Exists(it=>it.slot>=12 && it.slot<18 && (it.magic&flag)!=0); // 장착 위치만 계산
+    }
     Mob target; // 공격 대기 대상
     float nextHit,windup; // 공격 주기와 준비 시간
     int pending; // 시작 시점의 피해
@@ -42,12 +46,16 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             return; // 적 접근 대기
         }
-        pending = Damage(Power,target.armor); // 공격 시점 피해 계산
+        pending = Damage(Power*(Magic(2) ? 1.2f : 1),target.armor)+(Magic(1) ? 4 : 0); // 옵션 적용
+        if (Magic(2)) // 피의 계약 확인
+        {
+            hp = Max(1,hp-1); // 체력 소모
+        } // 공격 시점 피해 계산
         if (Rng.value < 0.05f) // 치명타 확률 검사
         {
             pending = FloorToInt(pending*1.5f); // 치명타 피해
         }
-        nextHit = Interval; // 다음 공격 시각
+        nextHit = Interval/(Magic(4) ? 0.85f : 1); // 다음 공격 시각
         windup = 0.14f; // 타격 준비
         swing = 0.34f; // 공격 그림 재생
     }

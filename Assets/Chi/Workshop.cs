@@ -30,6 +30,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Tell("이 장비는 가공할 수 없습니다"); // 대상 안내
             return; // 투입 차단
         }
+        if (i==1 && it.magic==7) // 모든 효과 보유 검사
+        {
+            Tell("추가할 수 있는 효과가 없습니다"); // 중복 안내
+            return; // 결제 차단
+        }
         gold -= cost; // 가공비 차감
         iron -= i==0 ? 1 : 0; // 철 차감
         dust -= i==1 ? 1 : 0; // 가루 차감
@@ -62,6 +67,16 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void Finish(Item it,int i) // 시설 결과 처리
     {
+        if (i==1) // 마법부여
+        {
+            int total = ((it.magic&1)==0 ? 65 : 0)+((it.magic&2)==0 ? 25 : 0)+((it.magic&4)==0 ? 10 : 0); // 남은 가중치
+            int roll = Rng.Range(0,total); // 가중 추첨
+            int good = (it.magic&1)==0 ? 65 : 0; // 화염 가중치
+            int effect = roll<good ? 1 : roll<good+((it.magic&2)==0 ? 25 : 0) ? 2 : 4; // 중복 없는 효과
+            it.magic |= effect; // 효과 저장
+            Tell(effect==1 ? "화염 피해 +4" : effect==2 ? "피의 계약 · 공격 +20% · 타격 시 체력 -1" : "둔화 저주 · 공속 -15%"); // 효과 안내
+            return; // 부여 완료
+        }
         if (i==0) // 기본 가공
         {
             int delta = Rng.value < 0.85f ? (it.type<20 ? 2 : 1) : -1; // 성공과 실패 수치
