@@ -31,6 +31,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void Roll() // 장비 뽑기 요청
     {
+        if (CountSlot(Belt)>=10) // 잡은 장비 포함 검사
+        {
+            Tell("레일이 가득 찼습니다"); // 포화 안내
+            return; // 보석 차감 방지
+        }
         if (gems < 1 || mode != "play") // 비용 검사
         {
             Tell("보석이 부족합니다"); // 비용 부족 안내

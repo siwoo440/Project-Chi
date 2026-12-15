@@ -146,6 +146,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         Landscape(clock); // 숲 배경 이동
         LoadoutView(); // 무기 표시
+        RailView(); // 운송 상태
         WalletView(); // 자원 표시
         HealthView(); // 체력 표시
         SkillView(); // 스킬 조작
