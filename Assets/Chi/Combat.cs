@@ -36,7 +36,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Impact(); // 기록한 피해 적용
             target = null; // 대상 해제
         }
-        mobs.RemoveAll(m => m.hp <= 0); // 쓰러진 적 제거
+        Defeated(); // 쓰러진 적 제거
         if (nextHit > 0 || target != null) // 공격 중 확인
         {
             return; // 다음 기회 대기

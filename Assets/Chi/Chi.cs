@@ -58,7 +58,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         species ??= JsonUtility.FromJson<Bestiary>(Resources.Load<TextAsset>("Forest").text).entries; // 적 능력 읽기
         poison = trap = 0; // 상태 해제
         mobs.Clear(); // 기존 적 정리
-        Spawn(1,10); // 첫 고블린 소환
+        wave = sent = kills = 0; // 웨이브 초기화
+        spawnTime = 0; // 즉시 소환
         clock = 0; // 시간 초기화
         notice = 0; // 안내 초기화
     }
@@ -77,6 +78,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         hp = Min(hp,MaxHp); // 장비 교체 후 최대 체력 제한
         Craft(dt); // 시설 가동
         Transport(dt); // 장비 운송
+        Waves(dt); // 적 등장
         Skills(dt); // 기술 입력
         Fight(dt); // 자동 공격
         invincible -= dt; // 피격 보호 종료 검사
@@ -179,6 +181,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             mode = "collection"; // 전투 정지
         }
         WalletView(); // 자원 표시
+        WaveView(); // 진행 확인
         HealthView(); // 체력 표시
         SkillView(); // 스킬 조작
         if (target!=null && firedRange>=4) // 원거리 공격 확인
