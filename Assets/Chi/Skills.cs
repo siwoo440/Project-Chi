@@ -12,7 +12,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     int lastSkill; // 마지막 사용 기술
     void Cast(int i) // 기술 사용
     {
-        if (cooldown[i] > 0 || mode != "play") // 사용 가능 상태 검사
+        if (cleared || cooldown[i] > 0 || mode != "play") // 사용 가능 상태 검사
         {
             return; // 중복 사용 차단
         }
@@ -71,23 +71,6 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if (k != null && k.qKey.wasPressedThisFrame) // 광역 공격 입력
         {
             Cast(0); // 광역 공격 발동
-        }
-    }
-    void SkillView() // 스킬 버튼과 연출
-    {
-        for (int i=0;i<3;i++) // 사용 가능 기술 순회
-        {
-            string title = i==0 ? "Q   회전 베기" : i==1 ? "W   빙결 사슬" : "E   수호 방벽"; // 기술명
-            if (Button(new Rect(354+i*193,650,188,56),cooldown[i]>0 ? title[0]+"    "+cooldown[i].ToString("0.0")+"초" : "       "+title)) // 버튼 선택
-            {
-                Cast(i); // 기술 시전
-            }
-            Pic("Spells",new Rect(361+i*193,657,41,41),i/3f,0,1f/3,1); // 기술 그림
-        }
-        if (glow>0) // 효과 표시 중
-        {
-            var tint = lastSkill==0 ? Gold : Color.cyan; // 기술 색상
-            Text(new Rect(center-150,130+glow*100,300,50),lastSkill==0 ? "회전 베기!" : lastSkill==1 ? "빙결 사슬!" : "수호 방벽!",26,tint); // 발동 표시
         }
     }
 }

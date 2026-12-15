@@ -40,6 +40,6 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     Color Rim(int t) // 등급별 테두리
     {
-        return t==0 ? Color.gray : t==1 ? Color.green : t==2 ? Color.cyan : t==3 ? new Color(0.85f,0.4f,1) : Gold; // 등급 색상
+        return t==0 ? Color.gray : t==1 ? Color.green : t==2 ? Color.cyan : t==3 ? new Color(0.85f,0.4f,1) : new Color32(255,211,112,255); // 등급 색상
     }
 }

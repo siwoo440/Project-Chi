@@ -6,8 +6,35 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Scenes/MainMenu.unity
+    guid: 05c4673085a394343b8538d42bb8f568
+  - enabled: 1
+    path: Assets/Scenes/ForestBattle.unity
+    guid: aedf4db72f09f1943879d5f469256b3e
+  - enabled: 1
+    path: Assets/Scenes/Settings.unity
+    guid: b16688d9be588d14b8e59431fe455a45
+  - enabled: 1
+    path: Assets/Scenes/Armory.unity
+    guid: 6d6df89f37ebc78479a391e2ce4a4006
+  - enabled: 1
+    path: Assets/Scenes/HowToPlay.unity
+    guid: 048602977d34bbe49903f08ce0bb5f65
+  - enabled: 1
+    path: Assets/Scenes/Pause.unity
+    guid: b136d064859c3ba4a9d7eaccd6c62b93
+  - enabled: 1
+    path: Assets/Scenes/Credits.unity
+    guid: 93f5a2ab8d3ea0d4cbf11c1493359d17
+  - enabled: 1
+    path: Assets/Scenes/NewGame.unity
+    guid: c4e928c7a3b144d4bb57b6ac1dfcd084
+  - enabled: 1
+    path: Assets/Scenes/Defeat.unity
+    guid: b0abdc999d6018540afefd3120292000
+  - enabled: 1
+    path: Assets/Scenes/Victory.unity
+    guid: 5bfe2beac61e9a6469d487ca99dffbb1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -13,7 +13,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     float Interval => weapon < 0 ? 1f : gear[weapon].gap/(1-0.05f*Worn(24)); // 공격 간격
     Rect Slot(int i) // 보관과 장착 위치
     {
-        return i<12 ? new Rect(25+i%3*54,121+i/3*53,50,50) : new Rect(205+(i-12)%2*52,121+(i-12)/2*53,48,50); // 위치별 화면 좌표
+        return page.Area("slot"+i); // 위치별 화면 좌표
     }
     bool Move(Item it,int dest) // 이동 사전 검사
     {
@@ -48,27 +48,5 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         it.slot = dest; // 새 장비 이동
         return true; // 이동 완료
-    }
-    void LoadoutView() // 인벤토리와 장비창
-    {
-        Panel(new Rect(16,89,176,249),Gold); // 보관함
-        Text(new Rect(20,91,168,28),"보관함",16,Cream); // 보관함 제목
-        Panel(new Rect(198,89,114,194),Gold); // 장착 영역
-        Text(new Rect(199,91,111,28),"착용 중",16,Cream); // 장착 제목
-        for (int i=0;i<18;i++) // 보관 칸과 장비 칸 순회
-        {
-            var r = Slot(i); // 칸 위치
-            var it = At(i); // 장비 확인
-            Panel(r,it==null ? Color.gray : Rim(it.tier)); // 등급 표시
-            if (it!=null && it!=hand) // 실물 표시 여부
-            {
-                Pic("gear"+it.type,r); // 장비 아이콘
-            }
-            else if (i>=12) // 빈 장착 칸
-            {
-                Text(r,i==12 ? "무기" : i<16 ? "방어" : "장신",13,Cream); // 장착 부위
-            }
-        }
-        Text(new Rect(197,289,117,34),"공 "+Power+"  방 "+Guard,16,Cream); // 현재 공격력
     }
 }

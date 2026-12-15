@@ -49,14 +49,4 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         gems--; // 비용 지불
     }
-    void WalletView() // 자원 표시
-    {
-        Panel(new Rect(1016,14,248,179),Gold); // 슬롯머신 외곽
-        Text(new Rect(1020,20,240,33),gold+" G       보석 "+gems,20,Gold); // 현재 금액
-        Reels(); // 세 칸 표시
-        if (Button(new Rect(1033,141,214,40),"장비 뽑기  ·  보석 1")) // 뽑기 버튼
-        {
-            Roll(); // 비용 지불
-        }
-    }
 }

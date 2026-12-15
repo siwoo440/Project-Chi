@@ -1,0 +1,147 @@
+using System; // 기본 자료형
+using System.Collections.Generic; // 목록과 사전
+using UnityEngine; // 게임 엔진 기능
+using UnityEngine.InputSystem; // 키보드와 마우스
+using static UnityEngine.Mathf; // 수치 계산
+using Rng = UnityEngine.Random; // 무작위 추첨
+
+public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
+{
+    Vector2 pointer; // 현재 마우스 기준점
+    Item hovered; // 설명 대상
+    int CargoIndex(Item it) // 레일에서 표시할 순서
+    {
+        int order = 0; // 첫 표시 칸
+        foreach (var next in items) // 레일 장비 확인
+        {
+            if (next==it) // 대상 발견
+            {
+                return order; // 현재 번호
+            }
+            if (next.slot==Belt) // 레일 장비 검사
+            {
+                order++; // 다음 번호
+            }
+        }
+        return 0; // 초기 위치
+    }
+    void Icon(string key,Item it) // 하이라키 장비 그림 변경
+    {
+        bool show = it!=null && it!=hand; // 끌고 있는 장비 제외
+        page.Show(key,show); // 표시 상태
+        if (show) // 실제 장비 확인
+        {
+            page[key].image.texture = page.equipment[it.type]; // 연결한 그림 선택
+        }
+    }
+    void BattleView() // 전투판의 수치와 그림 갱신
+    {
+        page.Fill("life",hp/(float)MaxHp); // 남은 체력
+        page.Label("hp",hp+" / "+MaxHp+(shield>0 ? "   방벽" : "")); // 체력 표시
+        page.Label("avoid","왕국 외곽 숲   ·   회피 "+RoundToInt(Evade*100)+"%"); // 회피율
+        page.Label("stats","공 "+Power+"   방 "+Guard); // 착용 능력치
+        page.Label("gold",gold+" G"); // 소지 골드
+        page.Label("gems","◆   보석 "+gems); // 보석 수
+        page.Label("queue","레일  "+CountSlot(Belt)+" / 10      대기  "+CountSlot(Queue)); // 운송 현황
+        page.Show("alert",notice>0); // 알림 확인
+        page.Label("note",note); // 알림 내용
+        page.Show("wave",notice<=0 && king==null); // 현재 구간 표시
+        string title = wave<3 ? "왕국 외곽 숲    "+(wave+1)+" / 3     처치 "+kills+" / 29" : "고블린 왕 등장까지 "+CeilToInt(Max(0,spawnTime))+"초"; // 구간 제목
+        page.Label("stage",cleared ? "왕국 외곽 숲   ·   자유 정비" : title); // 완료 안내
+        page.Show("boss",king!=null); // 보스 체력 표시
+        page.Show("danger",phaseTwo && king!=null && slam<=1.8f); // 강타 예고
+        if (king!=null) // 보스 생존 검사
+        {
+            page.Fill("kingHp",king.hp/(float)king.limit); // 보스 체력 막대
+            page.Label("kingName","고블린 왕   ·   "+(phaseTwo ? "2단계" : "1단계")+"   "+king.hp+" / "+king.limit); // 단계 안내
+        }
+        for (int i=0;i<7;i++) // 보스와 최대 여섯 적
+        {
+            page.Show("enemy"+i,i<mobs.Count); // 사용 중인 적만 표시
+            if (i>=mobs.Count) // 빈 자리 확인
+            {
+                continue; // 다음 적
+            }
+            var m = mobs[i]; // 전투 중인 적
+            bool boss = m.kind==7; // 왕 구분
+            float bob = Abs(Sin(clock*9+m.x))*5+(m.kind==3 ? 30+Sin(clock*6)*12 : m.kind==4 && m.x>1.2f && m.x<3 ? 26 : 0); // 공중 이동
+            page.Shift("enemy"+i,Round(m.X-370),-Round(bob)); // 계속 접근
+            page.Show("warning"+i,m.delay<=0.6f && m.x<=m.reach); // 적 공격 예고
+            page.Show("strip"+i,!boss); // 일반 적 체력
+            page.Fill("blood"+i,m.hp/(float)m.limit); // 남은 체력
+            var art = page["mob"+i].image; // 저장된 그림 요소
+            art.texture = page.creatures[m.kind]; // 적 종류별 이미지
+            art.rectTransform.sizeDelta = boss ? new Vector2(286,286) : new Vector2(132,132); // 보스 크기 구분
+            page.Shift("mob"+i,0,boss ? -32 : 0); // 보스 발 위치 보정
+            art.color = m.flash>0 ? new Color(1,0.5f,0.5f) : m.stun>0 ? Color.cyan : Color.white; // 피격 또는 빙결 표시
+        }
+        page.Show("bolt",target!=null && firedRange>=4); // 투사체 표시
+        if (target!=null && firedRange>=4) // 원거리 공격 중
+        {
+            page.Shift("bolt",Lerp(0,target.X-409,1-windup/0.14f)); // 투사체 이동
+        }
+        for (int i=0;i<18;i++) // 보관함과 착용칸
+        {
+            var it = At(i); // 현재 장비
+            Icon("item"+i,it); // 장비 그림
+            page["slot"+i].image.color = it==null ? new Color32(125,102,105,255) : Rim(it.tier); // 등급 테두리
+            if (i>=12) // 착용 칸 여부
+            {
+                page.Show("empty"+i,it==null || it==hand); // 위치 설명
+            }
+        }
+        for (int i=0;i<3;i++) // 슬롯과 가공 시설 및 기술
+        {
+            var reel = reels[i]; // 뽑기 결과
+            bool spin = reel!=null && clock-rolled<0.15f+i*0.1f; // 회전 중 확인
+            int icon = spin ? ((int)(clock*30)+i)%27 : reel?.type ?? (i==0 ? 1 : i==1 ? 24 : 25); // 표시 장비
+            page["reel"+i].image.texture = page.equipment[icon]; // 뽑기 그림
+            page["rim"+i].image.color = reel==null ? new Color32(252,190,88,255) : Rim(reel.tier); // 뽑기 등급
+            var job = At(18+i); // 가공품 상태
+            page["shop"+i].image.color = i==selected ? new Color32(255,204,95,255) : new Color32(136,95,73,255); // 시설 선택 표시
+            page.Label("price"+i,i==0 ? "8 G   ·   철 "+iron : i==1 ? "12 G   ·   가루 "+dust : "15 G   ·   강화석 "+stones); // 비용과 재료
+            page.Label("job"+i,job==null ? "장비 넣기" : job.remaining>0 ? job.remaining.ToString("0.0")+"초" : "완료 · 끌어서 회수"); // 남은 시간
+            Icon("product"+i,job!=null && job.remaining<=0 ? job : null); // 완료 장비
+            page["skill"+i].image.color = cooldown[i]>0 ? Color.gray : Color.white; // 그림만 어둡게 표시
+            string label = i==0 ? "Q  회전 베기" : i==1 ? "W  빙결 사슬" : "E  수호 방벽"; // 스킬 구분
+            page.Label("qwe"[i]+"Text",cooldown[i]>0 ? label[0]+"   "+cooldown[i].ToString("0.0")+"초" : label); // 남은 시간 표시
+        }
+        page.Show("cast",glow>0); // 기술 연출 표시
+        page.Shift("cast",center-370,glow*100); // 기술 대상 위치
+        page.Label("effect",lastSkill==0 ? "회전 베기!" : lastSkill==1 ? "빙결 사슬!" : "수호 방벽!"); // 발동 기술
+        for (int i=0;i<10;i++) // 벨트 방향
+        {
+            page.Shift("arrow"+i,-Round(clock*106%106)); // 왼쪽으로 이동
+        }
+        int j = 0; // 운송 중 장비 번호
+        foreach (var it in items) // 보유 장비 순회
+        {
+            if (it.slot!=Belt) // 레일 밖 확인
+            {
+                continue; // 해당 장비 제외
+            }
+            page.Show("cargo"+j,it!=hand); // 드래그 중 원본 숨김
+            page.Shift("cargo"+j,Round(it.pos*106)); // 레일 진행 거리
+            page["cargo"+j].image.color = it.warned ? Color.red : Rim(it.tier); // 폐기 경고 색상
+            Icon("load"+j,it); // 현재 화물
+            j++; // 다음 화물
+        }
+        for (;j<10;j++) // 비어 있는 레일
+        {
+            page.Show("cargo"+j,false); // 빈 칸 숨김
+        }
+        var item = capture && example=="detail" ? At(0) : hovered; // 설명 대상 선택
+        page.Show("tip",item!=null && hand==null); // 도움말 표시
+        if (item!=null) // 대상 확인
+        {
+            page.Label("description",Description(item)); // 실제 장비 능력
+            page.Shift("tip",capture ? 344 : Clamp(pointer.x+22,10,819),capture ? 180 : Max(12,pointer.y-109)); // 화면 범위 안에 배치
+        }
+        page.Show("hand",hand!=null); // 드래그 그림
+        if (hand!=null) // 잡은 장비 유무
+        {
+            page["hand"].image.texture = page.equipment[hand.type]; // 장비 종류
+            page.Shift("hand",pointer.x-30,pointer.y-30); // 마우스 따라가기
+        }
+    }
+}

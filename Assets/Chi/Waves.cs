@@ -63,15 +63,4 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Tell("웨이브 완료 · 20 G와 보석 1개 획득"); // 진행 알림
         }
     }
-    void WaveView() // 구간 표시
-    {
-        if (king!=null) // 보스 존재 확인
-        {
-            BossBar(); // 보스 체력 표시
-            return; // 일반 안내 생략
-        }
-        Panel(new Rect(463,17,354,43),Gold); // 위쪽 진행창
-        string title = wave<3 ? "왕국 외곽 숲    "+(wave+1)+" / 3     처치 "+kills+" / 29" : "고블린 왕 등장까지 "+CeilToInt(Max(0,spawnTime))+"초"; // 단계 안내
-        Text(new Rect(463,17,354,43),cleared ? "왕국 외곽 숲   ·   자유 정비" : title,17,Cream); // 진행 표시
-    }
 }

@@ -45,14 +45,4 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             }
         }
     }
-    void BossBar() // 보스 체력
-    {
-        if (phaseTwo && slam<=1.8f) // 강타 전조
-        {
-            Box(new Rect(316,332,938,14),Color.red); // 위험 영역
-            Text(new Rect(403,107,474,48),"광역 강타 임박!   E 방어",25,Gold); // 대응 안내
-        }
-        Bar(new Rect(408,66,464,34),king.hp/(float)king.limit,new Color32(195,44,58,255)); // 체력 막대
-        Text(new Rect(408,66,464,34),"고블린 왕   ·   "+(phaseTwo ? "2단계" : "1단계")+"   "+king.hp+" / "+king.limit,18,Cream); // 단계와 체력 표시
-    }
 }

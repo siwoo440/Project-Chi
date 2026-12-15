@@ -15,6 +15,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             return; // 보상 중복 차단
         }
         cleared = true; // 완료 상태 저장
+        Array.Clear(cooldown,0,3); // 스킬 재사용 상태 종료
+        glow = shield = poison = trap = swing = 0; // 남은 전투 효과 종료
         mobs.Clear(); // 잔여 소환수 제거
         king = target = null; // 대상 정리
         Loot(7); // 왕의 골드와 재료 한 번 지급

@@ -1,0 +1,76 @@
+using System; // 직렬화 기능
+using System.Collections.Generic; // 연결 목록
+using UnityEngine; // 유니티 기본 기능
+using UnityEngine.UI; // 화면 구성 요소
+
+public sealed class ChiPage : MonoBehaviour // 씬마다 저장된 화면 연결
+{
+    [Serializable] // 인스펙터 표시
+    public sealed class Element // 화면 요소와 표시 정보
+    {
+        public string key; // 요소 식별자
+        public RectTransform rect; // 편집한 위치와 크기
+        public RawImage image; // 투명 그림
+        public Text text; // 한글 문구
+        public Button button; // 클릭 영역
+        [NonSerialized] public Vector2 origin; // 원래 위치
+        [NonSerialized] public float width; // 최초 너비
+    }
+    public string screen; // 화면 종류
+    public RectTransform surface; // 기준 화면
+    public Element[] links; // 하이라키 요소 목록
+    public Texture2D[] equipment,creatures; // 장비와 몬스터 원본
+    public Slider volume; // 음량 조절 막대
+    readonly Dictionary<string,Element> map = new Dictionary<string,Element>(); // 이름별 요소 연결
+    public Element this[string key] => map[key]; // 연결된 요소 찾기
+    public void Bind(Font font) // 이 화면의 위치와 글꼴 준비
+    {
+        foreach (var part in links) // 저장된 요소 순회
+        {
+            map.Add(part.key,part); // 이름 등록
+            part.origin = part.rect.anchoredPosition; // 시작 위치 보관
+            part.width = part.rect.rect.width; // 체력 막대 원래 길이 보관
+        }
+        foreach (var line in GetComponentsInChildren<Text>(true)) // 숨긴 문구까지 순회
+        {
+            line.font = font; // 운영체제 한글 글꼴
+        }
+    }
+    public void Click(string command) // 인스펙터 버튼 연결
+    {
+        Chi.Session.SelectAction(command); // 선택한 버튼 처리
+    }
+    public void SetVolume(float value) // 인스펙터 슬라이더 연결
+    {
+        Chi.Session.SetSound(value); // 효과음 변경
+    }
+    public void Show(string key,bool visible) // 표시 상태 변경
+    {
+        var obj = map[key].rect.gameObject; // 기존 요소 선택
+        if (obj.activeSelf!=visible) // 바뀐 경우만 처리
+        {
+            obj.SetActive(visible); // 표시 전환
+        }
+    }
+    public void Label(string key,string value) // 문구 변경
+    {
+        map[key].text.text = value; // 한글과 수치 표시
+    }
+    public void Shift(string key,float x,float y=0) // 기준 위치에서 이동
+    {
+        var a = map[key]; // 기존 요소
+        a.rect.anchoredPosition = a.origin+new Vector2(x,-y); // 좌표 차이 반영
+    }
+    public void Fill(string key,float amount) // 체력 막대 너비 변경
+    {
+        var a = map[key]; // 막대 선택
+        a.rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,a.width*Mathf.Clamp01(amount)); // 남은 비율 적용
+    }
+    public Rect Area(string key) // 실제 편집 위치를 드래그 좌표로 변환
+    {
+        var t = map[key].rect; // 선택 영역
+        var p = surface.InverseTransformPoint(t.TransformPoint(t.rect.min)); // 왼쪽 아래
+        var q = surface.InverseTransformPoint(t.TransformPoint(t.rect.max)); // 오른쪽 위
+        return Rect.MinMaxRect(p.x,-q.y,q.x,-p.y); // 왼쪽 위 기준 범위
+    }
+}

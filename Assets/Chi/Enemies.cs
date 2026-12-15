@@ -69,19 +69,4 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             m.x = Max(m.reach,m.x-m.speed*elapsed*(m.kind==4 && m.x<3 ? 3 : 1)); // 공격 거리에서 정지
         }
     }
-    void DrawMobs() // 적 표시
-    {
-        foreach (var m in mobs) // 등장한 적 순회
-        {
-            if (m.delay<=0.6f && m.x<=m.reach) // 공격 임박
-            {
-                Text(new Rect(m.X-50,176,100,41),"!",30,Gold); // 전조 표시
-            }
-            Bar(new Rect(m.X-38,224,76,8),m.hp/(float)m.limit,Color.red); // 적 체력 비율
-            float bob = Abs(Sin(clock*9+m.x))*5+(m.kind==3 ? 30+Sin(clock*6)*12 : m.kind==4 && m.x>1.2f && m.x<3 ? 26 : 0); // 발걸음 높이
-            GUI.color = m.flash>0 ? new Color(1,0.5f,0.5f) : m.stun>0 ? Color.cyan : Color.white; // 상태 표시
-            Pic("mob"+m.kind,m.kind==7 ? new Rect(m.X-139,143-bob,280,280) : new Rect(m.X-63,239-bob,126,126)); // 적 위치에 그림 표시
-            GUI.color = Color.white; // 색상 복귀
-        }
-    }
 }

@@ -43,8 +43,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void DragView() // 마우스 드래그
     {
-        var e = Event.current; // 입력 정보
-        Vector2 p = e.mousePosition; // 기준 화면 좌표
+        var mouse = Mouse.current; // 현재 마우스
+        hovered = null; // 이전 설명 제거
+        if (mouse==null) // 마우스 유무 확인
+        {
+            return; // 입력 생략
+        }
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(page.surface,mouse.position.ReadValue(),null,out var point); // 실제 화면 좌표 변환
+        Vector2 p = pointer = new Vector2(point.x,-point.y); // 좌측 상단 기준 위치
         if (mode!="play") // 조작 범위 확인
         {
             return; // 메뉴 입력 제외
@@ -65,24 +71,18 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 best = distance; // 거리 갱신
             }
         }
-        if (e.type==EventType.MouseDown && e.button==0 && hover!=null) // 왼쪽 클릭
+        if (mouse.leftButton.wasPressedThisFrame && hover!=null) // 왼쪽 클릭
         {
             hand = hover; // 현재 소유 위치에서 보호
-            e.Use(); // 중복 입력 방지
         }
-        if (hand!=null && e.type==EventType.MouseUp && e.button==0) // 마우스 놓기
+        if (hand!=null && mouse.leftButton.wasReleasedThisFrame) // 마우스 놓기
         {
             Release(hand,p); // 이동 판정
             hand = null; // 보호 종료
-            e.Use(); // 드롭 입력 완료
         }
         if (hover!=null && hand==null) // 장비 정보 확인
         {
-            Tooltip(hover,p); // 가공 결과 안내
-        }
-        if (hand!=null) // 드래그 중 확인
-        {
-            Pic("gear"+hand.type,new Rect(p.x-30,p.y-30,60,60)); // 커서에 표시
+            hovered = hover; // 설명에 표시할 장비
         }
     }
 }

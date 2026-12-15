@@ -10,7 +10,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     int selected; // 선택된 시설
     Rect Station(int i) // 작업장 범위
     {
-        return new Rect(36+i*409,393,387,149); // 세 시설 간격
+        return page.Area("shop"+i); // 세 시설 간격
     }
     string Shop(int i) // 시설 이름
     {
@@ -102,25 +102,6 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 it.level = Max(0,it.level-1); // 한 단계 하락
             }
             Tell("강화 실패 · 현재 +"+it.level); // 유지 또는 하락 안내
-        }
-    }
-    void ShopsView() // 작업장 화면
-    {
-        for (int i=0;i<3;i++) // 시설 세 곳 표시
-        {
-            var r = Station(i); // 위치 확인
-            var it = At(18+i); // 점유 확인
-            Panel(r,i==selected ? Gold : new Color32(147,105,82,255)); // 시설 표시
-            Pic("Shops",new Rect(r.x+5,r.y+4,140,140),i/3f,0,1f/3,1); // 시설 그림
-            Text(new Rect(r.x+142,r.y+10,235,32),(i+1)+"   "+Shop(i),21,Gold); // 시설명
-            string price = i==0 ? "8 G   ·   철 "+iron : i==1 ? "12 G   ·   가루 "+dust : "15 G   ·   강화석 "+stones; // 비용과 보유 재료
-            Text(new Rect(r.x+142,r.y+44,235,26),price,16,Cream); // 재화 표시
-            Text(new Rect(r.x+142,r.y+86,235,36),it==null ? "장비 넣기" : it.remaining>0 ? it.remaining.ToString("0.0")+"초" : "완료 · 끌어서 회수",17,Cream); // 상태 안내
-            if (it!=null && it.remaining<=0 && it!=hand) // 완료품 확인
-            {
-                Panel(new Rect(r.x+42,r.y+50,66,66),Gold); // 결과물 받침
-                Pic("gear"+it.type,new Rect(r.x+46,r.y+54,58,58)); // 회수 장비 표시
-            }
         }
     }
 }

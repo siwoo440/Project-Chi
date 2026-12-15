@@ -26,10 +26,4 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         string stats = it.type<20 ? "  공격 "+Rating(it)+" / "+gear[it.type].gap+"초" : ""; // 비교용 성능
         return title+stats+"\n"+gear[it.type].effect+"\n"+info; // 도움말 조합
     }
-    void Tooltip(Item it,Vector2 p) // 장비 정보창
-    {
-        Rect r = new Rect(Clamp(p.x+24,10,830),Max(12,p.y-98),440,88); // 화면 범위 내 배치
-        Panel(r,Rim(it.tier)); // 등급 테두리
-        Text(r,Description(it),16,Cream); // 장비 설명
-    }
 }

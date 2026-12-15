@@ -19,9 +19,4 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         return count; // 현재 개수
     }
-    void RailView() // 운송 정보 표시
-    {
-        Panel(new Rect(972,650,291,54),Gold); // 적재량 영역
-        Text(new Rect(972,650,291,54),"레일  "+CountSlot(Belt)+" / 10     대기  "+CountSlot(Queue),18,Gold); // 대기와 적재 구분
-    }
 }

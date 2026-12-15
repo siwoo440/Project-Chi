@@ -56,18 +56,67 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         Check(kills==29 && observed==3,"웨이브 구성"); // 세 구간 완료 조건
     }
-    int rendered; // 그려진 화면 수
     bool capture; // 캡처용 진행 중단
     string captureFolder; // 그림 보관 위치
     string example; // 예시 장면
+    System.Collections.IEnumerator Ready() // 씬 전환 대기
+    {
+        yield return null; // 다음 프레임
+        while (loading || page==null || mode!=page.screen) // 화면 준비 검사
+        {
+            yield return null; // 씬 로드 대기
+        }
+        yield return null; // 입력 준비 대기
+    }
+    void Press(string command,string next) // 씬 버튼 실제 연결 시험
+    {
+        var element = page[command]; // 저장된 버튼
+        Check(element.button.interactable && element.button.onClick.GetPersistentEventCount()==1,command); // 입력 상태와 연결 수
+        Canvas.ForceUpdateCanvases(); // 실제 화면 좌표 갱신
+        var events = UnityEngine.EventSystems.EventSystem.current; // 현재 입력 처리기
+        var hit = new UnityEngine.EventSystems.PointerEventData(events); // 시험용 클릭
+        hit.position = RectTransformUtility.WorldToScreenPoint(null,element.rect.TransformPoint(element.rect.rect.center)); // 버튼 중심 좌표
+        var targets = new List<UnityEngine.EventSystems.RaycastResult>(); // 클릭 후보
+        events.RaycastAll(hit,targets); // 실제 입력 대상 검사
+        Check(targets.Count>0 && targets[0].gameObject==element.button.gameObject,"클릭 위치 "+command); // 다른 개체의 입력 방해 확인
+        UnityEngine.EventSystems.ExecuteEvents.Execute(targets[0].gameObject,hit,UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler); // 실제 클릭 전달
+        Check(mode==next,command); // 목적지 확인
+        Debug.Log("CHI_BUTTON "+command); // 성공 기록
+    }
     System.Collections.IEnumerator Shot(string title) // 실제 화면 저장
     {
         example = title; // 장면 기록
-        notice = 0; // 기존 안내 정리
+        if (title!="warning") // 폐기 경고 예외
+        {
+            notice = 0; // 기존 안내 정리
+        }
         yield return null; // 화면 전환 대기
+        while (loading || page==null || mode!=page.screen) // 새 씬 로드 확인
+        {
+            yield return null; // 연결 대기
+        }
+        yield return null; // 표시 갱신 대기
         yield return new WaitForEndOfFrame(); // 그리기 완료 대기
-        Debug.Log("GUI "+rendered+" "+Screen.width+" "+Screen.height); // 실제 렌더링 확인
-        var photo = ScreenCapture.CaptureScreenshotAsTexture(); // 실제 게임 화면 읽기
+        Debug.Log("SCENE "+page.screen+" "+page.links.Length+" "+Screen.width+" "+Screen.height); // 실제 렌더링 확인
+        var lens = Camera.main; // 씬에 배치한 카메라
+        var canvas = page.GetComponentInParent<Canvas>(); // 현재 캔버스
+        var buffer = RenderTexture.GetTemporary(Width,Height,24,RenderTextureFormat.ARGB32); // 숨긴 창에서도 그릴 대상
+        var previousBuffer = RenderTexture.active; // 기존 출력 보관
+        lens.targetTexture = buffer; // 카메라 출력 지정
+        canvas.renderMode = RenderMode.ScreenSpaceCamera; // 캡처 중 카메라로 출력
+        canvas.worldCamera = lens; // 현재 카메라 연결
+        canvas.planeDistance = 10; // 카메라와 화면 거리
+        yield return null; // 배치 준비
+        Canvas.ForceUpdateCanvases(); // 글자와 위치 갱신
+        lens.Render(); // 게임 카메라 촬영
+        RenderTexture.active = buffer; // 읽기 대상 선택
+        var photo = new Texture2D(Width,Height,TextureFormat.RGB24,false); // 캡처용 임시 그림
+        photo.ReadPixels(new Rect(0,0,Width,Height),0,0); // 실제 화면 읽기
+        photo.Apply(); // 사진 반영
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay; // 원래 화면 복구
+        lens.targetTexture = null; // 화면 연결 해제
+        RenderTexture.active = previousBuffer; // 기존 출력 복원
+        RenderTexture.ReleaseTemporary(buffer); // 임시 메모리 반환
         System.IO.File.WriteAllBytes(System.IO.Path.Combine(captureFolder,title+".png"),photo.EncodeToPNG()); // 화면별 사진 저장
         Destroy(photo); // 임시 그림 해제
         Debug.Log("SHOT "+title); // 완료 기록
@@ -82,14 +131,19 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Rng.InitState(714); // 재현 가능한 임시 장비
         tokens = 0; // 예시 시작 재료
         unlocks = 0; // 초기 목록
-        yield return new WaitForSecondsRealtime(5f); // 글꼴 준비
-        foreach (string page in "title options help credits collection".Split(' ')) // 메뉴별 촬영
+        yield return new WaitForSecondsRealtime(1f); // 글꼴 준비
+        yield return Shot("title"); // 시작 화면
+        foreach (string destination in "options help credits collection".Split(' ')) // 메뉴별 촬영
         {
-            mode = page; // 실제 화면 선택
-            yield return Shot(page); // 메뉴 저장
+            Press(destination,destination); // 메뉴 버튼 누르기
+            yield return Shot(destination); // 메뉴 저장
+            Press("back","title"); // 뒤로 가기
+            yield return Ready(); // 씬 전환 확인
         }
-        NewRun(); // 예시 전투 시작
-        Roll(); // 첫 뽑기
+        Press("start","play"); // 실제 새 게임 버튼
+        yield return Ready(); // 전투 준비
+        Press("roll","play"); // 실제 뽑기 버튼
+        Check(gems==4,"뽑기 버튼"); // 비용 확인
         Roll(); // 두 번째 뽑기
         Roll(); // 세 번째 뽑기
         for (int i=0;i<9;i++) // 모두 레일 투입
@@ -101,17 +155,30 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Spawn(0,6.6f); // 슬라임 적
         Spawn(3,8.8f); // 박쥐 적
         yield return Shot("battle"); // 전투 장면
-        Move(At(Belt),0); // 레일에서 보관
-        Move(At(Belt),1); // 두 번째 장비 보관
-        BeginJob(Make(2,1,2),0); // 도끼 가공
+        Press("w","play"); // 제어 기술 시연
+        Check(cooldown[1]>0,"W 버튼"); // 재사용 대기 확인
+        yield return Shot("skill"); // 발동과 재사용 대기
+        glow = 0; // 시연 종료
+        hand = At(Belt); // 레일 장비 선택
+        pointer = new Vector2(332,410); // 가공 시설 근처 이동
+        yield return Shot("drag"); // 드래그 상태
+        Release(hand,Slot(0).center); // 실제 보관칸에 놓기
+        hand = null; // 마우스 놓기
+        Check(At(0)!=null,"보관 위치"); // 보관 결과 확인
+        Release(At(Belt),Slot(1).center); // 두 번째 장비 보관
+        Release(Make(2,1,2),Station(0).center); // 실제 대장간 위치에 도끼 투입
+        Check(At(18)!=null,"대장간 위치"); // 좌표 연동 확인
         BeginJob(Make(5,2,3),1); // 지팡이 마법부여
         Craft(3.1f); // 회수 대기
         BeginJob(Make(7,2,4),2); // 강화 진행
         yield return Shot("workshop"); // 제작 화면
         yield return Shot("detail"); // 장비 비교 안내
-        mode = "pause"; // 정지 화면
+        Transport(4.6f); // 앞 장비의 폐기 임박 상태
+        Check(At(Belt).warned,"폐기 예고"); // 경고 시점 검사
+        yield return Shot("warning"); // 경고와 빨간 테두리
+        Press("pause","pause"); // 정지 버튼
         yield return Shot("pause"); // 메뉴 촬영
-        mode = "play"; // 보스 예시 시작
+        Press("play","play"); // 계속하기 버튼
         mobs.Clear(); // 일반전 종료
         wave = 3; // 보스 구간
         kills = 29; // 지정 처치 완료
@@ -125,18 +192,30 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Boss(0.1f); // 부하 소환
         slam = 1.2f; // 강타 전조
         yield return Shot("phase"); // 두 번째 단계
-        hp = 0; // 패배 예시
-        mode = "dead"; // 사망 전환
+        Walkthrough(false); // 기본 철검 자동 전투
+        Check(mode=="dead","기본 장비 전투 결과"); // 종료 상태 확인
         yield return Shot("dead"); // 패배 화면
-        hp = 72; // 완료 예시 체력
-        Victory(); // 보상 지급과 저장
-        yield return Shot("win"); // 완료 화면
-        ResumeRun(); // 저장 복원
-        yield return Shot("rest"); // 자유 정비
-        mode = "confirm"; // 시작 전 확인
+        Press("restart","play"); // 재도전
+        yield return Ready(); // 전투 준비
+        Walkthrough(true); // 강화 장비 자동 전투
+        yield return Shot("win"); // 실제 완료 화면
+        Press("title","title"); // 완료 후 메뉴 이동
+        yield return Shot("continue"); // 이어하기 가능 메뉴
+        Press("start","confirm"); // 저장 경고 버튼
         yield return Shot("confirm"); // 확인 화면
-        mode = "title"; // 이어하기 가능 메뉴
-        yield return Shot("continue"); // 계속하기 화면
+        Press("back","title"); // 저장 유지
+        yield return Ready(); // 메뉴 준비
+        Press("resume","play"); // 저장 복원
+        yield return Shot("rest"); // 자유 정비
+        Check(cleared && hp>0 && At(12).level==4,"자유 정비 복원"); // 완료 상태 확인
+        Press("collection","collection"); // 전투 중 도감
+        yield return Ready(); // 목록 준비
+        int index = Array.FindIndex(gear,a=>!a.initial); // 첫 미해금 장비
+        Press("gear"+index,"collection"); // 해금 실행
+        Check(Unlocked(index) && tokens==0 && !pool.Contains(index),"현재 도전 보존"); // 기존 목록 확인
+        ResetRun(); // 다음 도전 준비
+        Check(pool.Contains(index),"다음 도전 해금"); // 새 목록 확인
+        Debug.Log("CHI_UI_OK"); // 화면 검증 완료
         Application.Quit(0); // 촬영 종료
     }
 }
