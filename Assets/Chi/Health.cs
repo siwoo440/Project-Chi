@@ -7,6 +7,8 @@ using Rng = UnityEngine.Random; // 무작위 추첨
 
 public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
 {
+    float invincible; // 피격 무적 시간
+    float Evade => Min(0.6f,0.05f); // 회피율 상한
     int hp; // 현재 체력
     int MaxHp => 120; // 최대 체력
     int Guard => 2; // 기본 방어력
@@ -16,6 +18,16 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void Hurt(int amount) // 주인공 피격
     {
+        if (invincible > 0 || hp<=0) // 무적과 사망 검사
+        {
+            return; // 피해 제외
+        }
+        if (Rng.value < Evade) // 자동 회피 판정
+        {
+            Tell("회피!"); // 성공 안내
+            return; // 피해 무효화
+        }
+        invincible = 0.35f; // 피격 직후 보호
         hp = Max(0,hp-Max(1,FloorToInt(Damage(amount,Guard)*(shield>0 ? 0.4f : 1)))); // 피해만큼 체력 감소
         if (hp == 0) // 패배 확인
         {

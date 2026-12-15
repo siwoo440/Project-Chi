@@ -43,6 +43,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             return; // 적 접근 대기
         }
         pending = Damage(Power,target.armor); // 공격 시점 피해 계산
+        if (Rng.value < 0.05f) // 치명타 확률 검사
+        {
+            pending = FloorToInt(pending*1.5f); // 치명타 피해
+        }
         nextHit = Interval; // 다음 공격 시각
         windup = 0.14f; // 타격 준비
         swing = 0.34f; // 공격 그림 재생

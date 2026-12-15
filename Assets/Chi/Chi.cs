@@ -39,6 +39,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         weapon = 1; // 철검 지급
         target = null; // 이전 대상 해제
         nextHit = swing = 0; // 공격 초기화
+        invincible = 0; // 피격 보호 초기화
         hp = MaxHp; // 체력 회복
         mobs.Clear(); // 기존 적 정리
         Spawn(1,10); // 첫 고블린 소환
@@ -55,6 +56,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         float dt = Time.deltaTime; // 경과 시간
         Skills(dt); // 기술 입력
         Fight(dt); // 자동 공격
+        invincible -= dt; // 피격 보호 종료 검사
         Advance(dt); // 적 접근
         clock += dt; // 진행 시간 누적
         notice -= dt; // 안내 시간 차감
