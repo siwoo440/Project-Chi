@@ -13,8 +13,8 @@ public sealed class ChiPage : MonoBehaviour // 씬마다 저장된 화면 연결
         public RawImage image; // 투명 그림
         public Text text; // 한글 문구
         public Button button; // 클릭 영역
-        [NonSerialized] public Vector2 origin; // 원래 위치
-        [NonSerialized] public float width; // 최초 너비
+        internal Vector2 origin; // 원래 위치
+        internal float width; // 최초 너비
     }
     public string screen; // 화면 종류
     public RectTransform surface; // 기준 화면
@@ -23,14 +23,20 @@ public sealed class ChiPage : MonoBehaviour // 씬마다 저장된 화면 연결
     public Slider volume; // 음량 조절 막대
     readonly Dictionary<string,Element> map = new Dictionary<string,Element>(); // 이름별 요소 연결
     public Element this[string key] => map[key]; // 연결된 요소 찾기
+    bool layoutCaptured; // 스크립트 재로드 전 기준 위치 보관 여부
     public void Bind() // 이 화면의 요소와 위치 등록
     {
+        map.Clear(); // 기존 연결 정리
         foreach (var part in links) // 저장된 요소 순회
         {
             map.Add(part.key,part); // 이름 등록
-            part.origin = part.rect.anchoredPosition; // 시작 위치 보관
-            part.width = part.rect.rect.width; // 체력 막대 원래 길이 보관
+            if (!layoutCaptured) // 최초 연결 시에만 기준값 저장
+            {
+                part.origin = part.rect.anchoredPosition; // 시작 위치 보관
+                part.width = part.rect.rect.width; // 체력 막대 원래 길이 보관
+            }
         }
+        layoutCaptured = true; // 움직인 배경과 줄어든 막대의 기준값 유지
     }
     public void Click(string command) // 인스펙터 버튼 연결
     {

@@ -60,6 +60,15 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
     }
 
+    void OnEnable() // 재생 중 스크립트 재로드 대응
+    {
+        if (Session==null && page!=null) // 현재 화면은 남고 진행 관리자 연결만 끊긴 경우
+        {
+            Session = this; // 버튼의 진행 관리자 연결 복구
+            Attach(page); // 현재 씬의 배경과 메뉴 요소 다시 연결
+        }
+    }
+
     void ResetRun() // 새 도전 준비
     {
         Array.Clear(cooldown,0,3); // 재사용 초기화

@@ -12,6 +12,8 @@ Paletta Games의 Windows용 2D 픽셀 아트 로그라이트 시제품입니다.
 2. 패키지와 그림을 가져온 뒤 [MainMenu.unity](Assets/Scenes/MainMenu.unity)를 열고 재생합니다.
 3. **새 게임**을 선택합니다. 전투 장면을 직접 편집할 때는 [ForestBattle.unity](Assets/Scenes/ForestBattle.unity)를 엽니다.
 
+> Unity를 열어 둔 채 프로젝트를 업데이트한 뒤 예전 세로 메뉴가 보이면 재생을 멈춥니다. 저장하지 않은 편집 내용은 별도 씬으로 보관하고, **Assets → Refresh**를 실행한 다음 `Credits`를 열었다가 `MainMenu`를 다시 엽니다. 오른쪽 위에 책·물음표·두루마리 아이콘이 보이면 최신 메뉴가 적용된 상태입니다.
+
 Windows 빌드는 Build Profiles에서 Windows를 선택하고 등록된 10개 씬을 순서대로 빌드합니다. 시작 씬은 `MainMenu`입니다. 화면은 1280×720을 기준으로 확대되며 한글 UI에는 프로젝트에 포함된 [나눔고딕](Assets/Chi/NanumGothic-Regular.ttf)을 사용합니다. [SIL Open Font License 1.1](Assets/StreamingAssets/NanumGothic-OFL.txt) 원문은 Windows 빌드의 StreamingAssets에도 포함됩니다.
 
 ---

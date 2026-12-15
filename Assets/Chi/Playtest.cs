@@ -186,6 +186,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         tokens = 0; // 예시 시작 재료
         unlocks = 0; // 초기 목록
         yield return new WaitForSecondsRealtime(1f); // 글꼴 준비
+        var originalCastle = page["castle0"].origin; // 움직이기 전 배경 위치
+        page.Shift("castle0",-32); // 재연결 직전 배경 이동
+        page.Bind(); // 같은 씬의 요소 다시 연결
+        Check(page["castle0"].origin==originalCastle,"배경 기준 위치 보존"); // 이동 거리 누적 검사
+        Refresh(); // 현재 시간에 맞게 배경 복원
         yield return Shot("title"); // 시작 화면
         Check(page.surface.Find("개발사")==null,"이전 하단 문구 삭제"); // 시작 화면 서명 확인
         Check(page["start"].rect.parent.GetComponent<UnityEngine.UI.RawImage>()==null,"메뉴 바탕 삭제"); // 큰 패널 제거 검사
