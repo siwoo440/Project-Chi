@@ -41,6 +41,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         nextHit = swing = 0; // 공격 초기화
         invincible = 0; // 피격 보호 초기화
         items.Clear(); // 기존 장비 제거
+        hand = null; // 드래그 초기화
         feed = 0; // 투입 시간 초기화
         serial = 0; // 번호 초기화
         Make(1,0,12); // 기본 철검 생성
@@ -135,7 +136,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         label.alignment = TextAnchor.MiddleCenter; // 가운데 정렬
         label.fontStyle = FontStyle.Bold; // 굵은 글자
         Box(new Rect(0,0,Width,Height),Ink); // 배경 초기화
-        PlayView(); // 전투 화면
+        PlayView(); // 전투 표시
+        DragView(); // 전투 화면
         if (notice > 0) // 알림 확인
         {
             Panel(new Rect(340,15,600,42),Gold); // 알림 바탕

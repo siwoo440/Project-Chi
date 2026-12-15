@@ -18,7 +18,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         for (int i=items.Count-1;i>=0;i--) // 제거에 안전한 역순 순회
         {
             Item it = items[i]; // 현재 장비
-            if (it.slot!=Belt) // 레일 외부 검사
+            if (it.slot!=Belt || it==hand) // 레일 외부 검사
             {
                 continue; // 이동 제외
             }
@@ -45,7 +45,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         foreach (var it in items) // 장비 표시
         {
-            if (it.slot==Belt) // 레일 소속 확인
+            if (it.slot==Belt && it!=hand) // 레일 소속 확인
             {
                 var r = OnBelt(it); // 장비 위치
                 Panel(r,Rim(it.tier)); // 등급 테두리
