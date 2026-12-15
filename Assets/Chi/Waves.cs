@@ -35,7 +35,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         spawnTime -= dt; // 대기 시간 감소
         if (wave>=3) // 일반전 완료
         {
-            return; // 정비 대기
+            Boss(dt); // 보스전 진행
+            return; // 일반전 종료
         }
         string group = groups[wave]; // 현재 편성
         if (sent<group.Length && mobs.Count<6 && spawnTime<=0) // 수량과 시간 확인
@@ -59,6 +60,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void WaveView() // 구간 표시
     {
+        if (king!=null) // 보스 존재 확인
+        {
+            BossBar(); // 보스 체력 표시
+            return; // 일반 안내 생략
+        }
         Panel(new Rect(463,17,354,43),Gold); // 위쪽 진행창
         string title = wave<3 ? "왕국 외곽 숲    "+(wave+1)+" / 3     처치 "+kills+" / 29" : "고블린 왕 등장까지 "+CeilToInt(Max(0,spawnTime))+"초"; // 단계 안내
         Text(new Rect(463,17,354,43),title,17,Cream); // 진행 표시
