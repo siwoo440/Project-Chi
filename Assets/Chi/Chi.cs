@@ -82,10 +82,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         hp = Min(hp,MaxHp); // 장비 교체 후 최대 체력 제한
         Craft(dt); // 시설 가동
         Transport(dt); // 장비 운송
-        Waves(dt); // 적 등장
+        if (!cleared) // 전투 진행 여부
+        {
+            Waves(dt); // 적 등장
+        }
         Skills(dt); // 기술 입력
         Fight(dt); // 자동 공격
-        if (cleared) // 승리 확인
+        if (mode=="win") // 승리 확인
         {
             return; // 사망과 중복 처리 방지
         }

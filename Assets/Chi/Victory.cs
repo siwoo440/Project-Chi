@@ -22,6 +22,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Make(Pick(),Max(2,Tier()),Queue); // 희귀 이상 장비
         tokens++; // 해금 재료
         SaveMeta(); // 영구 성장 기록
+        SaveRun(); // 지역 완료 기록
         mode = "win"; // 지역 완료 화면
     }
 }

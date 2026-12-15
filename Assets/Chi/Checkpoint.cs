@@ -1,0 +1,83 @@
+using System; // 기본 자료형
+using System.Collections.Generic; // 목록과 사전
+using UnityEngine; // 게임 엔진 기능
+using UnityEngine.InputSystem; // 키보드와 마우스
+using static UnityEngine.Mathf; // 수치 계산
+using Rng = UnityEngine.Random; // 무작위 추첨
+
+public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
+{
+    const string SaveKey = "chi.run.v1"; // 현재 런 저장 이름
+    [Serializable] // 이어하기 자료 형식
+    class Snapshot // 지역 완료 상태
+    {
+        public int hp,gold,gems,iron,dust,stones,serial,lost; // 체력과 재화 및 번호
+        public float feed,clock; // 진행 시간
+        public List<Item> items; // 장비와 가공 상태
+        public List<int> pool; // 시작 시점의 무기 목록
+    }
+    void SaveRun() // 지역 완료 시 저장
+    {
+        var save = new Snapshot(); // 저장 대상 생성
+        save.hp = hp; // 현재 체력
+        save.gold = gold; // 남은 골드
+        save.gems = gems; // 보석 수량
+        save.iron = iron; // 철 조각
+        save.dust = dust; // 마력 가루
+        save.stones = stones; // 강화석
+        save.serial = serial; // 고유 번호 기준
+        save.lost = lost; // 폐기 개수
+        save.feed = feed; // 다음 투입 시간
+        save.clock = clock; // 누적 시간
+        save.items = items; // 단일 소유 목록
+        save.pool = pool; // 현재 해금 범위
+        hand = null; // 잡은 장비를 기존 위치로 반환
+        PlayerPrefs.SetString(SaveKey,JsonUtility.ToJson(save)); // 진행 기록
+        PlayerPrefs.Save(); // 저장 완료
+    }
+    void ResumeRun() // 완료 지역 복구
+    {
+        try // 저장 내용 확인
+        {
+            var save = JsonUtility.FromJson<Snapshot>(PlayerPrefs.GetString(SaveKey)); // 저장 자료 읽기
+            if (save==null || save.items==null || save.pool==null || save.hp<=0 || save.pool.Count<10) // 자료 유효성
+            {
+                throw new FormatException(); // 잘못된 자료 차단
+            }
+            var ids = new HashSet<int>(); // 중복 번호 검사
+            var slots = new HashSet<int>(); // 중복 소유 검사
+            foreach (var it in save.items) // 전체 장비 확인
+            {
+                if (it==null || !ids.Add(it.id) || it.type<0 || it.type>=27 || it.slot<Queue || it.slot>20 || (it.slot>=0 && !slots.Add(it.slot))) // 데이터 손상 검사
+                {
+                    throw new FormatException(); // 불완전한 복구 차단
+                }
+            }
+            ResetRun(); // 임시 상태 초기화
+            items.Clear(); // 시작 장비 제거
+            items.AddRange(save.items); // 장비 복원
+            pool.Clear(); // 해금 갱신 보류
+            pool.AddRange(save.pool); // 이전 목록 복원
+            hp = save.hp; // 체력 복원
+            gold = save.gold; // 골드 복원
+            gems = save.gems; // 보석 복원
+            iron = save.iron; // 철 복원
+            dust = save.dust; // 가루 복원
+            stones = save.stones; // 강화석 복원
+            serial = save.serial; // 번호 복원
+            lost = save.lost; // 폐기 개수 복원
+            clock = save.clock; // 시간 복원
+            feed = save.feed; // 투입 대기 복원
+            wave = 3; // 지역 완료 단계
+            kills = 29; // 일반전 완료
+            cleared = true; // 재보상 방지
+            mode = "play"; // 정비 시작
+            Tell("왕국 외곽 숲 완료 · 자유 정비"); // 복귀 알림
+        }
+        catch (Exception error) // 손상된 저장 처리
+        {
+            Debug.LogWarning(error.Message); // 문제 기록
+            Tell("이어하기 자료를 확인할 수 없습니다"); // 복구 오류 안내
+        }
+    }
+}
