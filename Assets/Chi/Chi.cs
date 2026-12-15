@@ -34,6 +34,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 
     void ResetRun() // 새 도전 준비
     {
+        weapon = 1; // 철검 지급
         target = null; // 이전 대상 해제
         nextHit = swing = 0; // 공격 초기화
         hp = MaxHp; // 체력 회복
@@ -131,6 +132,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void PlayView() // 게임 화면 그리기
     {
         Landscape(clock); // 숲 배경 이동
+        LoadoutView(); // 무기 표시
         HealthView(); // 체력 표시
         DrawMobs(); // 적 그리기
         Runner(370,346,136,clock); // 주인공 달리기

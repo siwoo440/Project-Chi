@@ -37,13 +37,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             return; // 다음 기회 대기
         }
-        target = Nearest(1.6f); // 근접 적 탐색
+        target = Nearest(Reach); // 근접 적 탐색
         if (target == null) // 대상 부재 확인
         {
             return; // 적 접근 대기
         }
-        pending = Damage(14,target.armor); // 공격 시점 피해 계산
-        nextHit = 0.7f; // 다음 공격 시각
+        pending = Damage(Power,target.armor); // 공격 시점 피해 계산
+        nextHit = Interval; // 다음 공격 시각
         windup = 0.14f; // 타격 준비
         swing = 0.34f; // 공격 그림 재생
     }
