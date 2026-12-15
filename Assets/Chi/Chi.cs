@@ -36,7 +36,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         Array.Clear(cooldown,0,3); // 재사용 초기화
         glow = shield = 0; // 효과 초기화
-        weapon = 1; // 철검 지급
+        // 철검은 보관 목록에서 지급
         target = null; // 이전 대상 해제
         nextHit = swing = 0; // 공격 초기화
         invincible = 0; // 피격 보호 초기화

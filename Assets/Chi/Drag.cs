@@ -10,10 +10,17 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     Item hand; // 잡은 장비
     Rect Bounds(Item it) // 선택 영역
     {
-        return OnBelt(it); // 레일 위치
+        return it.slot==Belt ? OnBelt(it) : Slot(it.slot); // 레일 위치
     }
     void Release(Item it,Vector2 p) // 드롭 처리
     {
+        for (int i=0;i<18;i++) // 보관과 장착 영역 검색
+        {
+            if (Slot(i).Contains(p) && Move(it,i)) // 올바른 위치로 이동
+            {
+                return; // 처리 완료
+            }
+        }
         if (it.slot==Belt) // 레일 출신 여부
         {
             it.pos = Clamp((p.x-146)/106,0.45f,10); // 수직 복귀와 안전 거리
@@ -31,7 +38,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         float best = float.MaxValue; // 가장 짧은 거리
         foreach (var it in items) // 선택 가능한 장비 검색
         {
-            if (it.slot!=Belt || it.remaining>0) // 작업 중 장비 제외
+            if (it.slot==Queue || it.remaining>0) // 작업 중 장비 제외
             {
                 continue; // 다음 장비
             }
