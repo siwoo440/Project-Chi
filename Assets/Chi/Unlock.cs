@@ -14,8 +14,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void SaveMeta() // 영구 성장 저장
     {
-        PlayerPrefs.SetInt("chi.tokens",tokens); // 남은 재료
-        PlayerPrefs.SetInt("chi.unlocks",unlocks); // 해금 목록
+        PlayerPrefs.SetInt(Key("chi.tokens"),tokens); // 남은 재료
+        PlayerPrefs.SetInt(Key("chi.unlocks"),unlocks); // 해금 목록
         PlayerPrefs.Save(); // 디스크 기록
     }
     void Collection() // 무기 도감 화면

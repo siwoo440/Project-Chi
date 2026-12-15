@@ -7,7 +7,7 @@ using Rng = UnityEngine.Random; // 무작위 추첨
 
 public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
 {
-    const string SaveKey = "chi.run.v1"; // 현재 런 저장 이름
+    static string SaveKey => Key("chi.run.v1"); // 현재 런 저장 이름
     [Serializable] // 이어하기 자료 형식
     class Snapshot // 지역 완료 상태
     {

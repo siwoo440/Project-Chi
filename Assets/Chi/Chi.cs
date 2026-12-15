@@ -30,12 +30,21 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Camera.main.orthographic = true; // 원근 없는 카메라
         Camera.main.backgroundColor = Color.black; // 화면 밖 여백
         Setup(); // 메뉴 준비
-        tokens = PlayerPrefs.GetInt("chi.tokens"); // 해금 재료 복구
-        unlocks = PlayerPrefs.GetInt("chi.unlocks"); // 무기 목록 복구
+        tokens = PlayerPrefs.GetInt(Key("chi.tokens")); // 해금 재료 복구
+        unlocks = PlayerPrefs.GetInt(Key("chi.unlocks")); // 무기 목록 복구
         ResetRun(); // 플레이 데이터 준비
         if (Array.IndexOf(Environment.GetCommandLineArgs(),"-chiTest")>=0) // 시험 실행 구분
         {
-            CheckRail(); // 레일 통합 검사
+            try // 통합 검증 실행
+            {
+                Verify(); // 전투와 경제 검증
+                Application.Quit(0); // 정상 종료
+            }
+            catch (Exception error) // 실패 보고
+            {
+                Debug.LogException(error); // 오류 기록
+                Application.Quit(1); // 실패 종료
+            }
         }
     }
 
@@ -105,7 +114,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 
     void Tell(string message) // 짧은 알림
     {
-        Ping(1.2f); // 효과 알림
+        if (!Testing) // 반복 시험 소리 방지
+        {
+            Ping(1.2f); // 효과 알림
+        }
         note = message; // 안내 저장
         notice = 2; // 표시 시간 지정
     }
