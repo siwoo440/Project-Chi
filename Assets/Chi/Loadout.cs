@@ -8,9 +8,9 @@ using Rng = UnityEngine.Random; // 무작위 추첨
 public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
 {
     int weapon => At(12)?.type ?? -1; // 현재 무기 확인
-    int Power => weapon < 0 ? 5 : Rating(At(12)); // 기본 공격력
+    int Power => weapon < 0 ? 5 : FloorToInt((Rating(At(12))+Worn(22))*(1+0.05f*Worn(25))); // 기본 공격력
     float Reach => weapon < 0 ? 1.5f : gear[weapon].reach; // 공격 범위
-    float Interval => weapon < 0 ? 1f : gear[weapon].gap; // 공격 간격
+    float Interval => weapon < 0 ? 1f : gear[weapon].gap/(1-0.05f*Worn(24)); // 공격 간격
     Rect Slot(int i) // 보관과 장착 위치
     {
         return i<12 ? new Rect(25+i%3*54,121+i/3*53,50,50) : new Rect(205+(i-12)%2*52,121+(i-12)/2*53,48,50); // 위치별 화면 좌표
@@ -69,6 +69,6 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 Text(r,i==12 ? "무기" : i<16 ? "방어" : "장신",13,Cream); // 장착 부위
             }
         }
-        Text(new Rect(197,289,117,34),"공격 "+Power,16,Cream); // 현재 공격력
+        Text(new Rect(197,289,117,34),"공 "+Power+"  방 "+Guard,16,Cream); // 현재 공격력
     }
 }

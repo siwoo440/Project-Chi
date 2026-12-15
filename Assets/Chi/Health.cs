@@ -8,10 +8,10 @@ using Rng = UnityEngine.Random; // 무작위 추첨
 public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
 {
     float invincible; // 피격 무적 시간
-    float Evade => Min(0.6f,0.05f); // 회피율 상한
+    float Evade => Min(0.6f,0.05f+0.03f*Worn(23)); // 회피율 상한
     int hp; // 현재 체력
-    int MaxHp => 120; // 최대 체력
-    int Guard => 2; // 기본 방어력
+    int MaxHp => 120+10*Worn(26)-(weapon==9 ? 10 : 0); // 최대 체력
+    int Guard => ArmorValue(); // 기본 방어력
     static int Damage(float power,int armor) // 방어력 반영
     {
         return Max(1,FloorToInt(power)-FloorToInt(Max(0,armor)*0.6f)); // 최소 피해 보장
@@ -42,7 +42,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void HealthView() // 전투 정보
     {
         Panel(new Rect(16,14,288,72),Gold); // 체력창
-        Text(new Rect(30,19,260,25),"왕국 외곽 숲    ·    모험가",17,Gold); // 지역 안내
+        Text(new Rect(30,19,260,25),"왕국 외곽 숲   ·   회피 "+RoundToInt(Evade*100)+"%",17,Gold); // 지역 안내
         Bar(new Rect(28,46,264,29),hp/(float)MaxHp,new Color32(202,52,64,255)); // 현재 체력 비율
         Text(new Rect(28,46,264,29),hp+" / "+MaxHp+(shield>0 ? "   방벽" : ""),17,Cream); // 남은 체력
     }
