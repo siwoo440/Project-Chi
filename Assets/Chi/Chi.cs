@@ -30,6 +30,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Camera.main.orthographic = true; // 원근 없는 카메라
         Camera.main.backgroundColor = Color.black; // 화면 밖 여백
         ResetRun(); // 플레이 데이터 준비
+        if (Array.IndexOf(Environment.GetCommandLineArgs(),"-chiTest")>=0) // 시험 실행 구분
+        {
+            CheckRail(); // 레일 통합 검사
+        }
     }
 
     void ResetRun() // 새 도전 준비
