@@ -34,6 +34,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 
     void ResetRun() // 새 도전 준비
     {
+        mobs.Clear(); // 기존 적 정리
+        Spawn(1,10); // 첫 고블린 소환
         clock = 0; // 시간 초기화
         notice = 0; // 안내 초기화
     }
@@ -45,6 +47,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             return; // 정지 상태 유지
         }
         float dt = Time.deltaTime; // 경과 시간
+        Advance(dt); // 적 접근
         clock += dt; // 진행 시간 누적
         notice -= dt; // 안내 시간 차감
     }
@@ -124,6 +127,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void PlayView() // 게임 화면 그리기
     {
         Landscape(clock); // 숲 배경 이동
+        DrawMobs(); // 적 그리기
         Runner(370,346,136,clock); // 주인공 달리기
     }
 }

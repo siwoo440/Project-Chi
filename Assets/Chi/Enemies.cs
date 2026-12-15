@@ -1,0 +1,44 @@
+using System; // 기본 자료형
+using System.Collections.Generic; // 목록과 사전
+using UnityEngine; // 게임 엔진 기능
+using UnityEngine.InputSystem; // 키보드와 마우스
+using static UnityEngine.Mathf; // 수치 계산
+using Rng = UnityEngine.Random; // 무작위 추첨
+
+public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
+{
+    class Mob // 적 한 마리 정보
+    {
+        public int kind,hp,limit,power,armor; // 종류와 전투 수치
+        public float x,speed,delay,stun,slow,burn,weak,flash; // 거리와 효과 시간
+        public float reach = 1.15f; // 공격 거리
+        public float X => 370 + x * 72; // 화면 위치
+    }
+    readonly List<Mob> mobs = new List<Mob>(); // 현재 적
+    void Spawn(int kind,float x) // 적 등장
+    {
+        var m = new Mob(); // 개별 적 생성
+        m.kind = kind; // 그림 번호
+        m.hp = m.limit = 30; // 체력 설정
+        m.speed = 1.25f; // 접근 속도
+        m.power = 6; // 기본 공격력
+        m.armor = 1; // 기본 방어력
+        m.x = x; // 시작 거리
+        mobs.Add(m); // 목록 등록
+    }
+    void Advance(float dt) // 적 접근
+    {
+        foreach (var m in mobs) // 화면 속 적 순회
+        {
+            m.x = Max(m.reach,m.x-m.speed*dt); // 공격 거리에서 정지
+        }
+    }
+    void DrawMobs() // 적 표시
+    {
+        foreach (var m in mobs) // 등장한 적 순회
+        {
+            float bob = Abs(Sin(clock*9+m.x))*5; // 발걸음 높이
+            Pic("mob"+m.kind,new Rect(m.X-63,239-bob,126,126)); // 적 위치에 그림 표시
+        }
+    }
+}
