@@ -16,6 +16,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void CheckRail() // 레일 통합 시험
     {
+        mode = "play"; // 자동 시험 진입
         ResetRun(); // 초기 데이터
         for (int i=0;i<5;i++) // 시작 보석 모두 사용
         {

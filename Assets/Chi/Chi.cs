@@ -29,6 +29,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         korean = Font.CreateDynamicFontFromOSFont("Malgun Gothic", 22); // 윈도우 한글 글꼴 선택
         Camera.main.orthographic = true; // 원근 없는 카메라
         Camera.main.backgroundColor = Color.black; // 화면 밖 여백
+        Setup(); // 메뉴 준비
         tokens = PlayerPrefs.GetInt("chi.tokens"); // 해금 재료 복구
         unlocks = PlayerPrefs.GetInt("chi.unlocks"); // 무기 목록 복구
         ResetRun(); // 플레이 데이터 준비
@@ -44,6 +45,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         glow = shield = 0; // 효과 초기화
         // 철검은 보관 목록에서 지급
         target = null; // 이전 대상 해제
+        hits = 0; // 연속 공격 초기화
+        previous = null; // 이전 대상 지우기
         nextHit = swing = 0; // 공격 초기화
         invincible = 0; // 피격 보호 초기화
         gear ??= JsonUtility.FromJson<GearTable>(Resources.Load<TextAsset>("Gear").text).entries; // 장비 표 읽기
@@ -70,6 +73,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 
     void Update() // 한 프레임 진행
     {
+        Controls(); // 메뉴 상태 검사
         if (mode != "play") // 플레이 여부 검사
         {
             return; // 정지 상태 유지
@@ -101,6 +105,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 
     void Tell(string message) // 짧은 알림
     {
+        Ping(1.2f); // 효과 알림
         note = message; // 안내 저장
         notice = 2; // 표시 시간 지정
     }
@@ -162,16 +167,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         label.alignment = TextAnchor.MiddleCenter; // 가운데 정렬
         label.fontStyle = FontStyle.Bold; // 굵은 글자
         Box(new Rect(0,0,Width,Height),Ink); // 배경 초기화
-        if (mode=="collection") // 도감 열림 확인
-        {
-            Collection(); // 도감 조작
-        }
-        else // 일반 화면
-        {
-            PlayView(); // 전투 표시
-        }
-        DragView(); // 전투 화면
-        if (notice > 0) // 알림 확인
+        ScreenView(); // 화면 분기
+        if (notice > 0 && mode=="play") // 알림 확인
         {
             Panel(new Rect(340,15,600,42),Gold); // 알림 바탕
             Text(new Rect(340,15,600,42),note,17,Cream); // 안내 문구
@@ -189,7 +186,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         RailView(); // 운송 상태
         if (Button(new Rect(18,654,138,47),"무기 도감")) // 도감 열기
         {
-            mode = "collection"; // 전투 정지
+            Open("collection"); // 전투 정지
+        }
+        if (Button(new Rect(166,654,110,47),"메뉴 Esc")) // 정지 버튼
+        {
+            mode = "pause"; // 진행 중지
         }
         WalletView(); // 자원 표시
         WaveView(); // 진행 확인

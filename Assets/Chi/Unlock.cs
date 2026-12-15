@@ -37,7 +37,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         if (Button(new Rect(500,595,280,52),"돌아가기")) // 도감 닫기
         {
-            mode = "play"; // 기존 화면 복귀
+            mode = back; // 기존 화면 복귀
         }
     }
 }

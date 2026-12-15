@@ -12,8 +12,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         public int gold=100,gems=5,iron=3,dust=2,stones=2; // 시작 자원
         public float weaponRate=0.5f,armorRate=0.35f; // 장비 종류 비율
-        public float[] tiers; // 등급 누적 경계
-        public float[] chances; // 강화 성공률
+        public float[] tiers=null; // 등급 누적 경계
+        public float[] chances=null; // 강화 성공률
         public float railSpeed=1,feed=0.5f; // 이동 속도와 투입 간격
     }
     Rules rules; // 기본 설정
@@ -41,6 +41,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Tell("보석이 부족합니다"); // 비용 부족 안내
             return; // 결제 차단
         }
+        Ping(0.85f); // 뽑기 소리
         rolled = clock; // 회전 시작
         for (int i=0;i<3;i++) // 세 장비 독립 추첨
         {
