@@ -57,7 +57,6 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Check(kills==29 && observed==3,"웨이브 구성"); // 세 구간 완료 조건
     }
     bool capture; // 캡처용 진행 중단
-    string captureFolder; // 그림 보관 위치
     string example; // 예시 장면
     System.Collections.IEnumerator Ready() // 씬 전환 대기
     {
@@ -102,8 +101,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         yield return null; // 표시 갱신 대기
         yield return new WaitForEndOfFrame(); // 그리기 완료 대기
         Debug.Log("SCENE "+page.screen+" "+page.links.Length+" "+Screen.width+" "+Screen.height); // 실제 렌더링 확인
+        yield return SaveScreen(page.GetComponentInParent<Canvas>(),title); // 현재 게임 화면 저장
+    }
+    internal static System.Collections.IEnumerator SaveScreen(Canvas canvas,string title) // 로고와 게임 공용 촬영
+    {
+        var captureFolder = System.IO.Path.Combine(Application.dataPath,"..","Screens"); // 빌드 전용 폴더
+        System.IO.Directory.CreateDirectory(captureFolder); // 보관 위치 생성
         var lens = Camera.main; // 씬에 배치한 카메라
-        var canvas = page.GetComponentInParent<Canvas>(); // 현재 캔버스
         var buffer = RenderTexture.GetTemporary(Width,Height,24,RenderTextureFormat.ARGB32); // 숨긴 창에서도 그릴 대상
         var previousBuffer = RenderTexture.active; // 기존 출력 보관
         lens.targetTexture = buffer; // 카메라 출력 지정
@@ -179,8 +183,6 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         capture = true; // 자동 진행 정지
         Application.runInBackground = true; // 비활성 창 촬영
-        captureFolder = System.IO.Path.Combine(Application.dataPath,"..","Screens"); // 빌드 전용 폴더
-        System.IO.Directory.CreateDirectory(captureFolder); // 보관 위치 생성
         PlayerPrefs.DeleteKey(SaveKey); // 캡처용 저장 초기화
         Rng.InitState(714); // 재현 가능한 임시 장비
         tokens = 0; // 예시 시작 재료

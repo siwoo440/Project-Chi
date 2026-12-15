@@ -9,12 +9,12 @@ Paletta Games의 Windows용 2D 픽셀 아트 로그라이트 시제품입니다.
 ## 실행 방법
 
 1. Unity Hub에서 Unity **6000.3.21f1**로 저장소 루트를 엽니다. Windows 빌드에는 Windows Build Support가 필요합니다.
-2. 패키지와 그림을 가져온 뒤 [MainMenu.unity](Assets/Scenes/MainMenu.unity)를 열고 재생합니다.
+2. 패키지와 그림을 가져온 뒤 [Boot.unity](Assets/Scenes/Boot.unity)를 열고 재생합니다. 로고 연출이 끝나면 메인 메뉴가 열립니다.
 3. **새 게임**을 선택합니다. 전투 장면을 직접 편집할 때는 [ForestBattle.unity](Assets/Scenes/ForestBattle.unity)를 엽니다.
 
 > Unity를 열어 둔 채 프로젝트를 업데이트한 뒤 예전 세로 메뉴가 보이면 재생을 멈춥니다. 저장하지 않은 편집 내용은 별도 씬으로 보관하고, **Assets → Refresh**를 실행한 다음 `Credits`를 열었다가 `MainMenu`를 다시 엽니다. 오른쪽 위에 책·물음표·두루마리 아이콘이 보이면 최신 메뉴가 적용된 상태입니다.
 
-Windows 빌드는 Build Profiles에서 Windows를 선택하고 등록된 10개 씬을 순서대로 빌드합니다. 시작 씬은 `MainMenu`입니다. 화면은 1280×720을 기준으로 확대되며 한글 UI에는 프로젝트에 포함된 [나눔고딕](Assets/Chi/NanumGothic-Regular.ttf)을 사용합니다. [SIL Open Font License 1.1](Assets/StreamingAssets/NanumGothic-OFL.txt) 원문은 Windows 빌드의 StreamingAssets에도 포함됩니다.
+Windows 빌드는 Build Profiles에서 Windows를 선택하고 등록된 11개 씬을 순서대로 빌드합니다. 시작 씬은 `Boot`입니다. 로고 연출 없이 메뉴를 편집할 때는 [MainMenu.unity](Assets/Scenes/MainMenu.unity)를 직접 엽니다. 화면은 1280×720을 기준으로 확대되며 한글 UI에는 프로젝트에 포함된 [나눔고딕](Assets/Chi/NanumGothic-Regular.ttf)을 사용합니다. [SIL Open Font License 1.1](Assets/StreamingAssets/NanumGothic-OFL.txt) 원문은 Windows 빌드의 StreamingAssets에도 포함됩니다.
 
 ---
 ## 조작
@@ -34,10 +34,21 @@ Windows 빌드는 Build Profiles에서 Windows를 선택하고 등록된 10개 �
 ---
 ## 화면별 안내
 
-Windows 빌드의 10개 씬에서 촬영한 30개 화면과 상태입니다. 촬영용 실행은 별도 저장 키를 사용합니다. 장비 배치와 보스 패턴 등은 설명할 상태를 지정해 촬영했으며 승리와 패배는 자동 전투 결과입니다.
+Windows 빌드의 11개 씬에서 촬영한 32개 화면과 상태입니다. 촬영용 실행은 별도 저장 키를 사용합니다. 장비 배치와 보스 패턴 등은 설명할 상태를 지정해 촬영했으며 승리와 패배는 자동 전투 결과입니다.
 
 ---
-### 1. 메인 메뉴
+### 1. Paletta Games 시작 화면
+
+우주 배경 위에 팔레트 심볼과 회사명이 차례로 나타납니다. 마지막으로 **Games**와 금빛 장식이 밝아집니다.
+
+![팔레트 심볼이 먼저 나타나고 회사명이 밝아지는 장면](Docs/Screens/boot-reveal.png)
+
+![Paletta Games 로고 완성 화면](Docs/Screens/boot.png)
+
+약 5초 뒤 메인 메뉴로 자동 전환됩니다. 마우스 왼쪽 버튼, Esc, Space, Enter 또는 게임패드의 시작 버튼으로 건너뛸 수 있습니다. 게임 도중 메뉴로 돌아올 때는 로고가 다시 나오지 않습니다.
+
+---
+### 2. 메인 메뉴
 
 새 게임으로 숲에 도전합니다. 지역 완료 기록이 없을 때는 이어하기가 비활성화됩니다.
 
@@ -48,21 +59,21 @@ Windows 빌드의 10개 씬에서 촬영한 30개 화면과 상태입니다. 촬
 ![플레이 방법 아이콘에 마우스를 올린 모습](Docs/Screens/shortcut.png)
 
 ---
-### 2. 환경설정
+### 3. 환경설정
 
 효과음 크기를 조절하고 전체 화면과 창 모드를 전환합니다. 메뉴의 배경과 캐릭터 애니메이션을 끌 수 있습니다.
 
 ![환경설정](Docs/Screens/options.png)
 
 ---
-### 3. 플레이 방법
+### 4. 플레이 방법
 
 자동 전투와 직접 조작하는 스킬, 레일에서 장비를 집는 방법을 안내합니다.
 
 ![플레이 방법](Docs/Screens/help.png)
 
 ---
-### 4. 아이템 도감
+### 5. 아이템 도감
 
 메인 메뉴 오른쪽 위의 책 아이콘이나 전투 중 **무기 도감**을 누릅니다. 오른쪽에는 전체 27종이 표시됩니다. 카드를 선택하면 왼쪽에 큰 그림과 이름, 착용 효과, 기본 수치가 나타납니다.
 
@@ -89,140 +100,140 @@ Windows 빌드의 10개 씬에서 촬영한 30개 화면과 상태입니다. 촬
 ![왕관 조각이 있을 때 해금 버튼](Docs/Screens/unlock.png)
 
 ---
-### 5. 숲 전투와 장비 뽑기
+### 6. 숲 전투와 장비 뽑기
 
 철검을 착용하고 출발합니다. 오른쪽 위에 뽑은 장비 3개가 표시되고, 아래 레일에는 장비가 하나씩 들어옵니다.
 
 ![숲 전투와 장비 뽑기](Docs/Screens/battle.png)
 
 ---
-### 6. 적과 대치
+### 7. 적과 대치
 
 가장 가까운 적이 사거리 안에 들어오면 주인공이 멈추고 배경과 지면도 함께 정지합니다. 장비 레일과 제작은 계속 움직입니다.
 
 ![적과 대치](Docs/Screens/duel.png)
 
 ---
-### 7. 근접 공격
+### 8. 근접 공격
 
 주인공이 검을 휘두르며 앞으로 나옵니다. 전진에 걸리는 시간은 0.14초입니다. 원거리 무기로는 제자리에서 발사합니다.
 
 ![근접 공격](Docs/Screens/strike.png)
 
 ---
-### 8. 타격 후 복귀
+### 9. 타격 후 복귀
 
 주인공은 적중 후 0.20초 동안 원래 위치로 돌아옵니다. 사거리 안에 남은 적이 없으면 달리기를 재개합니다.
 
 ![타격 후 복귀](Docs/Screens/return.png)
 
 ---
-### 9. 몬스터 공격
+### 10. 몬스터 공격
 
 공격 시간이 된 몬스터도 주인공 쪽으로 짧게 다가와 공격한 뒤 물러납니다. 거리를 좁히는 동작은 공격 범위와 피해 계산에 영향을 주지 않습니다.
 
 ![몬스터 공격](Docs/Screens/counter.png)
 
 ---
-### 10. 스킬 발동
+### 11. 스킬 발동
 
 빙결 사슬로 근처의 적을 멈춘 장면입니다. 재사용 대기 중인 기술은 그림이 어두워지고 금색 테두리는 그대로 남습니다.
 
 ![스킬 발동](Docs/Screens/skill.png)
 
 ---
-### 11. 장비 이동
+### 12. 장비 이동
 
 마우스로 장비를 잡으면 해당 장비만 멈춥니다. 레일에서 집은 장비는 손에 든 동안에도 적재량에 포함됩니다.
 
 ![장비 이동](Docs/Screens/drag.png)
 
 ---
-### 12. 제작 시설
+### 13. 제작 시설
 
 대장간은 능력치를 조정하고 마법부여는 속성을 추가합니다. 강화 장치에서는 무기를 최대 +5까지 강화합니다. 완성품을 꺼내야 다음 장비를 넣을 수 있습니다.
 
 ![제작 시설](Docs/Screens/workshop.png)
 
 ---
-### 13. 장비 상세 정보
+### 14. 장비 상세 정보
 
 장비에 마우스를 올리면 등급, 강화 단계, 고유 효과와 가공 결과를 읽을 수 있습니다.
 
 ![장비 상세 정보](Docs/Screens/detail.png)
 
 ---
-### 14. 폐기 경고
+### 15. 폐기 경고
 
 자동 폐기까지 2초 이하가 남은 장비는 테두리가 빨갛게 변합니다. 폐기구에 직접 넣거나 레일 끝을 지나면 장비가 사라집니다.
 
 ![폐기 경고](Docs/Screens/warning.png)
 
 ---
-### 15. 일시정지
+### 16. 일시정지
 
 전투와 운송, 가공이 함께 멈춥니다. 계속하기로 돌아가거나 환경설정과 플레이 방법을 확인합니다.
 
 ![일시정지](Docs/Screens/pause.png)
 
 ---
-### 16. 보스전 준비
+### 17. 보스전 준비
 
 일반 몬스터 29마리를 처치하면 15초 동안 정비할 수 있습니다. 최대 체력의 25%를 한 번 회복합니다.
 
 ![보스전 준비](Docs/Screens/repair.png)
 
 ---
-### 17. 고블린 왕 1단계
+### 18. 고블린 왕 1단계
 
 화면 위쪽의 보스 체력과 접근 거리를 보면서 장비와 스킬을 준비합니다.
 
 ![고블린 왕 1단계](Docs/Screens/boss.png)
 
 ---
-### 18. 고블린 왕 2단계
+### 19. 고블린 왕 2단계
 
 체력이 절반 이하가 되면 부하를 부르고 광역 강타를 사용합니다. 붉은 예고가 보일 때 수호 방벽으로 받는 피해를 줄입니다.
 
 ![고블린 왕 2단계](Docs/Screens/phase.png)
 
 ---
-### 19. 모험 종료
+### 20. 모험 종료
 
 체력이 0이 되면 이번 도전의 진행을 잃습니다. 다시 도전하면 장비와 재화가 초기화되고 영구 해금은 유지됩니다.
 
 ![모험 종료](Docs/Screens/dead.png)
 
 ---
-### 20. 왕국 외곽 숲 완료
+### 21. 왕국 외곽 숲 완료
 
 고블린 왕을 처치하면 총 100골드와 보석 3개, 희귀 이상 장비 1개와 왕관 조각 1개를 받습니다. 완료 상태가 자동 저장됩니다.
 
 ![왕국 외곽 숲 완료](Docs/Screens/win.png)
 
 ---
-### 21. 이어하기
+### 22. 이어하기
 
 메인 메뉴에서 마지막으로 저장한 숲 완료 상태를 불러옵니다. 전투 도중에는 자동 저장되지 않습니다.
 
 ![이어하기](Docs/Screens/continue.png)
 
 ---
-### 22. 새 게임 확인
+### 23. 새 게임 확인
 
 저장이 있을 때 새 게임을 누르면 확인 창이 열립니다. 돌아가기를 누르면 기존 저장이 유지됩니다.
 
 ![새 게임 확인](Docs/Screens/confirm.png)
 
 ---
-### 23. 자유 정비
+### 24. 자유 정비
 
 지역 완료 시점의 장비와 재화, 제작 진행 상태를 확인합니다. 현재 시제품의 플레이 범위는 첫 지역까지입니다.
 
 ![자유 정비](Docs/Screens/rest.png)
 
 ---
-### 24. 제작진
+### 25. 제작진
 
 개발사와 제작 도구를 확인하고 이전 메뉴로 돌아갑니다.
 
@@ -231,10 +242,12 @@ Windows 빌드의 10개 씬에서 촬영한 30개 화면과 상태입니다. 촬
 ---
 ## 씬과 리소스 관리
 
+- `Boot → Canvas → 로고 연출`에서 [우주 배경](Assets/Chi/Brand/Space.png), [팔레트 심볼과 두 줄의 글자](Assets/Chi/Brand/PalettaGames.png), [반짝임](Assets/Chi/Brand/Glint.png)을 개별 편집합니다. 로고 그림은 Unity에서 `Palette`, `Paletta`, `Games` 세 스프라이트로 나뉩니다.
+- `로고 연출`을 선택하고 Animation 창에서 [PalettaIntro](Assets/Chi/Brand/PalettaIntro.anim)의 등장 시점, 위치, 투명도를 조절합니다. `Canvas`에 연결한 [Boot](Assets/Chi/Boot.cs)의 Fade Out과 Fade In으로 전환 시간을 조절합니다.
 - `Armory → Canvas → 무기 도감`의 **선택한 아이템**과 **아이템 목록**에서 상세 정보, 합성·강화 비교 버튼과 카드 배치를 편집합니다.
 - `MainMenu → Canvas → 메인 메뉴 → 바로가기`에서 [아이콘 그림](Assets/Chi/MenuIcons.png)과 테두리, 마우스를 올렸을 때 표시되는 이름을 편집합니다.
-- [씬 폴더](Assets/Scenes)에서 `MainMenu`, `ForestBattle`, `Settings`, `Armory`, `HowToPlay`, `Pause`, `Credits`, `NewGame`, `Defeat`, `Victory`를 편집합니다. 기존 샘플 씬은 빌드 목록에서 제외했습니다.
-- 각 씬의 Hierarchy에서 `Canvas` 아래에 그림, 글자, 버튼이 배치되어 있습니다. 버튼의 On Click 이벤트와 `ChiPage` 연결을 Inspector에서 확인할 수 있습니다. `게임 진행`은 전투와 저장 상태를 씬 전환 중 유지합니다.
+- [씬 폴더](Assets/Scenes)에서 `Boot`, `MainMenu`, `ForestBattle`, `Settings`, `Armory`, `HowToPlay`, `Pause`, `Credits`, `NewGame`, `Defeat`, `Victory`를 편집합니다. 기존 샘플 씬은 빌드 목록에서 제외했습니다.
+- 게임과 메뉴 씬의 Hierarchy에서 `Canvas` 아래에 그림, 글자, 버튼이 배치되어 있습니다. 버튼의 On Click 이벤트와 `ChiPage` 연결을 Inspector에서 확인할 수 있습니다. `게임 진행`은 전투와 저장 상태를 씬 전환 중 유지합니다.
 - `ForestBattle → Canvas → 왕국 외곽 숲 → 제작과 운송 → 스킬`에서 기술별 **스킬 그림**과 **금색 테두리**를 따로 교체합니다. [회전 베기](Assets/Chi/Resources/SkillSlash.png), [빙결 사슬](Assets/Chi/Resources/SkillChain.png), [수호 방벽](Assets/Chi/Resources/SkillWard.png), [공용 테두리](Assets/Chi/Resources/SkillFrame.png)는 각각 투명 PNG입니다.
 - [장비](Assets/Chi/Resources/Gear.json), [몬스터](Assets/Chi/Resources/Forest.json), [초기 재화와 확률](Assets/Chi/Resources/Balance.json)은 JSON으로 관리합니다.
 
@@ -249,7 +262,7 @@ Windows 빌드의 10개 씬에서 촬영한 30개 화면과 상태입니다. 촬
 | +4 철검, 방어구 3개와 장신구 2개를 미리 지급한 시험 | 114.29초에 승리, 체력 77 남음 |
 | 항목별 10,000회 반복 | 회피 481회, 코볼트 강화석 드롭 472회, +4에서 +5 강화 성공 3,941회, 완전 파손 3,017회 |
 | 배경과 공격 동작 | 대치 중 배경 정지, 양쪽의 근접 전진과 복귀, 원거리 제자리 공격, 레일 진행과 전투 후 스크롤 재개 확인 |
-| 한글 | 에디터에서 10개 씬의 문구 148개와 271개 문자 확인 |
+| 한글 | 에디터에서 글자가 있는 10개 씬의 문구 148개와 271개 문자 확인 |
 | 화면과 저장 | 씬 전환, 버튼 클릭, 장비 이동, 보스 보상 중복 방지, 사망 초기화, 완료 저장 복구, 다음 도전의 해금 반영 확인 |
 
 두 전투 시험은 고정 난수로 초당 60단계를 계산했습니다. 첫 지역의 목표 시간 6~8분보다 짧습니다. 실제 플레이어의 장비 선택 시간과 드래그 실수율은 별도 측정이 필요합니다.
