@@ -62,6 +62,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void Finish(Item it,int i) // 시설 결과 처리
     {
+        if (i==0) // 기본 가공
+        {
+            int delta = Rng.value < 0.85f ? (it.type<20 ? 2 : 1) : -1; // 성공과 실패 수치
+            it.bonus += delta; // 영구 가공 보너스
+            Tell("대장간  "+(delta>0 ? "성공 +" : "실패 ")+delta); // 결과 안내
+            return; // 처리 완료
+        }
         Tell(Shop(i)+" 완료"); // 완료 안내
     }
     void ShopsView() // 작업장 화면
