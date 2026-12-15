@@ -14,6 +14,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         bookChanged = true; // 새 화면에서 도감 정보 갱신
         loading = false; // 조작 재개
         hovered = hand = null; // 이전 화면 드래그 정리
+        page.ShowAutoRoll(autoRoll); // 메뉴 복귀 시 체크 상태 복원
         if (page.volume!=null) // 설정 화면 확인
         {
             page.volume.SetValueWithoutNotify(volume); // 저장한 음량 표시
@@ -68,6 +69,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             PlayerPrefs.Save(); // 환경설정 저장
             mode = back; // 이전 화면 복원
             break; // 복귀 처리 끝
+            case "autoRoll": // 자동 뽑기 체크박스
+            autoRoll = page.autoRoll.isOn; // 체크한 동안만 반복
+            page.ShowAutoRoll(autoRoll); // 체크박스 색상 갱신
+            break; // 설정 변경 완료
             case "roll": // 뽑기
             Roll(); // 보석 사용
             break; // 추첨 종료
@@ -129,6 +134,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             }
             return; // 새 씬 연결 대기
         }
+        TryAutoRoll(); // 수동 입력과 체크 해제를 먼저 반영
         Refresh(); // 이미 연결된 요소 갱신
     }
     void Refresh() // 현재 씬의 변경 사항 표시

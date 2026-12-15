@@ -21,6 +21,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void Wallet() // 시작 재화 지급
     {
         rules = JsonUtility.FromJson<Rules>(Resources.Load<TextAsset>("Balance").text); // 수치표 읽기
+        autoRoll = false; // 새 도전과 이어하기에서 자동 소모 방지
         Array.Clear(reels,0,3); // 이전 결과 초기화
         Pool(); // 기본 무기 목록 구성
         gold = rules.gold; // 시작 금액
@@ -28,6 +29,18 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         iron = rules.iron; // 철 지급
         dust = rules.dust; // 가루 지급
         stones = rules.stones; // 강화석 지급
+    }
+    bool autoRoll; // 현재 도전의 자동 뽑기 상태
+    void TryAutoRoll() // 레일 입구가 비었을 때 한 묶음 뽑기
+    {
+        if (!autoRoll || mode!="play" || gems<1 || feed>0) // 체크 상태와 보석 및 투입 시각 확인
+        {
+            return; // 알림 반복 없이 대기
+        }
+        if (At(Queue)==null && CountSlot(Belt)<10) // 남은 대기 장비와 레일 빈자리 확인
+        {
+            Roll(); // 수동과 같은 비용과 확률로 세 개 지급
+        }
     }
     void Roll() // 장비 뽑기 요청
     {

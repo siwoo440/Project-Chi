@@ -179,6 +179,53 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Check(items.Count==originalCount && serial==originalSerial && gold==originalGold && gems==originalGems && At(12).level==0 && At(12).tier==0,"도감 자원 보존"); // 실제 상태 확인
         Debug.Log("CHI_BOOK_OK"); // 결과 기록
     }
+    void PressAutoRoll(bool box) // 체크박스와 이름의 클릭 범위 검사
+    {
+        var toggle = page.autoRoll; // 씬의 자동 뽑기 요소
+        var boxRect = (RectTransform)toggle.targetGraphic.transform; // 정사각형 테두리
+        Check(Mathf.Approximately(boxRect.rect.width,boxRect.rect.height) && boxRect.rect.width>0,"자동 체크박스 크기"); // 정사각형 확인
+        var targetRect = box ? boxRect : toggle.GetComponentInChildren<UnityEngine.UI.Text>().rectTransform; // 누를 위치
+        Canvas.ForceUpdateCanvases(); // 화면 위치 갱신
+        var events = UnityEngine.EventSystems.EventSystem.current; // 실제 입력 처리기
+        var hit = new UnityEngine.EventSystems.PointerEventData(events); // 왼쪽 클릭
+        hit.position = RectTransformUtility.WorldToScreenPoint(null,targetRect.TransformPoint(targetRect.rect.center)); // 화면 좌표
+        var targets = new List<UnityEngine.EventSystems.RaycastResult>(); // 클릭 대상 목록
+        events.RaycastAll(hit,targets); // 가려진 요소 확인
+        Check(targets.Count>0 && targets[0].gameObject==toggle.gameObject,"자동 뽑기 클릭 범위"); // 수동 버튼과 분리
+        UnityEngine.EventSystems.ExecuteEvents.Execute(toggle.gameObject,hit,UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler); // 연결된 체크박스 누르기
+    }
+
+    System.Collections.IEnumerator CheckAutoToggle() // 전투 씬의 자동 뽑기 검사
+    {
+        var random = Rng.state; // 다음 촬영의 난수 보존
+        int start = gems; // 시작 보석
+        Check(!page.autoRoll.isOn && !autoRoll,"자동 뽑기 시작 상태"); // 체크 해제 확인
+        PressAutoRoll(true); // 사각형 누르기
+        yield return Ready(); // 실제 자동 뽑기 대기
+        Check(autoRoll && page.autoRoll.isOn && gems==start-1 && CountSlot(Queue)==3,"자동 뽑기 첫 묶음"); // 첫 비용 확인
+        Transport(3*Pitch/rules.railSpeed+0.001f); // 세 장비 투입 완료
+        yield return Ready(); // 다음 자동 결제
+        Check(gems==start-2 && CountSlot(Belt)==3 && CountSlot(Queue)==3,"자동 뽑기 반복"); // 두 번째 비용 확인
+        Transport(1.4f); // 두 번째 묶음 표시
+        clock = travel = 3.2f; // 룰렛 결과가 보이는 시각
+        Spawn(0,4.8f); // 이동 중인 슬라임
+        Spawn(3,7.2f); // 뒤따르는 박쥐
+        yield return Shot("auto-roll"); // 자동 뽑기 화면
+        Press("pause","pause"); // 전투 정지
+        yield return Ready(); // 정지 화면 대기
+        Press("play","play"); // 전투 화면 복귀
+        yield return Ready(); // 체크 상태 복원 대기
+        Check(page.autoRoll.isOn && autoRoll && gems==start-2,"자동 뽑기 상태 복원"); // 재진입 중 보석 보존
+        Check(page.autoRoll.targetGraphic.color.g>0.7f && page.autoRoll.graphic.canvasRenderer.GetAlpha()>0.9f,"금색 체크 표시"); // 메뉴에서 복귀한 모양 확인
+        PressAutoRoll(false); // 자동 글자로 해제
+        Transport(2); // 다음 뽑기 시각 경과
+        yield return Ready(); // 해제 반영 확인
+        Check(!autoRoll && !page.autoRoll.isOn && gems==start-2 && At(Queue)==null,"자동 뽑기 중지"); // 추가 소모 방지
+        ResetRun(); // 수동 뽑기 검사 준비
+        Rng.state = random; // 기존 촬영 순서 복원
+        Debug.Log("CHI_AUTO_UI_OK"); // 체크박스 검사 성공
+    }
+
     System.Collections.IEnumerator Capture() // 화면 문서화
     {
         capture = true; // 자동 진행 정지
@@ -226,6 +273,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         Press("start","play"); // 실제 새 게임 버튼
         yield return Ready(); // 전투 준비
+        yield return CheckAutoToggle(); // 자동 뽑기와 해제 확인
         Press("roll","play"); // 실제 뽑기 버튼
         Check(gems==4,"뽑기 버튼"); // 비용 확인
         Roll(); // 두 번째 뽑기

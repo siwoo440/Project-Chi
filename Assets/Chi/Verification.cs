@@ -49,6 +49,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void Verify() // 통합 검증
     {
         CheckMotion(); // 전투 거리와 복귀 검사
+        CheckAutoRoll(); // 자동 뽑기 대기와 재개 검사
         Rng.InitState(211); // 재현 가능한 난수
         CheckRail(); // 레일 시험
         Check(pool.Count==10 && gear.Length==27,"초기 장비 표"); // 장비 수 확인

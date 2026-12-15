@@ -14,6 +14,48 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             throw new InvalidOperationException(reason); // 원인 기록
         }
     }
+    void CheckAutoRoll() // 자동 뽑기 조건 검사
+    {
+        mode = "play"; // 전투 상태
+        ResetRun(); // 시작 보석 준비
+        int start = gems; // 비교할 보석 수
+        TryAutoRoll(); // 기본값 확인
+        Check(!autoRoll && gems==start,"자동 뽑기 기본 해제"); // 자동 차감 방지
+        autoRoll = true; // 반복 시작
+        mode = "pause"; // 일시정지
+        TryAutoRoll(); // 멈춘 상태에서 검사
+        Check(gems==start,"정지 중 보석 보존"); // 메뉴에서 결제 방지
+        mode = "play"; // 전투 복귀
+        gems = 0; // 보석 부족
+        TryAutoRoll(); // 보충 대기
+        Check(gems==0 && At(Queue)==null && notice==0,"보석 부족 대기"); // 반복 알림 방지
+        gems = start; // 보석 보충
+        TryAutoRoll(); // 첫 번째 뽑기
+        TryAutoRoll(); // 다음 프레임
+        Check(gems==start-1 && CountSlot(Queue)==3,"자동 뽑기 중복 방지"); // 세 개 한 묶음
+        Transport(2.5f*Pitch/rules.railSpeed); // 세 번째 장비가 입구에 있는 상태
+        TryAutoRoll(); // 간격 확보 대기
+        Check(gems==start-1 && CountSlot(Belt)==3 && At(Queue)==null,"입구 간격 대기"); // 추가 소모 방지
+        Transport(Pitch/rules.railSpeed); // 입구 비우기
+        Roll(); // 수동 뽑기 우선
+        TryAutoRoll(); // 같은 프레임의 자동 요청
+        Check(gems==start-2 && CountSlot(Queue)==3,"수동과 자동 중복 방지"); // 보석 한 개만 지불
+        ResetRun(); // 레일 포화 준비
+        autoRoll = true; // 자동 뽑기 선택
+        for (int i=0;i<10;i++) // 레일 채우기
+        {
+            Make(1,0,Belt).pos = (i+1)*Pitch; // 일정한 간격의 장비
+        }
+        TryAutoRoll(); // 빈자리 대기
+        Check(gems==start && At(Queue)==null,"가득 찬 레일 대기"); // 보석 보존
+        At(Belt).slot = 0; // 첫 장비 보관
+        TryAutoRoll(); // 빈자리 확인
+        Check(gems==start-1 && CountSlot(Queue)==3,"빈자리에서 자동 재개"); // 재개 확인
+        ResetRun(); // 다음 검사 준비
+        Check(!autoRoll,"새 도전 자동 해제"); // 이전 설정 초기화
+        Debug.Log("CHI_AUTO_RULES_OK"); // 조건 검사 성공
+    }
+
     void CheckRail() // 레일 통합 시험
     {
         mode = "play"; // 자동 시험 진입

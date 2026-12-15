@@ -21,6 +21,7 @@ public sealed class ChiPage : MonoBehaviour // 씬마다 저장된 화면 연결
     public Element[] links; // 하이라키 요소 목록
     public Texture2D[] equipment,creatures; // 장비와 몬스터 원본
     public Slider volume; // 음량 조절 막대
+    public Toggle autoRoll; // 전투 씬의 자동 뽑기 체크박스
     readonly Dictionary<string,Element> map = new Dictionary<string,Element>(); // 이름별 요소 연결
     public Element this[string key] => map[key]; // 연결된 요소 찾기
     bool layoutCaptured; // 스크립트 재로드 전 기준 위치 보관 여부
@@ -41,6 +42,15 @@ public sealed class ChiPage : MonoBehaviour // 씬마다 저장된 화면 연결
     public void Click(string command) // 인스펙터 버튼 연결
     {
         Chi.Session.SelectAction(command); // 선택한 버튼 처리
+    }
+    public void ShowAutoRoll(bool active) // 자동 뽑기 표시
+    {
+        if (autoRoll==null) // 체크박스가 없는 화면
+        {
+            return; // 표시 생략
+        }
+        autoRoll.SetIsOnWithoutNotify(active); // 클릭 재호출 없이 상태 복원
+        autoRoll.targetGraphic.color = active ? new Color32(255,210,97,255) : new Color32(23,16,34,255); // 선택한 칸만 금색으로 강조
     }
     public void SetVolume(float value) // 인스펙터 슬라이더 연결
     {
