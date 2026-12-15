@@ -30,13 +30,20 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         foreach (var m in mobs) // 화면 속 적 순회
         {
-            m.delay -= dt; // 다음 공격까지 대기
+            m.stun -= dt; // 기절 시간 차감
+            m.slow -= dt; // 둔화 시간 차감
+            if (m.stun > 0 || m.hp <= 0) // 행동 가능 여부
+            {
+                continue; // 행동 생략
+            }
+            float elapsed = dt*(m.slow>0 ? 0.7f : 1); // 둔화 반영
+            m.delay -= elapsed; // 다음 공격까지 대기
             if (m.x <= m.reach && m.delay <= 0) // 타격 거리와 시간 확인
             {
                 Hurt(m.power); // 주인공 피해 적용
                 m.delay = 2; // 다음 공격 준비
             }
-            m.x = Max(m.reach,m.x-m.speed*dt); // 공격 거리에서 정지
+            m.x = Max(m.reach,m.x-m.speed*elapsed); // 공격 거리에서 정지
         }
     }
     void DrawMobs() // 적 표시

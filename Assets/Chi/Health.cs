@@ -16,7 +16,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void Hurt(int amount) // 주인공 피격
     {
-        hp = Max(0,hp-Damage(amount,Guard)); // 피해만큼 체력 감소
+        hp = Max(0,hp-Max(1,FloorToInt(Damage(amount,Guard)*(shield>0 ? 0.4f : 1)))); // 피해만큼 체력 감소
         if (hp == 0) // 패배 확인
         {
             mode = "dead"; // 진행 중단
@@ -32,6 +32,6 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Panel(new Rect(16,14,288,72),Gold); // 체력창
         Text(new Rect(30,19,260,25),"왕국 외곽 숲    ·    모험가",17,Gold); // 지역 안내
         Bar(new Rect(28,46,264,29),hp/(float)MaxHp,new Color32(202,52,64,255)); // 현재 체력 비율
-        Text(new Rect(28,46,264,29),hp+" / "+MaxHp,17,Cream); // 남은 체력
+        Text(new Rect(28,46,264,29),hp+" / "+MaxHp+(shield>0 ? "   방벽" : ""),17,Cream); // 남은 체력
     }
 }
