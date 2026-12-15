@@ -21,6 +21,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void Wallet() // 시작 재화 지급
     {
         rules = JsonUtility.FromJson<Rules>(Resources.Load<TextAsset>("Balance").text); // 수치표 읽기
+        Array.Clear(reels,0,3); // 이전 결과 초기화
         Pool(); // 기본 무기 목록 구성
         gold = rules.gold; // 시작 금액
         gems = rules.gems; // 보석 지급
@@ -35,13 +36,18 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Tell("보석이 부족합니다"); // 비용 부족 안내
             return; // 결제 차단
         }
-        Make(Pick(),Tier(),Queue); // 대기 장비 생성
+        rolled = clock; // 회전 시작
+        for (int i=0;i<3;i++) // 세 장비 독립 추첨
+        {
+            reels[i] = Make(Pick(),Tier(),Queue); // 대기 순서 유지
+        }
         gems--; // 비용 지불
     }
     void WalletView() // 자원 표시
     {
         Panel(new Rect(1016,14,248,179),Gold); // 슬롯머신 외곽
         Text(new Rect(1020,20,240,33),gold+" G       보석 "+gems,20,Gold); // 현재 금액
+        Reels(); // 세 칸 표시
         if (Button(new Rect(1033,141,214,40),"장비 뽑기  ·  보석 1")) // 뽑기 버튼
         {
             Roll(); // 비용 지불
