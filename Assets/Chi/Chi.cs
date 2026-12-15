@@ -26,7 +26,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void Awake() // 첫 화면 준비
     {
         Application.targetFrameRate = 60; // 초당 목표 화면 수
-        korean = Font.CreateDynamicFontFromOSFont(new string[] { "Malgun Gothic", "맑은 고딕", "Arial" }, 22); // 윈도우 한글 글꼴 선택
+        korean = Font.CreateDynamicFontFromOSFont("Malgun Gothic", 22); // 윈도우 한글 글꼴 선택
         Camera.main.orthographic = true; // 원근 없는 카메라
         Camera.main.backgroundColor = Color.black; // 화면 밖 여백
         ResetRun(); // 플레이 데이터 준비
@@ -107,7 +107,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         float scale = Min(Screen.width/1280f,Screen.height/720f); // 화면 맞춤 비율
         GUI.matrix = Matrix4x4.TRS(new Vector3(Round((Screen.width-Width*scale)/2),Round((Screen.height-Height*scale)/2),0),Quaternion.identity,Vector3.one*scale); // 화면 중앙 정렬
         GUI.BeginGroup(new Rect(0,0,Width,Height)); // 게임 표시 범위
-        label ??= new GUIStyle(GUI.skin.label) { font = korean, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold }; // 기본 한글 모양
+        label ??= new GUIStyle(GUI.skin.label); // 기본 글자 모양
+        label.font = korean; // 한글 글꼴
+        label.alignment = TextAnchor.MiddleCenter; // 가운데 정렬
+        label.fontStyle = FontStyle.Bold; // 굵은 글자
         Box(new Rect(0,0,Width,Height),Ink); // 배경 초기화
         PlayView(); // 전투 화면
         if (notice > 0) // 알림 확인
@@ -120,6 +123,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 
     void PlayView() // 게임 화면 그리기
     {
-        Text(new Rect(0,300,1280,120),"룰렛 대장간",50,Gold); // 게임 이름
+        Landscape(clock); // 숲 배경 이동
+        Runner(370,346,136,clock); // 주인공 달리기
     }
 }
