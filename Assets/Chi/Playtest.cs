@@ -133,6 +133,25 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         unlocks = 0; // 초기 목록
         yield return new WaitForSecondsRealtime(1f); // 글꼴 준비
         yield return Shot("title"); // 시작 화면
+        Check(page.surface.Find("개발사")==null,"이전 하단 문구 삭제"); // 시작 화면 서명 확인
+        Check(page["start"].rect.parent.GetComponent<UnityEngine.UI.RawImage>()==null,"메뉴 바탕 삭제"); // 큰 패널 제거 검사
+        foreach (string key in "collection help credits".Split(' ')) // 상단 바로가기
+        {
+            var icon = page[key].rect; // 버튼 위치
+            var region = page.Area(key); // 기준 해상도 영역
+            Check(region.x>Width*0.7f && region.y<60 && Mathf.Approximately(region.width,region.height),key); // 우측 상단 정사각형 검사
+            var tip = page[key+"Text"].text; // 이름 표시
+            var pointerEvent = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current); // 마우스 이벤트
+            UnityEngine.EventSystems.ExecuteEvents.Execute(icon.gameObject,pointerEvent,UnityEngine.EventSystems.ExecuteEvents.pointerEnterHandler); // 커서 진입
+            Check(tip.gameObject.activeInHierarchy,"이름 표시 "+key); // 안내창 확인
+            if (key=="help") // 도움말 예시 선택
+            {
+                yield return Shot("shortcut"); // 아이콘 안내 촬영
+            }
+            UnityEngine.EventSystems.ExecuteEvents.Execute(icon.gameObject,pointerEvent,UnityEngine.EventSystems.ExecuteEvents.pointerExitHandler); // 커서 이탈
+            Check(!tip.gameObject.activeInHierarchy,"이름 닫기 "+key); // 안내 종료 확인
+        }
+        Debug.Log("CHI_MENU_OK"); // 메뉴 동작 확인
         foreach (string destination in "options help credits collection".Split(' ')) // 메뉴별 촬영
         {
             Press(destination,destination); // 메뉴 버튼 누르기
