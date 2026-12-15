@@ -34,6 +34,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 
     void ResetRun() // 새 도전 준비
     {
+        hp = MaxHp; // 체력 회복
         mobs.Clear(); // 기존 적 정리
         Spawn(1,10); // 첫 고블린 소환
         clock = 0; // 시간 초기화
@@ -127,6 +128,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void PlayView() // 게임 화면 그리기
     {
         Landscape(clock); // 숲 배경 이동
+        HealthView(); // 체력 표시
         DrawMobs(); // 적 그리기
         Runner(370,346,136,clock); // 주인공 달리기
     }

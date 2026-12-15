@@ -30,6 +30,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         foreach (var m in mobs) // 화면 속 적 순회
         {
+            m.delay -= dt; // 다음 공격까지 대기
+            if (m.x <= m.reach && m.delay <= 0) // 타격 거리와 시간 확인
+            {
+                Hurt(m.power); // 주인공 피해 적용
+                m.delay = 2; // 다음 공격 준비
+            }
             m.x = Max(m.reach,m.x-m.speed*dt); // 공격 거리에서 정지
         }
     }
@@ -37,6 +43,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         foreach (var m in mobs) // 등장한 적 순회
         {
+            Bar(new Rect(m.X-38,224,76,8),m.hp/(float)m.limit,Color.red); // 적 체력 비율
             float bob = Abs(Sin(clock*9+m.x))*5; // 발걸음 높이
             Pic("mob"+m.kind,new Rect(m.X-63,239-bob,126,126)); // 적 위치에 그림 표시
         }
