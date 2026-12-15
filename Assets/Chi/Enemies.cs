@@ -19,10 +19,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         var m = new Mob(); // 개별 적 생성
         m.kind = kind; // 그림 번호
-        m.hp = m.limit = 30; // 체력 설정
-        m.speed = 1.25f; // 접근 속도
-        m.power = 6; // 기본 공격력
-        m.armor = 1; // 기본 방어력
+        var data = species[kind]; // 적 수치 선택
+        m.hp = m.limit = data.hp; // 체력 설정
+        m.speed = data.speed; // 접근 속도
+        m.power = data.power; // 기본 공격력
+        m.armor = data.armor; // 기본 방어력
         m.x = x; // 시작 거리
         mobs.Add(m); // 목록 등록
     }
@@ -46,21 +47,38 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 continue; // 행동 생략
             }
             float elapsed = dt*(m.slow>0 ? 0.7f : m.chill>0 ? 0.8f : 1); // 둔화 반영
+            if (m.x>m.reach) // 접근 단계
+            {
+                m.delay = m.kind==7 ? 1.4f : 0.65f; // 공격 전조 시간
+            }
             m.delay -= elapsed; // 다음 공격까지 대기
             if (m.x <= m.reach && m.delay <= 0) // 타격 거리와 시간 확인
             {
+                int beforeHit = hp; // 회피 확인용 체력
                 Hurt(m.power); // 주인공 피해 적용
-                m.delay = 2; // 다음 공격 준비
+                if (hp<beforeHit && m.kind==6) // 숲 거미 공격 적중
+                {
+                    poison = 5; // 중독 적용
+                }
+                if (hp<beforeHit && m.kind==5) // 광부 덫 적중
+                {
+                    trap = 3; // 공격 속도 감소
+                }
+                m.delay = species[m.kind].period; // 다음 공격 준비
             }
-            m.x = Max(m.reach,m.x-m.speed*elapsed); // 공격 거리에서 정지
+            m.x = Max(m.reach,m.x-m.speed*elapsed*(m.kind==4 && m.x<3 ? 3 : 1)); // 공격 거리에서 정지
         }
     }
     void DrawMobs() // 적 표시
     {
         foreach (var m in mobs) // 등장한 적 순회
         {
+            if (m.delay<=0.6f && m.x<=m.reach) // 공격 임박
+            {
+                Text(new Rect(m.X-50,176,100,41),"!",30,Gold); // 전조 표시
+            }
             Bar(new Rect(m.X-38,224,76,8),m.hp/(float)m.limit,Color.red); // 적 체력 비율
-            float bob = Abs(Sin(clock*9+m.x))*5; // 발걸음 높이
+            float bob = Abs(Sin(clock*9+m.x))*5+(m.kind==3 ? 30+Sin(clock*6)*12 : m.kind==4 && m.x>1.2f && m.x<3 ? 26 : 0); // 발걸음 높이
             GUI.color = m.flash>0 ? new Color(1,0.5f,0.5f) : m.stun>0 ? Color.cyan : Color.white; // 상태 표시
             Pic("mob"+m.kind,new Rect(m.X-63,239-bob,126,126)); // 적 위치에 그림 표시
             GUI.color = Color.white; // 색상 복귀

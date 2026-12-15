@@ -1,0 +1,100 @@
+{
+    "entries": [
+        {
+            "name": "녹색 슬라임",
+            "hp": 22,
+            "power": 4,
+            "armor": 0,
+            "speed": 0.75,
+            "coins": 2,
+            "period": 2.4,
+            "iron": 0,
+            "dust": 0.12,
+            "stone": 0
+        },
+        {
+            "name": "고블린 칼잡이",
+            "hp": 30,
+            "power": 6,
+            "armor": 1,
+            "speed": 1.25,
+            "coins": 4,
+            "period": 2,
+            "iron": 0.15,
+            "dust": 0,
+            "stone": 0.02
+        },
+        {
+            "name": "고블린 방패병",
+            "hp": 48,
+            "power": 6,
+            "armor": 4,
+            "speed": 1.05,
+            "coins": 5,
+            "period": 2.3,
+            "iron": 0.2,
+            "dust": 0,
+            "stone": 0.04
+        },
+        {
+            "name": "동굴 박쥐",
+            "hp": 18,
+            "power": 4,
+            "armor": 0,
+            "speed": 2.1,
+            "coins": 2,
+            "period": 2.5,
+            "iron": 0,
+            "dust": 0.14,
+            "stone": 0
+        },
+        {
+            "name": "숲늑대",
+            "hp": 34,
+            "power": 8,
+            "armor": 1,
+            "speed": 1.8,
+            "coins": 4,
+            "period": 2.2,
+            "iron": 0.08,
+            "dust": 0,
+            "stone": 0
+        },
+        {
+            "name": "코볼트 광부",
+            "hp": 28,
+            "power": 6,
+            "armor": 1,
+            "speed": 1.6,
+            "coins": 3,
+            "period": 2.5,
+            "iron": 0.18,
+            "dust": 0,
+            "stone": 0.05
+        },
+        {
+            "name": "숲 거미",
+            "hp": 32,
+            "power": 7,
+            "armor": 1,
+            "speed": 1.4,
+            "coins": 4,
+            "period": 2.6,
+            "iron": 0,
+            "dust": 0.16,
+            "stone": 0
+        },
+        {
+            "name": "고블린 왕",
+            "hp": 500,
+            "power": 18,
+            "armor": 8,
+            "speed": 1.1,
+            "coins": 80,
+            "period": 3.5,
+            "iron": 0.35,
+            "dust": 0.18,
+            "stone": 0.2
+        }
+    ]
+}

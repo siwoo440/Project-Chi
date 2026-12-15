@@ -55,6 +55,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Make(1,0,12); // 기본 철검 생성
         Wallet(); // 초기 자원 준비
         hp = MaxHp; // 체력 회복
+        species ??= JsonUtility.FromJson<Bestiary>(Resources.Load<TextAsset>("Forest").text).entries; // 적 능력 읽기
+        poison = trap = 0; // 상태 해제
         mobs.Clear(); // 기존 적 정리
         Spawn(1,10); // 첫 고블린 소환
         clock = 0; // 시간 초기화
@@ -78,6 +80,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Skills(dt); // 기술 입력
         Fight(dt); // 자동 공격
         invincible -= dt; // 피격 보호 종료 검사
+        Ailment(dt); // 지속 피해
         Advance(dt); // 적 접근
         clock += dt; // 진행 시간 누적
         notice -= dt; // 안내 시간 차감
