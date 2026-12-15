@@ -78,9 +78,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         hit.position = RectTransformUtility.WorldToScreenPoint(null,element.rect.TransformPoint(element.rect.rect.center)); // 버튼 중심 좌표
         var targets = new List<UnityEngine.EventSystems.RaycastResult>(); // 클릭 후보
         events.RaycastAll(hit,targets); // 실제 입력 대상 검사
-        Check(targets.Count>0 && targets[0].gameObject==element.button.gameObject,"클릭 위치 "+command); // 다른 개체의 입력 방해 확인
+        Check(targets.Count>0 && targets[0].gameObject==element.button.gameObject,"클릭 위치 "+command+" / "+(targets.Count>0 ? targets[0].gameObject.name : "대상 없음")); // 다른 개체의 입력 방해 확인
         UnityEngine.EventSystems.ExecuteEvents.Execute(targets[0].gameObject,hit,UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler); // 실제 클릭 전달
         Check(mode==next,command); // 목적지 확인
+        if (mode=="collection" && page.screen==mode) // 도감 연속 조작
+        {
+            BookView(); // 다음 버튼 위치 갱신
+        }
         Debug.Log("CHI_BUTTON "+command); // 성공 기록
     }
     System.Collections.IEnumerator Shot(string title) // 실제 화면 저장
@@ -121,6 +125,56 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Destroy(photo); // 임시 그림 해제
         Debug.Log("SHOT "+title); // 완료 기록
     }
+    System.Collections.IEnumerator CheckBook() // 도감 필터와 수치 검사
+    {
+        int originalCount = items.Count; // 보유 장비 수
+        int originalSerial = serial; // 신규 발급 확인
+        int originalGold = gold; // 골드 보관
+        int originalGems = gems; // 보석 보관
+        for (int i=0;i<gear.Length;i++) // 모든 장비 선택
+        {
+            Press("gear"+i,"collection"); // 실제 카드 클릭
+            Check(bookItem==i && page["preview"].image.texture==page.equipment[i] && page["itemName"].text.text==gear[i].name,"장비 정보"); // 그림과 이름 연결
+        }
+        Press("tab1","collection"); // 무기 분류
+        yield return Ready(); // 무기 카드 입력 준비
+        Check(page["quantity"].text.text.Contains("20종") && !page["gear20"].rect.gameObject.activeSelf,"무기 분류"); // 무기만 표시
+        Press("gear1","collection"); // 철검 선택
+        Press("combineUp","collection"); // 고급 등급
+        Press("combineUp","collection"); // 희귀 등급
+        for (int level=0;level<3;level++) // 세 단계 강화
+        {
+            Press("enhanceUp","collection"); // 예상 강화 증가
+        }
+        Check(page["numbers"].text.text.Contains("(+6)") && page["change"].text.text.Contains("강화 +4"),"철검 14에서 20"); // 실제 공식 대조
+        yield return Shot("weapons"); // 무기 수치 비교
+        Press("combineDown","collection"); // 합성 단계 감소
+        Press("enhanceDown","collection"); // 강화 단계 감소
+        Check(bookTier==1 && bookLevel==2,"미리보기 감소"); // 단계 확인
+        Press("gear7","collection"); // 잠긴 무기 선택
+        Check(tokens==0 && !Unlocked(7) && !page["unlock"].button.interactable,"조각 부족"); // 임의 해금 차단
+        yield return Shot("locked"); // 잠금 안내
+        Press("tab2","collection"); // 장비 분류
+        yield return Ready(); // 켜진 장비 카드의 화면 배치 대기
+        Press("gear24","collection"); // 나무 방패
+        for (int step=0;step<4;step++) // 등급 끝까지 이동
+        {
+            Press("combineUp","collection"); // 한 등급 상승
+        }
+        Check(page["quantity"].text.text.Contains("5종") && !page["combineUp"].button.interactable && !page["enhanceUp"].button.interactable && page["numbers"].text.text.Contains("(+4)"),"장비 합성"); // 방패 수치 검사
+        yield return Shot("armor"); // 방어구 미리보기
+        Press("tab3","collection"); // 장신구 분류
+        yield return Ready(); // 장신구 카드 입력 준비
+        Press("gear26","collection"); // 목걸이 선택
+        Press("combineUp","collection"); // 등급 변경
+        Check(page["quantity"].text.text.Contains("2종") && page["numbers"].text.text.Contains("+10") && !page["enhanceUp"].button.interactable,"장신구 고정 효과"); // 장신구 비교
+        yield return Shot("jewelry"); // 장신구 정보
+        Press("tab0","collection"); // 전체 목록 복구
+        yield return Ready(); // 전체 카드 입력 준비
+        Press("gear1","collection"); // 기본 철검 선택
+        Check(items.Count==originalCount && serial==originalSerial && gold==originalGold && gems==originalGems && At(12).level==0 && At(12).tier==0,"도감 자원 보존"); // 실제 상태 확인
+        Debug.Log("CHI_BOOK_OK"); // 결과 기록
+    }
     System.Collections.IEnumerator Capture() // 화면 문서화
     {
         capture = true; // 자동 진행 정지
@@ -156,6 +210,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             Press(destination,destination); // 메뉴 버튼 누르기
             yield return Shot(destination); // 메뉴 저장
+            if (destination=="collection") // 도감 진입
+            {
+                yield return CheckBook(); // 모든 카드와 탭 확인
+            }
             Press("back","title"); // 뒤로 가기
             yield return Ready(); // 씬 전환 확인
         }
@@ -243,7 +301,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Press("collection","collection"); // 전투 중 도감
         yield return Ready(); // 목록 준비
         int index = Array.FindIndex(gear,a=>!a.initial); // 첫 미해금 장비
-        Press("gear"+index,"collection"); // 해금 실행
+        Press("gear"+index,"collection"); // 잠긴 무기 열람
+        Check(!Unlocked(index) && tokens==1,"선택 시 비용 보존"); // 자동 소비 방지
+        yield return Shot("unlock"); // 조각 보유 상태
+        Press("unlock","collection"); // 별도 버튼으로 해금
         Check(Unlocked(index) && tokens==0 && !pool.Contains(index),"현재 도전 보존"); // 기존 목록 확인
         ResetRun(); // 다음 도전 준비
         Check(pool.Contains(index),"다음 도전 해금"); // 새 목록 확인

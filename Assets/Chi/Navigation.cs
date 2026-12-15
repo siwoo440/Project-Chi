@@ -11,6 +11,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         page = visible; // 현재 화면 보관
         page.Bind(); // 씬에 배치한 요소 등록
+        bookChanged = true; // 새 화면에서 도감 정보 갱신
         loading = false; // 조작 재개
         hovered = hand = null; // 이전 화면 드래그 정리
         if (page.volume!=null) // 설정 화면 확인
@@ -30,15 +31,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             return; // 중복 클릭 방지
         }
-        if (command.StartsWith("gear")) // 도감 선택 확인
+        if (mode=="collection" && command!="back") // 도감 안에서 조작
         {
-            int i = int.Parse(command.Substring(4)); // 무기 번호
-            if (!Unlocked(i) && tokens>0) // 조각 보유량 확인
-            {
-                tokens--; // 해금 비용 지불
-                unlocks |= 1<<i; // 영구 무기 추가
-                SaveMeta(); // 해금 저장
-            }
+            BookAction(command); // 분류와 미리보기 및 해금
             return; // 도감 유지
         }
         switch (command) // 버튼 종류 확인
@@ -171,13 +166,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         else if (mode=="collection") // 도감
         {
-            page.Label("tokens","무기 도감    ·    왕관 조각 "+tokens+"개"); // 보유량 표시
-            for (int i=0;i<20;i++) // 전체 무기 확인
-            {
-                bool active = Unlocked(i); // 획득 여부
-                page.Label("gear"+i+"Text",gear[i].name+"\n"+(active ? "공격 "+gear[i].power : "잠김 · 1개")); // 무기 정보
-                page["icon"+i].image.color = active ? Color.white : Color.gray; // 해금 색상
-            }
+            BookView(); // 선택된 아이템 목록과 정보
         }
         else if (mode=="dead" || mode=="win") // 결과 화면
         {

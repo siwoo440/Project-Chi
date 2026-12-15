@@ -19,6 +19,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         return sum; // 착용 수
     }
+    static int ArmorDefense(Item item) // 장비 한 개의 실제 방어력
+    {
+        int value = item.type==20 ? 2 : item.type==21 ? 3 : item.type==24 ? 4 : 0; // 기본 방어력
+        return Max(0,value+item.bonus+item.tier); // 가공과 등급 반영
+    }
     int ArmorValue() // 총 방어력
     {
         int total = 2-(weapon==10 ? 1 : 0); // 기본 방어와 양날 도끼 보정
@@ -27,7 +32,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             var it = At(i); // 착용 장비 확인
             if (it!=null) // 장비 존재 여부
             {
-                total += Max(0,(it.type==20 ? 2 : it.type==21 ? 3 : it.type==24 ? 4 : 0)+it.bonus+it.tier); // 방어력 누적
+                total += ArmorDefense(it); // 방어력 누적
             }
         }
         return total; // 최종 수치
