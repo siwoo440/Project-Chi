@@ -30,6 +30,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         foreach (var m in mobs) // 화면 속 적 순회
         {
+            m.weak -= dt; // 방어 약화 시간
+            m.flash -= dt; // 피격 색상 시간
             m.stun -= dt; // 기절 시간 차감
             m.slow -= dt; // 둔화 시간 차감
             if (m.stun > 0 || m.hp <= 0) // 행동 가능 여부
@@ -52,7 +54,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             Bar(new Rect(m.X-38,224,76,8),m.hp/(float)m.limit,Color.red); // 적 체력 비율
             float bob = Abs(Sin(clock*9+m.x))*5; // 발걸음 높이
+            GUI.color = m.flash>0 ? new Color(1,0.5f,0.5f) : m.stun>0 ? Color.cyan : Color.white; // 상태 표시
             Pic("mob"+m.kind,new Rect(m.X-63,239-bob,126,126)); // 적 위치에 그림 표시
+            GUI.color = Color.white; // 색상 복귀
         }
     }
 }

@@ -1,0 +1,58 @@
+using System; // 기본 자료형
+using System.Collections.Generic; // 목록과 사전
+using UnityEngine; // 게임 엔진 기능
+using UnityEngine.InputSystem; // 키보드와 마우스
+using static UnityEngine.Mathf; // 수치 계산
+using Rng = UnityEngine.Random; // 무작위 추첨
+
+public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
+{
+    int fired,hits; // 공격을 시작한 무기와 연속 횟수
+    float firedRange; // 공격 시작 사거리
+    Mob previous; // 직전 공격 대상
+    void Impact() // 타격 결과 계산
+    {
+        if (target.hp<=0) // 대상 사망 검사
+        {
+            return; // 빈 공격 종료
+        }
+        hits = previous==target ? hits+1 : 1; // 같은 대상 기록
+        previous = target; // 연속 공격 기준
+        int count = fired==8 || fired==14 || fired==17 ? 3 : fired==3 || fired==10 || fired==13 ? 2 : 1; // 최대 타격 수
+        target.hp -= pending; // 주 대상 피해
+        target.flash = 0.16f; // 명중 표시
+        foreach (var m in mobs) // 추가 대상 확인
+        {
+            if (count>1 && m!=target && m.x<=firedRange && m.hp>0) // 범위와 대상 수 검사
+            {
+                m.hp -= Max(1,pending+FloorToInt(target.armor*0.6f)-FloorToInt(m.armor*0.6f)); // 대상별 방어 보정
+                m.flash = 0.16f; // 피격 표시
+                count--; // 남은 인원
+            }
+        }
+        switch (fired) // 무기별 고유 효과
+        {
+            case 0: // 낡은 단검
+            target.hp -= hits%4==0 ? 4 : 0; // 연속 추가 피해
+            break; // 판정 종료
+            case 7: // 강철 장검
+            target.hp -= hits%3==0 ? 6 : 0; // 세 번째 추가 피해
+            break; // 판정 종료
+            case 2: // 도끼
+            target.hp -= Rng.value<0.2f ? 6 : 0; // 추가 피해 추첨
+            break; // 판정 종료
+            case 11: // 전투 망치
+            if (target.kind!=7 && Rng.value<0.15f) // 기절 가능 확인
+            {
+                target.stun = Max(1,target.stun); // 일반 적 기절
+            }
+            break; // 판정 종료
+            case 12: // 철제 철퇴
+            if (Rng.value<0.2f) // 약화 추첨
+            {
+                target.weak = 3; // 방어 감소 시간
+            }
+            break; // 판정 종료
+        }
+    }
+}

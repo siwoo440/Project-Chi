@@ -33,7 +33,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         windup -= dt; // 공격 준비 진행
         if (target != null && windup <= 0) // 타격 순간
         {
-            target.hp -= pending; // 기록한 피해 적용
+            Impact(); // 기록한 피해 적용
             target = null; // 대상 해제
         }
         mobs.RemoveAll(m => m.hp <= 0); // 쓰러진 적 제거
@@ -46,14 +46,16 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             return; // 적 접근 대기
         }
-        pending = Damage(Power*(Magic(2) ? 1.2f : 1),target.armor)+(Magic(1) ? 4 : 0); // 옵션 적용
+        fired = weapon; // 무기 기록
+        firedRange = Reach; // 사거리 기록
+        pending = Damage(Power*(fired==1 ? 1.05f : 1)*(Magic(2) ? 1.2f : 1),target.armor-(target.weak>0 ? 2 : 0))+(Magic(1) ? 4 : 0); // 옵션 적용
         if (Magic(2)) // 피의 계약 확인
         {
             hp = Max(1,hp-1); // 체력 소모
-        } // 공격 시점 피해 계산
-        if (Rng.value < 0.05f) // 치명타 확률 검사
+        }
+        if (Rng.value < (fired==6 ? 0.1f : 0.05f)) // 치명타 확률 검사
         {
-            pending = FloorToInt(pending*1.5f); // 치명타 피해
+            pending = FloorToInt(pending*(fired==9 ? 1.75f : 1.5f)); // 치명타 피해
         }
         nextHit = Interval/(Magic(4) ? 0.85f : 1); // 다음 공격 시각
         windup = 0.14f; // 타격 준비
