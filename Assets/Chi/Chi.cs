@@ -59,6 +59,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         poison = trap = 0; // 상태 해제
         mobs.Clear(); // 기존 적 정리
         king = null; // 보스 초기화
+        summon = slam = 0; // 패턴 초기화
         phaseTwo = false; // 첫 단계 복원
         wave = sent = kills = 0; // 웨이브 초기화
         spawnTime = 0; // 즉시 소환
