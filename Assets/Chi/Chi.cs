@@ -30,6 +30,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Camera.main.orthographic = true; // 원근 없는 카메라
         Camera.main.backgroundColor = Color.black; // 화면 밖 여백
         Setup(); // 메뉴 준비
+        if (Array.IndexOf(Environment.GetCommandLineArgs(),"-chiCapture")>=0) // 문서 촬영 요청
+        {
+            StartCoroutine(Capture()); // 자동 캡처
+        }
         tokens = PlayerPrefs.GetInt(Key("chi.tokens")); // 해금 재료 복구
         unlocks = PlayerPrefs.GetInt(Key("chi.unlocks")); // 무기 목록 복구
         ResetRun(); // 플레이 데이터 준비
@@ -38,6 +42,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             try // 통합 검증 실행
             {
                 Verify(); // 전투와 경제 검증
+                Walkthrough(false); // 기본 장비 검증
+                Walkthrough(true); // 강화 장비 검증
                 Application.Quit(0); // 정상 종료
             }
             catch (Exception error) // 실패 보고
@@ -82,12 +88,20 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 
     void Update() // 한 프레임 진행
     {
+        if (capture) // 촬영 중 확인
+        {
+            return; // 장면 고정
+        }
         Controls(); // 메뉴 상태 검사
         if (mode != "play") // 플레이 여부 검사
         {
             return; // 정지 상태 유지
         }
-        float dt = Time.deltaTime; // 경과 시간
+        Step(Time.deltaTime); // 프레임 시간 적용
+    }
+
+    void Step(float dt) // 전투 한 단계
+    {
         if (Keyboard.current?.spaceKey.wasPressedThisFrame == true) // 뽑기 단축키
         {
             Roll(); // 슬롯 사용
@@ -98,6 +112,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if (!cleared) // 전투 진행 여부
         {
             Waves(dt); // 적 등장
+        }
+        if (cleared) // 전투 종료 후 정비 상태
+        {
+            notice -= dt; // 정비 알림 시간 차감
+            return; // 추가 피해 및 사망 방지
         }
         Skills(dt); // 기술 입력
         Fight(dt); // 자동 공격
@@ -180,12 +199,17 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         label.fontStyle = FontStyle.Bold; // 굵은 글자
         Box(new Rect(0,0,Width,Height),Ink); // 배경 초기화
         ScreenView(); // 화면 분기
+        if (capture && example=="detail") // 장비 설명 예시
+        {
+            Tooltip(At(0),new Vector2(350,290)); // 실제 도움말 촬영
+        }
         if (notice > 0 && mode=="play") // 알림 확인
         {
             Panel(new Rect(340,15,600,42),Gold); // 알림 바탕
             Text(new Rect(340,15,600,42),note,17,Cream); // 안내 문구
         }
         GUI.EndGroup(); // 화면 범위 종료
+        rendered++; // 화면 출력 확인
     }
 
     void PlayView() // 게임 화면 그리기
