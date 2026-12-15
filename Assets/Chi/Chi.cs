@@ -29,6 +29,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         korean = Font.CreateDynamicFontFromOSFont("Malgun Gothic", 22); // 윈도우 한글 글꼴 선택
         Camera.main.orthographic = true; // 원근 없는 카메라
         Camera.main.backgroundColor = Color.black; // 화면 밖 여백
+        tokens = PlayerPrefs.GetInt("chi.tokens"); // 해금 재료 복구
+        unlocks = PlayerPrefs.GetInt("chi.unlocks"); // 무기 목록 복구
         ResetRun(); // 플레이 데이터 준비
         if (Array.IndexOf(Environment.GetCommandLineArgs(),"-chiTest")>=0) // 시험 실행 구분
         {
@@ -144,7 +146,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         label.alignment = TextAnchor.MiddleCenter; // 가운데 정렬
         label.fontStyle = FontStyle.Bold; // 굵은 글자
         Box(new Rect(0,0,Width,Height),Ink); // 배경 초기화
-        PlayView(); // 전투 표시
+        if (mode=="collection") // 도감 열림 확인
+        {
+            Collection(); // 도감 조작
+        }
+        else // 일반 화면
+        {
+            PlayView(); // 전투 표시
+        }
         DragView(); // 전투 화면
         if (notice > 0) // 알림 확인
         {
@@ -162,6 +171,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         BinView(); // 폐기구 안내
         ConveyorView(); // 레일 표시
         RailView(); // 운송 상태
+        if (Button(new Rect(18,654,138,47),"무기 도감")) // 도감 열기
+        {
+            mode = "collection"; // 전투 정지
+        }
         WalletView(); // 자원 표시
         HealthView(); // 체력 표시
         SkillView(); // 스킬 조작
