@@ -40,6 +40,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         target = null; // 이전 대상 해제
         nextHit = swing = 0; // 공격 초기화
         invincible = 0; // 피격 보호 초기화
+        items.Clear(); // 기존 장비 제거
+        serial = 0; // 번호 초기화
+        Make(1,0,12); // 기본 철검 생성
         Wallet(); // 초기 자원 준비
         hp = MaxHp; // 체력 회복
         mobs.Clear(); // 기존 적 정리

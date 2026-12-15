@@ -35,7 +35,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Tell("보석이 부족합니다"); // 비용 부족 안내
             return; // 결제 차단
         }
-        Tell("장비 번호 "+Pick()+"  ·  등급 "+Tier()); // 추첨 확인
+        Make(Pick(),Tier(),Queue); // 대기 장비 생성
         gems--; // 비용 지불
     }
     void WalletView() // 자원 표시
