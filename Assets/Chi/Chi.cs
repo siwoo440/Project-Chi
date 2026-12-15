@@ -41,6 +41,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         nextHit = swing = 0; // 공격 초기화
         invincible = 0; // 피격 보호 초기화
         items.Clear(); // 기존 장비 제거
+        feed = 0; // 투입 시간 초기화
         serial = 0; // 번호 초기화
         Make(1,0,12); // 기본 철검 생성
         Wallet(); // 초기 자원 준비
@@ -62,6 +63,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             Roll(); // 슬롯 사용
         }
+        Transport(dt); // 장비 운송
         Skills(dt); // 기술 입력
         Fight(dt); // 자동 공격
         invincible -= dt; // 피격 보호 종료 검사
@@ -146,6 +148,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         Landscape(clock); // 숲 배경 이동
         LoadoutView(); // 무기 표시
+        ConveyorView(); // 레일 표시
         RailView(); // 운송 상태
         WalletView(); // 자원 표시
         HealthView(); // 체력 표시
