@@ -12,7 +12,17 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         public int kind,hp,limit,power,armor; // 종류와 전투 수치
         public float x,speed,delay,stun,slow,burn,chill,weak,flash; // 거리와 효과 시간
         public float reach = 1.15f; // 공격 거리
-        public float X => 370 + x * 72; // 화면 위치
+        public float retreat; // 적의 공격 후 복귀 시간
+        public float RestX => 370+x*72+(kind==7 ? 116 : 66)*Clamp01((7-x)/(7-reach)); // 그림 크기에 맞춘 대치 간격
+        public float X // 타격 동작을 반영한 표시 위치
+        {
+            get // 실제 공격 거리와 그림 이동 분리
+            {
+                float approach = x<=reach && stun<=0 && delay>0 ? 1-delay/WindupTime : 0; // 피해 직전 접근
+                float t = Max(approach,retreat/ReturnTime); // 접근과 복귀 중 현재 동작
+                return RestX-SmoothStep(0,kind==7 ? 66 : 56,t); // 주인공 방향 돌진과 후퇴
+            }
+        }
     }
     readonly List<Mob> mobs = new List<Mob>(); // 현재 적
     void Spawn(int kind,float x) // 적 등장
@@ -31,6 +41,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         foreach (var m in mobs) // 화면 속 적 순회
         {
+            m.retreat = Max(0,m.retreat-dt); // 타격 후 제자리 복귀
             m.chill -= dt; // 냉기 시간 감소
             if (m.burn>0) // 화상 확인
             {
@@ -54,6 +65,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             m.delay -= elapsed; // 다음 공격까지 대기
             if (m.x <= m.reach && m.delay <= 0) // 타격 거리와 시간 확인
             {
+                m.retreat = ReturnTime; // 타격 지점에서 복귀 시작
                 int beforeHit = hp; // 회피 확인용 체력
                 Hurt(m.power); // 주인공 피해 적용
                 if (hp<beforeHit && m.kind==6) // 숲 거미 공격 적중

@@ -10,7 +10,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void Attach(ChiPage visible) // 새 씬의 연결 정보 준비
     {
         page = visible; // 현재 화면 보관
-        page.Bind(korean); // 글꼴과 요소 등록
+        page.Bind(); // 씬에 배치한 요소 등록
         loading = false; // 조작 재개
         hovered = hand = null; // 이전 화면 드래그 정리
         if (page.volume!=null) // 설정 화면 확인
@@ -139,7 +139,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void Refresh() // 현재 씬의 변경 사항 표시
     {
         bool battle = mode=="play"; // 전투 여부
-        float time = battle ? clock : motion ? Time.unscaledTime*0.28f : 0; // 배경 이동 시각
+        float time = battle ? travel : motion ? Time.unscaledTime*0.28f : 0; // 배경 이동 시각
         for (int i=0;i<2;i++) // 두 장의 반복 배경
         {
             page.Shift("castle"+i,-Round(time*13%1450)); // 먼 풍경
@@ -148,8 +148,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if (battle || mode=="title") // 주인공이 보이는 장면
         {
             bool attack = battle && swing>0; // 공격 동작 여부
-            int frame = attack ? Clamp((int)((0.34f-swing)*14),0,4) : (int)(time*(battle ? 12 : 32))%6; // 달리기 또는 공격 그림
-            page["hero"].image.uvRect = new Rect(frame/6f,attack ? 0 : 0.5f,1f/6,0.5f); // 현재 프레임만 표시
+            bool ready = battle && (Engaged || cleared); // 대치 중 기본 자세
+            int frame = attack ? Clamp((int)((SwingTime-swing)*5/SwingTime),0,4) : ready ? 0 : (int)(time*(battle ? 12 : 32))%6; // 기본 자세와 달리기 및 공격
+            page["hero"].image.uvRect = new Rect(frame/6f,ready ? 0 : 0.5f,1f/6,0.5f); // 현재 프레임만 표시
+            page.Shift("hero",battle ? Round(HeroStep) : 0); // 공격 직후 원래 위치로 복귀
         }
         if (battle) // 전투 화면
         {

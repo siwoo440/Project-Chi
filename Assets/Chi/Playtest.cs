@@ -150,7 +150,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             Transport(0.6f); // 시간 경과
         }
-        clock = 6.25f; // 동작 시각
+        clock = travel = 6.25f; // 동작과 배경 시각
         Spawn(1,4.1f); // 칼잡이 적
         Spawn(0,6.6f); // 슬라임 적
         Spawn(3,8.8f); // 박쥐 적
@@ -192,6 +192,19 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Boss(0.1f); // 부하 소환
         slam = 1.2f; // 강타 전조
         yield return Shot("phase"); // 두 번째 단계
+        NewRun(); // 근접 동작 촬영 시작
+        spawnTime = 20; // 추가 소환 대기
+        clock = travel = 6.25f; // 숲의 동일한 장소
+        Spawn(1,1.15f); // 가까이 다가온 고블린
+        mobs[0].delay = 0.55f; // 첫 반격 대기
+        Step(0.01f); // 기본 자세
+        yield return Shot("duel"); // 대치 거리
+        Step(WindupTime); // 철검 적중
+        yield return Shot("strike"); // 주인공 전진
+        Step(ReturnTime+0.01f); // 제자리 복귀
+        yield return Shot("return"); // 타격 후 제자리
+        Step(0.20f); // 적 공격
+        yield return Shot("counter"); // 적 전진
         Walkthrough(false); // 기본 철검 자동 전투
         Check(mode=="dead","기본 장비 전투 결과"); // 종료 상태 확인
         yield return Shot("dead"); // 패배 화면

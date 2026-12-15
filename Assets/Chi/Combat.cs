@@ -58,7 +58,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             pending = FloorToInt(pending*(fired==9 ? 1.75f : 1.5f)); // 치명타 피해
         }
         nextHit = Interval*(trap>0 ? 1.3f : 1)/(Magic(4) ? 0.85f : 1); // 다음 공격 시각
-        windup = 0.14f; // 타격 준비
-        swing = 0.34f; // 공격 그림 재생
+        float contact = target.kind==7 ? 138 : 84; // 보스와 일반 적의 그림 크기 보정
+        stepDistance = firedRange>=4 ? 0 : Clamp(target.RestX-370-contact,36,126); // 근접 무기만 타격 지점까지 전진
+        windup = WindupTime; // 타격 준비
+        swing = SwingTime; // 공격 후 원위치 복귀
     }
 }

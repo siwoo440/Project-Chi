@@ -12,8 +12,43 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         return Testing ? "test."+key : key; // 실제 기록 보호
     }
+    void CheckMotion() // 대치와 전진 후 복귀 시험
+    {
+        mode = "play"; // 전투 시험 시작
+        ResetRun(); // 초기 상태
+        spawnTime = 20; // 다른 적 등장 보류
+        Step(0.1f); // 빈 구간 이동
+        float stopped = travel; // 이동한 배경 위치
+        Check(stopped>0,"교전 전 이동"); // 달리기 확인
+        var cargo = Make(1,0,Queue); // 레일 확인용 장비
+        Transport(0.01f); // 첫 투입
+        Spawn(1,1.15f); // 사거리 안에 상대 배치
+        var opponent = mobs[0]; // 상대 보관
+        opponent.delay = 0.55f; // 공격 대기
+        Step(0.01f); // 철검 공격 시작
+        Check(Engaged && HeroStep==0 && opponent.RestX-370>140,"교전 간격"); // 서로 닿기 전 간격
+        Step(WindupTime); // 타격 순간
+        Check(HeroStep>35 && opponent.hp<opponent.limit,"공격 전진"); // 피해 시점과 이동 일치
+        Step(ReturnTime+0.01f); // 복귀 시간 경과
+        Check(HeroStep==0 && travel==stopped && cargo.pos<10,"복귀 및 배경 정지"); // 교전 중 레일 이동
+        Step(0.20f); // 적의 첫 공격
+        Check(opponent.X<opponent.RestX-40,"적 전진"); // 적 타격 자세
+        Step(ReturnTime+0.01f); // 적 복귀
+        Check(opponent.X==opponent.RestX && travel==stopped,"적 복귀"); // 배경 정지 유지
+        opponent.hp = 0; // 전투 종료
+        Step(SwingTime+0.01f); // 마지막 동작 마무리
+        Check(!Engaged && travel>stopped,"배경 이동 재개"); // 정지 해제
+        ResetRun(); // 원거리 시험 초기화
+        At(12).type = 4; // 단궁 선택
+        Spawn(1,5); // 원거리 대상
+        Fight(0.01f); // 원거리 공격 시작
+        Fight(WindupTime); // 명중 시각
+        Check(HeroStep==0 && Engaged,"원거리 제자리 공격"); // 장거리 돌진 방지
+        Debug.Log("CHI_MOTION_OK"); // 검증 완료
+    }
     void Verify() // 통합 검증
     {
+        CheckMotion(); // 전투 거리와 복귀 검사
         Rng.InitState(211); // 재현 가능한 난수
         CheckRail(); // 레일 시험
         Check(pool.Count==10 && gear.Length==27,"초기 장비 표"); // 장비 수 확인

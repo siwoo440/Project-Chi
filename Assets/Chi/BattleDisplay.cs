@@ -34,6 +34,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             page[key].image.texture = page.equipment[it.type]; // 연결한 그림 선택
         }
     }
+    static readonly int[] FootOffsets = { 24,20,22,36,40,31,39,2 }; // 몬스터 그림마다 다른 아래쪽 여백 보정
     void BattleView() // 전투판의 수치와 그림 갱신
     {
         page.Fill("life",hp/(float)MaxHp); // 남은 체력
@@ -64,7 +65,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             }
             var m = mobs[i]; // 전투 중인 적
             bool boss = m.kind==7; // 왕 구분
-            float bob = Abs(Sin(clock*9+m.x))*5+(m.kind==3 ? 30+Sin(clock*6)*12 : m.kind==4 && m.x>1.2f && m.x<3 ? 26 : 0); // 공중 이동
+            float bob = (m.x>m.reach ? Abs(Sin(clock*9+m.x))*5 : 0)+(m.kind==3 ? 30+Sin(clock*6)*12 : m.kind==4 && m.x>1.2f && m.x<3 ? 26 : 0); // 공중 이동
             page.Shift("enemy"+i,Round(m.X-370),-Round(bob)); // 계속 접근
             page.Show("warning"+i,m.delay<=0.6f && m.x<=m.reach); // 적 공격 예고
             page.Show("strip"+i,!boss); // 일반 적 체력
@@ -72,13 +73,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             var art = page["mob"+i].image; // 저장된 그림 요소
             art.texture = page.creatures[m.kind]; // 적 종류별 이미지
             art.rectTransform.sizeDelta = boss ? new Vector2(286,286) : new Vector2(132,132); // 보스 크기 구분
-            page.Shift("mob"+i,0,boss ? -32 : 0); // 보스 발 위치 보정
+            page.Shift("mob"+i,0,FootOffsets[m.kind]); // 잔디 위에 발 위치 정렬
             art.color = m.flash>0 ? new Color(1,0.5f,0.5f) : m.stun>0 ? Color.cyan : Color.white; // 피격 또는 빙결 표시
         }
         page.Show("bolt",target!=null && firedRange>=4); // 투사체 표시
         if (target!=null && firedRange>=4) // 원거리 공격 중
         {
-            page.Shift("bolt",Lerp(0,target.X-409,1-windup/0.14f)); // 투사체 이동
+            page.Shift("bolt",Lerp(0,target.X-409,1-windup/WindupTime)); // 투사체 이동
         }
         for (int i=0;i<18;i++) // 보관함과 착용칸
         {

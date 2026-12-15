@@ -23,17 +23,13 @@ public sealed class ChiPage : MonoBehaviour // 씬마다 저장된 화면 연결
     public Slider volume; // 음량 조절 막대
     readonly Dictionary<string,Element> map = new Dictionary<string,Element>(); // 이름별 요소 연결
     public Element this[string key] => map[key]; // 연결된 요소 찾기
-    public void Bind(Font font) // 이 화면의 위치와 글꼴 준비
+    public void Bind() // 이 화면의 요소와 위치 등록
     {
         foreach (var part in links) // 저장된 요소 순회
         {
             map.Add(part.key,part); // 이름 등록
             part.origin = part.rect.anchoredPosition; // 시작 위치 보관
             part.width = part.rect.rect.width; // 체력 막대 원래 길이 보관
-        }
-        foreach (var line in GetComponentsInChildren<Text>(true)) // 숨긴 문구까지 순회
-        {
-            line.font = font; // 운영체제 한글 글꼴
         }
     }
     public void Click(string command) // 인스펙터 버튼 연결

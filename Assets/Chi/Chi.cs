@@ -9,7 +9,6 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 {
     const int Width = 1280, Height = 720; // 기준 화면 크기
     float clock; // 플레이 시간
-    Font korean; // 한글 글꼴
     string mode = "play"; // 현재 화면
     string note = ""; // 임시 안내 문구
     float notice; // 안내 남은 시간
@@ -30,7 +29,6 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Session = this; // 첫 씬의 진행 관리자 유지
         DontDestroyOnLoad(gameObject); // 씬 전환 시 전투 보존
         Application.targetFrameRate = 60; // 초당 목표 화면 수
-        korean = Font.CreateDynamicFontFromOSFont(new string[] { "Malgun Gothic","맑은 고딕","Arial" },22); // 한글 글꼴 준비
         Setup(); // 소리와 설정 준비
         mode = scenePage.screen; // 직접 연 씬부터 시작
         Attach(scenePage); // 기존 화면 연결
@@ -91,6 +89,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         phaseTwo = false; // 첫 단계 복원
         wave = sent = kills = 0; // 웨이브 초기화
         spawnTime = 0; // 즉시 소환
+        travel = stepDistance = 0; // 배경 위치와 공격 보폭 초기화
         clock = 0; // 시간 초기화
         notice = 0; // 안내 초기화
     }
@@ -138,6 +137,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         invincible -= dt; // 피격 보호 종료 검사
         Ailment(dt); // 지속 피해
         Advance(dt); // 적 접근
+        Travel(dt); // 대치 중 배경 정지
         clock += dt; // 진행 시간 누적
         notice -= dt; // 안내 시간 차감
     }

@@ -12,7 +12,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     class Snapshot // 지역 완료 상태
     {
         public int hp,gold,gems,iron,dust,stones,serial,lost; // 체력과 재화 및 번호
-        public float feed,clock; // 진행 시간
+        public float feed,clock,travel; // 진행 시간
         public List<Item> items; // 장비와 가공 상태
         public List<int> pool; // 시작 시점의 무기 목록
     }
@@ -28,6 +28,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         save.serial = serial; // 고유 번호 기준
         save.lost = lost; // 폐기 개수
         save.feed = feed; // 다음 투입 시간
+        save.travel = travel; // 전투 중 멈춘 배경 위치 보관
         save.clock = clock; // 누적 시간
         save.items = items; // 단일 소유 목록
         save.pool = pool; // 현재 해금 범위
@@ -66,6 +67,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             stones = save.stones; // 강화석 복원
             serial = save.serial; // 번호 복원
             lost = save.lost; // 폐기 개수 복원
+            travel = save.travel; // 달린 거리 복구
             clock = save.clock; // 시간 복원
             feed = save.feed; // 투입 대기 복원
             wave = 3; // 지역 완료 단계
