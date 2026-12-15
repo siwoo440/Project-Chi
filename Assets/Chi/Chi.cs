@@ -42,6 +42,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         invincible = 0; // 피격 보호 초기화
         items.Clear(); // 기존 장비 제거
         hand = null; // 드래그 초기화
+        lost = 0; // 폐기 통계 초기화
         feed = 0; // 투입 시간 초기화
         serial = 0; // 번호 초기화
         Make(1,0,12); // 기본 철검 생성
@@ -150,6 +151,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         Landscape(clock); // 숲 배경 이동
         LoadoutView(); // 무기 표시
+        BinView(); // 폐기구 안내
         ConveyorView(); // 레일 표시
         RailView(); // 운송 상태
         WalletView(); // 자원 표시

@@ -23,8 +23,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 continue; // 이동 제외
             }
             it.pos -= dt*rules.railSpeed; // 왼쪽으로 이동
+            if (!it.warned && it.pos <= rules.railSpeed*2) // 폐기 2초 전
+            {
+                it.warned = true; // 중복 경고 방지
+                Tell(it.tier>=2 ? "희귀 장비 폐기 임박!" : "장비 폐기 2초 전"); // 손실 안내
+            }
             if (it.pos<=0) // 폐기구 도착
             {
+                lost++; // 자동 폐기 수량
                 items.RemoveAt(i); // 반환 없이 소멸
             }
         }
@@ -48,7 +54,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             if (it.slot==Belt && it!=hand) // 레일 소속 확인
             {
                 var r = OnBelt(it); // 장비 위치
-                Panel(r,Rim(it.tier)); // 등급 테두리
+                Panel(r,it.warned ? Color.red : Rim(it.tier)); // 등급 테두리
                 Pic("gear"+it.type,r); // 장비 그림
             }
         }

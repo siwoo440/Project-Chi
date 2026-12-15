@@ -14,6 +14,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void Release(Item it,Vector2 p) // 드롭 처리
     {
+        if (Bin.Contains(p)) // 폐기구 확인
+        {
+            items.Remove(it); // 영구 삭제
+            lost++; // 폐기 수량 증가
+            Tell("직접 폐기 · 반환 없음"); // 선택 결과 표시
+            return; // 처리 완료
+        }
         for (int i=0;i<18;i++) // 보관과 장착 영역 검색
         {
             if (Slot(i).Contains(p) && Move(it,i)) // 올바른 위치로 이동
