@@ -10,7 +10,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     class Mob // 적 한 마리 정보
     {
         public int kind,hp,limit,power,armor; // 종류와 전투 수치
-        public float x,speed,delay,stun,slow,burn,weak,flash; // 거리와 효과 시간
+        public float x,speed,delay,stun,slow,burn,chill,weak,flash; // 거리와 효과 시간
         public float reach = 1.15f; // 공격 거리
         public float X => 370 + x * 72; // 화면 위치
     }
@@ -30,6 +30,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         foreach (var m in mobs) // 화면 속 적 순회
         {
+            m.chill -= dt; // 냉기 시간 감소
+            if (m.burn>0) // 화상 확인
+            {
+                float before = m.burn; // 직전 남은 시간
+                m.burn = Max(0,m.burn-dt); // 화상 경과
+                m.hp -= 2*(CeilToInt(before)-CeilToInt(m.burn)); // 매초 화상 피해
+            }
             m.weak -= dt; // 방어 약화 시간
             m.flash -= dt; // 피격 색상 시간
             m.stun -= dt; // 기절 시간 차감
@@ -38,7 +45,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             {
                 continue; // 행동 생략
             }
-            float elapsed = dt*(m.slow>0 ? 0.7f : 1); // 둔화 반영
+            float elapsed = dt*(m.slow>0 ? 0.7f : m.chill>0 ? 0.8f : 1); // 둔화 반영
             m.delay -= elapsed; // 다음 공격까지 대기
             if (m.x <= m.reach && m.delay <= 0) // 타격 거리와 시간 확인
             {

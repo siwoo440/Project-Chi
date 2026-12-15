@@ -32,6 +32,24 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         switch (fired) // 무기별 고유 효과
         {
+            case 5: // 마법 지팡이
+            target.hp -= Rng.value<0.2f ? 4 : 0; // 추가 마법 피해
+            break; // 판정 종료
+            case 16: // 연사 활
+            target.hp -= hits%4==0 ? pending : 0; // 네 번째 추가 사격
+            break; // 판정 종료
+            case 18: // 불꽃 지팡이
+            if (Rng.value<0.25f) // 화상 추첨
+            {
+                target.burn = 4; // 화상 시간
+            }
+            break; // 판정 종료
+            case 19: // 냉기 지팡이
+            if (Rng.value<0.2f) // 둔화 추첨
+            {
+                target.chill = 3; // 냉기 지속 시간
+            }
+            break; // 판정 종료
             case 0: // 낡은 단검
             target.hp -= hits%4==0 ? 4 : 0; // 연속 추가 피해
             break; // 판정 종료

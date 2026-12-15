@@ -48,12 +48,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         fired = weapon; // 무기 기록
         firedRange = Reach; // 사거리 기록
-        pending = Damage(Power*(fired==1 ? 1.05f : 1)*(Magic(2) ? 1.2f : 1),target.armor-(target.weak>0 ? 2 : 0))+(Magic(1) ? 4 : 0); // 옵션 적용
+        pending = Damage(Power*(fired==1 ? 1.05f : fired==15 && target.x>4 ? 1.15f : 1)*(Magic(2) ? 1.2f : 1),target.armor-(target.weak>0 ? 2 : 0))+(Magic(1) ? 4 : 0); // 옵션 적용
         if (Magic(2)) // 피의 계약 확인
         {
             hp = Max(1,hp-1); // 체력 소모
         }
-        if (Rng.value < (fired==6 ? 0.1f : 0.05f)) // 치명타 확률 검사
+        if (Rng.value < (fired==6 || fired==4 ? 0.1f : 0.05f)) // 치명타 확률 검사
         {
             pending = FloorToInt(pending*(fired==9 ? 1.75f : 1.5f)); // 치명타 피해
         }

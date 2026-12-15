@@ -164,6 +164,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         WalletView(); // 자원 표시
         HealthView(); // 체력 표시
         SkillView(); // 스킬 조작
+        if (target!=null && firedRange>=4) // 원거리 공격 확인
+        {
+            float x = Lerp(409,target.X,1-windup/0.14f); // 투사체 이동
+            Box(new Rect(x,281,24,6),fired==19 ? Color.cyan : Gold); // 탄환 표시
+        }
         DrawMobs(); // 적 그리기
         Runner(370,346,136,clock); // 주인공 달리기
     }
