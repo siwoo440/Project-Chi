@@ -69,6 +69,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             Roll(); // 슬롯 사용
         }
+        Craft(dt); // 시설 가동
         Transport(dt); // 장비 운송
         Skills(dt); // 기술 입력
         Fight(dt); // 자동 공격
@@ -155,6 +156,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         Landscape(clock); // 숲 배경 이동
         LoadoutView(); // 무기 표시
+        ShopsView(); // 제작 시설 표시
         BinView(); // 폐기구 안내
         ConveyorView(); // 레일 표시
         RailView(); // 운송 상태

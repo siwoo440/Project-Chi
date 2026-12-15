@@ -1,0 +1,81 @@
+using System; // 기본 자료형
+using System.Collections.Generic; // 목록과 사전
+using UnityEngine; // 게임 엔진 기능
+using UnityEngine.InputSystem; // 키보드와 마우스
+using static UnityEngine.Mathf; // 수치 계산
+using Rng = UnityEngine.Random; // 무작위 추첨
+
+public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
+{
+    int selected; // 선택된 시설
+    Rect Station(int i) // 작업장 범위
+    {
+        return new Rect(36+i*409,393,387,149); // 세 시설 간격
+    }
+    string Shop(int i) // 시설 이름
+    {
+        return i==0 ? "대장간" : i==1 ? "마법부여" : "강화 장치"; // 시설 번호 변환
+    }
+    void BeginJob(Item it,int i) // 제작 시작
+    {
+        int cost = i==0 ? 8 : i==1 ? 12 : 15; // 작업 비용
+        int material = i==0 ? iron : i==1 ? dust : stones; // 필요 재료
+        if (At(18+i)!=null || it.remaining>0 || gold<cost || material<1) // 시설과 재화 검사
+        {
+            Tell("시설 점유 중 또는 재료 부족"); // 불가 사유 알림
+            return; // 차감 취소
+        }
+        if ((i==0 && it.type>=25) || (i==2 && (it.type>=20 || it.level>=5))) // 가공 종류 제한
+        {
+            Tell("이 장비는 가공할 수 없습니다"); // 대상 안내
+            return; // 투입 차단
+        }
+        gold -= cost; // 가공비 차감
+        iron -= i==0 ? 1 : 0; // 철 차감
+        dust -= i==1 ? 1 : 0; // 가루 차감
+        stones -= i==2 ? 1 : 0; // 강화석 차감
+        it.slot = 18+i; // 착용 해제와 시설 점유
+        it.remaining = i==0 ? 2.5f : i==1 ? 3 : 4; // 대기 시간
+        selected = i; // 작업장 선택
+    }
+    void Craft(float dt) // 가공 진행
+    {
+        var k = Keyboard.current; // 번호키 입력
+        if (k!=null && (k.digit1Key.wasPressedThisFrame || k.digit2Key.wasPressedThisFrame || k.digit3Key.wasPressedThisFrame)) // 시설 선택 검사
+        {
+            selected = k.digit1Key.wasPressedThisFrame ? 0 : k.digit2Key.wasPressedThisFrame ? 1 : 2; // 시설 지정
+            Tell(Shop(selected)+" 선택 · 장비를 끌어 넣으세요"); // 투입 안내
+        }
+        for (int i=0;i<3;i++) // 시설 순회
+        {
+            var it = At(18+i); // 작업물 확인
+            if (it==null || it.remaining<=0) // 빈칸 또는 완료품
+            {
+                continue; // 시간 차감 제외
+            }
+            it.remaining = Max(0,it.remaining-dt); // 남은 시간
+            if (it.remaining<=0) // 완료 시점
+            {
+                Finish(it,i); // 결과 한 번 적용
+            }
+        }
+    }
+    void Finish(Item it,int i) // 시설 결과 처리
+    {
+        Tell(Shop(i)+" 완료"); // 완료 안내
+    }
+    void ShopsView() // 작업장 화면
+    {
+        for (int i=0;i<3;i++) // 시설 세 곳 표시
+        {
+            var r = Station(i); // 위치 확인
+            var it = At(18+i); // 점유 확인
+            Panel(r,i==selected ? Gold : new Color32(147,105,82,255)); // 시설 표시
+            Pic("Shops",new Rect(r.x+5,r.y+4,140,140),i/3f,0,1f/3,1); // 시설 그림
+            Text(new Rect(r.x+142,r.y+10,235,32),(i+1)+"   "+Shop(i),21,Gold); // 시설명
+            string price = i==0 ? "8 G   ·   철 "+iron : i==1 ? "12 G   ·   가루 "+dust : "15 G   ·   강화석 "+stones; // 비용과 보유 재료
+            Text(new Rect(r.x+142,r.y+44,235,26),price,16,Cream); // 재화 표시
+            Text(new Rect(r.x+142,r.y+86,235,36),it==null ? "장비 넣기" : it.remaining.ToString("0.0")+"초",17,Cream); // 상태 안내
+        }
+    }
+}

@@ -14,6 +14,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void Release(Item it,Vector2 p) // 드롭 처리
     {
+        for (int i=0;i<3;i++) // 제작 시설 검사
+        {
+            if (Station(i).Contains(p)) // 투입 위치 확인
+            {
+                BeginJob(it,i); // 가공 시작
+                return; // 드롭 종료
+            }
+        }
         if (Bin.Contains(p)) // 폐기구 확인
         {
             items.Remove(it); // 영구 삭제
@@ -45,7 +53,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         float best = float.MaxValue; // 가장 짧은 거리
         foreach (var it in items) // 선택 가능한 장비 검색
         {
-            if (it.slot==Queue || it.remaining>0) // 작업 중 장비 제외
+            if (it.slot==Queue || it.slot>=18 || it.remaining>0) // 작업 중 장비 제외
             {
                 continue; // 다음 장비
             }
