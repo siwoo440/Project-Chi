@@ -40,6 +40,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         target = null; // 이전 대상 해제
         nextHit = swing = 0; // 공격 초기화
         invincible = 0; // 피격 보호 초기화
+        Wallet(); // 초기 자원 준비
         hp = MaxHp; // 체력 회복
         mobs.Clear(); // 기존 적 정리
         Spawn(1,10); // 첫 고블린 소환
@@ -54,6 +55,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             return; // 정지 상태 유지
         }
         float dt = Time.deltaTime; // 경과 시간
+        if (Keyboard.current?.spaceKey.wasPressedThisFrame == true) // 뽑기 단축키
+        {
+            Roll(); // 슬롯 사용
+        }
         Skills(dt); // 기술 입력
         Fight(dt); // 자동 공격
         invincible -= dt; // 피격 보호 종료 검사
@@ -138,6 +143,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         Landscape(clock); // 숲 배경 이동
         LoadoutView(); // 무기 표시
+        WalletView(); // 자원 표시
         HealthView(); // 체력 표시
         SkillView(); // 스킬 조작
         DrawMobs(); // 적 그리기
