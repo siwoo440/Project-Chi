@@ -244,14 +244,35 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         yield return Shot("skill"); // 발동과 재사용 대기
         glow = 0; // 시연 종료
         hand = At(Belt); // 레일 장비 선택
-        pointer = new Vector2(332,410); // 가공 시설 근처 이동
+        var picked = hand; // 처음 집은 장비
+        float origin = picked.pos; // 선택 직전 위치
+        pointer = new Vector2(384,458); // 가공 시설 근처 이동
         yield return Shot("drag"); // 드래그 상태
-        Release(hand,Slot(0).center); // 실제 보관칸에 놓기
-        hand = null; // 마우스 놓기
+        Check(page["hand"].image.color.a==1 && page["handIcon"].image.color.a==1 && !page["cargo0"].rect.gameObject.activeSelf,"선택 장비 불투명 표시"); // 드래그 표시 확인
+        EndDrag(new Vector2(3,70)); // 왼쪽 위의 빈 공간에 놓기
+        Check(hand==null && picked.slot==Belt && picked.pos==origin && lost==0,"빈 영역에서 원위치"); // 가로 좌표에 따른 폐기 방지
+        hand = picked; // 같은 장비 재선택
+        EndDrag(Slot(picked.type<20 ? 13 : 12).center); // 종류가 다른 장착 칸
+        Check(picked.slot==Belt && picked.pos==origin && lost==0,"장착 실패 후 복귀"); // 실패한 장비 이동 확인
+        hand = picked; // 다시 선택
+        EndDrag(Slot(0).center); // 실제 보관칸에 놓기
         Check(At(0)!=null,"보관 위치"); // 보관 결과 확인
         Release(At(Belt),Slot(1).center); // 두 번째 장비 보관
         Release(Make(2,1,2),Station(0).center); // 실제 대장간 위치에 도끼 투입
         Check(At(18)!=null,"대장간 위치"); // 좌표 연동 확인
+        var blocked = At(Belt); // 세 번째 장비 선택
+        float oldPosition = blocked.pos; // 이동 전 위치
+        int beforeGold = gold; // 가공 전 골드
+        hand = blocked; // 레일에서 장비 들기
+        EndDrag(Station(0).center); // 이미 사용 중인 시설
+        Check(gold==beforeGold && blocked.slot==Belt && blocked.pos==oldPosition,"가공 실패 후 복귀"); // 비용과 위치 확인
+        hand = blocked; // 장비 재선택
+        EndDrag(Slot(0).center); // 이미 차 있는 보관 칸
+        Check(At(0)==picked && blocked.slot==Belt && blocked.pos==oldPosition,"보관 실패 후 복귀"); // 양쪽 장비 보존
+        hand = picked; // 보관 장비 선택
+        EndDrag(new Vector2(-1,-1)); // 화면 밖에 놓기
+        Check(At(0)==picked && lost==0,"보관 장비 취소"); // 보관 위치 보존
+        Debug.Log("CHI_DRAG_OK"); // 잘못 놓은 장비 복귀 확인
         BeginJob(Make(5,2,3),1); // 지팡이 마법부여
         Craft(3.1f); // 회수 대기
         BeginJob(Make(7,2,4),2); // 강화 진행
@@ -260,6 +281,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Transport(4.6f); // 앞 장비의 폐기 임박 상태
         Check(At(Belt).warned,"폐기 예고"); // 경고 시점 검사
         yield return Shot("warning"); // 경고와 빨간 테두리
+        hand = At(Belt); // 직접 폐기할 장비
+        var removed = hand; // 폐기 대상 보관
+        int beforeLoss = lost; // 기존 폐기 횟수
+        EndDrag(Bin.center); // 폐기구 안에 놓기
+        Check(!items.Contains(removed) && lost==beforeLoss+1,"직접 폐기"); // 선택한 장비 한 개만 제거
         Press("pause","pause"); // 정지 버튼
         yield return Shot("pause"); // 메뉴 촬영
         Press("play","play"); // 계속하기 버튼

@@ -33,10 +33,43 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Transport(0.5f); // 순서대로 투입
         }
         Check(CountSlot(Belt)==10 && CountSlot(Queue)==5,"레일 포화"); // 대기열 유지
+        float previous = 0; // 직전 장비의 위치
+        foreach (var it in items) // 한꺼번에 뽑은 장비 검사
+        {
+            if (it.slot!=Belt) // 레일에 올라온 장비 확인
+            {
+                continue; // 보관과 대기 장비 제외
+            }
+            if (previous>0) // 두 번째 장비부터 간격 검사
+            {
+                Check(Abs((it.pos-previous)*RailUnit-TreadWidth)<0.01f,"레일 중심 간격"); // 프레임 오차 확인
+            }
+            previous = it.pos; // 다음 비교 위치
+        }
+        Check(treadOffset>0 && rollerAngle>0,"상판과 롤러 동작"); // 운송 애니메이션 검사
         hand = At(Belt); // 장비 잡기
         float start = hand.pos; // 현재 위치
         Transport(11); // 나머지 장비 이동
         Check(items.Contains(hand) && hand.pos==start && lost==9,"드래그 보호"); // 보호 여부
+        var saved = hand; // 오래 잡은 장비
+        EndDrag(); // 직접 취소
+        Check(hand==null && saved.pos==start && saved.slot==Belt,"장시간 드래그 취소"); // 위치 복구 확인
+        ResetRun(); // 겹침 검사 준비
+        var lead = Make(1,0,Belt); // 보호할 장비
+        var tail = Make(2,0,Belt); // 뒤 장비
+        lead.pos = 4; // 중간 위치
+        tail.pos = lead.pos+Pitch; // 한 장 간격
+        hand = lead; // 첫 장비 선택
+        Transport(0.45f); // 뒤 장비가 접근한 상황
+        EndDrag(); // 원래 자리 복귀
+        Check(lead.pos==4 && tail.pos>=lead.pos+Pitch-0.0001f && lost==0,"복귀 시 겹침 방지"); // 장비 보존
+        lead.pos = 0.01f; // 폐기 직전 재현
+        hand = lead; // 마지막 순간 선택
+        EndDrag(); // 선택 취소
+        Transport(0.25f); // 복귀 직후
+        Check(items.Contains(lead) && lead.pos==0.01f && lost==0,"폐기 직전 재선택 보호"); // 즉시 폐기 방지
+        Transport(0.8f); // 보호 종료
+        Check(!items.Contains(lead) && lost==1,"정상 자동 폐기"); // 원래 폐기 규칙
         ResetRun(); // 시험 흔적 제거
         Debug.Log("CHI_RAIL_OK"); // 성공 기록
     }

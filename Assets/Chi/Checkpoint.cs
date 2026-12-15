@@ -69,7 +69,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             lost = save.lost; // 폐기 개수 복원
             travel = save.travel; // 달린 거리 복구
             clock = save.clock; // 시간 복원
-            feed = save.feed; // 투입 대기 복원
+            feed = Max(0,save.feed); // 투입 대기 복원
+            SpaceAround(null); // 기존 저장의 좁은 간격 보정
             wave = 3; // 지역 완료 단계
             kills = 29; // 일반전 완료
             cleared = true; // 재보상 방지

@@ -83,7 +83,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         items.Clear(); // 기존 장비 제거
         hand = null; // 드래그 초기화
         lost = 0; // 폐기 통계 초기화
-        feed = 0; // 투입 시간 초기화
+        feed = treadOffset = rollerAngle = 0; // 투입 시각과 벨트 위치 초기화
         selected = 0; // 첫 시설 선택
         serial = 0; // 번호 초기화
         Make(1,0,12); // 기본 철검 생성

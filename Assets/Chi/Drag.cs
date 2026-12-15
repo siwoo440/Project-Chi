@@ -1,28 +1,26 @@
-using System; // 기본 자료형
-using System.Collections.Generic; // 목록과 사전
-using UnityEngine; // 게임 엔진 기능
-using UnityEngine.InputSystem; // 키보드와 마우스
-using static UnityEngine.Mathf; // 수치 계산
-using Rng = UnityEngine.Random; // 무작위 추첨
+using UnityEngine; // 마우스 좌표와 선택 범위
+using UnityEngine.InputSystem; // 드래그 입력
 
-public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
+public sealed partial class Chi : MonoBehaviour // 장비 끌기와 놓기
 {
-    Item hand; // 잡은 장비
+    Item hand; // 손에 든 장비
+
     Rect Bounds(Item it) // 선택 영역
     {
-        return it.slot>=18 ? Station(it.slot-18) : it.slot==Belt ? OnBelt(it) : Slot(it.slot); // 레일 위치
+        return it.slot>=18 ? Station(it.slot-18) : it.slot==Belt ? OnBelt(it) : Slot(it.slot); // 장비가 있는 위치
     }
-    void Release(Item it,Vector2 p) // 드롭 처리
+
+    void Release(Item it,Vector2 p) // 입력한 목적지에만 이동
     {
         for (int i=0;i<3;i++) // 제작 시설 검사
         {
             if (Station(i).Contains(p)) // 투입 위치 확인
             {
-                BeginJob(it,i); // 가공 시작
+                BeginJob(it,i); // 가공 조건 검사와 투입
                 return; // 드롭 종료
             }
         }
-        if (Bin.Contains(p)) // 폐기구 확인
+        if (Bin.Contains(p)) // 폐기구 안에 직접 놓은 경우
         {
             items.Remove(it); // 영구 삭제
             lost++; // 폐기 수량 증가
@@ -31,58 +29,82 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         for (int i=0;i<18;i++) // 보관과 장착 영역 검색
         {
-            if (Slot(i).Contains(p) && Move(it,i)) // 올바른 위치로 이동
+            if (Slot(i).Contains(p)) // 놓은 칸 검사
             {
-                return; // 처리 완료
+                Move(it,i); // 허용된 경우에만 이동
+                return; // 실패 시 기존 소유 위치 유지
             }
         }
-        if (it.slot==Belt) // 레일 출신 여부
+    }
+
+    void EndDrag(Vector2? destination = null) // 놓기와 취소 공통 처리
+    {
+        var it = hand; // 잡았던 장비
+        hand = hovered = null; // 드래그와 도움말 정리
+        if (it==null) // 선택 장비 확인
         {
-            it.pos = Clamp((p.x-146)/106,0.45f,10); // 수직 복귀와 안전 거리
+            return; // 빈손 입력 무시
+        }
+        if (destination.HasValue) // 직접 놓은 경우
+        {
+            Release(it,destination.Value); // 유효한 대상에만 이동
+        }
+        if (it.slot==Belt && items.Contains(it)) // 취소하거나 이동에 실패한 레일 장비
+        {
+            it.rest = it.pos<=rules.railSpeed ? 0.85f : 0.2f; // 끝부분에서 다시 잡을 시간 확보
+            SpaceAround(it); // 처음 집은 위치에 겹치지 않게 복귀
         }
     }
+
+    void OnApplicationFocus(bool focused) // 창 전환 시 입력 정리
+    {
+        if (!focused && hand!=null) // 드래그 도중 포커스 이탈
+        {
+            EndDrag(); // 놓기 판정 없이 복귀
+        }
+    }
+
     void DragView() // 마우스 드래그
     {
         var mouse = Mouse.current; // 현재 마우스
         hovered = null; // 이전 설명 제거
-        if (mouse==null) // 마우스 유무 확인
+        if (mouse==null || mouse.rightButton.wasPressedThisFrame) // 마우스 연결 해제 또는 우클릭
         {
-            return; // 입력 생략
+            EndDrag(); // 선택 취소
+            return; // 같은 프레임의 놓기 무시
         }
         RectTransformUtility.ScreenPointToLocalPointInRectangle(page.surface,mouse.position.ReadValue(),null,out var point); // 실제 화면 좌표 변환
-        Vector2 p = pointer = new Vector2(point.x,-point.y); // 좌측 상단 기준 위치
-        if (mode!="play") // 조작 범위 확인
+        pointer = new Vector2(point.x,-point.y); // 왼쪽 위 기준 위치
+        if (hand==null) // 새 장비 선택 가능
         {
-            return; // 메뉴 입력 제외
-        }
-        Item hover = null; // 선택 후보
-        float best = float.MaxValue; // 가장 짧은 거리
-        foreach (var it in items) // 선택 가능한 장비 검색
-        {
-            if (it.slot==Queue || it.remaining>0) // 작업 중 장비 제외
+            float best = float.MaxValue; // 가장 가까운 장비 거리
+            foreach (var it in items) // 장비 선택 후보
             {
-                continue; // 다음 장비
+                if (it.slot==Queue || it.remaining>0) // 대기 또는 가공 중
+                {
+                    continue; // 선택 제외
+                }
+                Rect area = Bounds(it); // 실제 표시 영역
+                float distance = (area.center-pointer).sqrMagnitude; // 중심과의 거리
+                if (area.Contains(pointer) && distance<best) // 가장 가까운 장비 확인
+                {
+                    hovered = it; // 마우스 아래 장비
+                    best = distance; // 선택 거리 갱신
+                }
             }
-            Rect r = Bounds(it); // 영역 확인
-            float distance = (r.center-p).sqrMagnitude; // 중심과의 거리 비교
-            if (r.Contains(p) && (distance<best || (distance==best && it.pos<hover.pos))) // 동점이면 왼쪽 우선
+            if (mouse.leftButton.wasPressedThisFrame && hovered!=null) // 왼쪽 클릭
             {
-                hover = it; // 대상 선택
-                best = distance; // 거리 갱신
+                hand = hovered; // 원래 위치를 바꾸지 않고 선택
+                hovered = null; // 도움말 숨기기
             }
         }
-        if (mouse.leftButton.wasPressedThisFrame && hover!=null) // 왼쪽 클릭
+        if (hand!=null && mouse.leftButton.wasReleasedThisFrame) // 왼쪽 버튼 놓기
         {
-            hand = hover; // 현재 소유 위치에서 보호
+            EndDrag(pointer); // 놓은 위치 판정
         }
-        if (hand!=null && mouse.leftButton.wasReleasedThisFrame) // 마우스 놓기
+        else if (hand!=null && !mouse.leftButton.isPressed) // 버튼 해제 신호 누락
         {
-            Release(hand,p); // 이동 판정
-            hand = null; // 보호 종료
-        }
-        if (hover!=null && hand==null) // 장비 정보 확인
-        {
-            hovered = hover; // 설명에 표시할 장비
+            EndDrag(); // 입력이 끊긴 경우 복귀
         }
     }
 }

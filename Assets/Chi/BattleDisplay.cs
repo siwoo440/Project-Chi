@@ -110,9 +110,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         page.Show("cast",glow>0); // 기술 연출 표시
         page.Shift("cast",center-370,glow*100); // 기술 대상 위치
         page.Label("effect",lastSkill==0 ? "회전 베기!" : lastSkill==1 ? "빙결 사슬!" : "수호 방벽!"); // 발동 기술
-        for (int i=0;i<10;i++) // 벨트 방향
+        page.Shift("treads",-Round(treadOffset)); // 왼쪽으로 흐르는 금속 상판
+        var turn = Quaternion.Euler(0,0,rollerAngle); // 상판과 맞물리는 회전
+        for (int i=0;i<11;i++) // 하단 롤러
         {
-            page.Shift("arrow"+i,-Round(clock*106%106)); // 왼쪽으로 이동
+            page["roller"+i].rect.localRotation = turn; // 축 중심으로 회전
         }
         int j = 0; // 운송 중 장비 번호
         foreach (var it in items) // 보유 장비 순회
@@ -122,7 +124,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 continue; // 해당 장비 제외
             }
             page.Show("cargo"+j,it!=hand); // 드래그 중 원본 숨김
-            page.Shift("cargo"+j,Round(it.pos*106)); // 레일 진행 거리
+            page.Shift("cargo"+j,Round(it.pos*RailUnit)); // 레일 진행 거리
             page["cargo"+j].image.color = it.warned ? Color.red : Rim(it.tier); // 폐기 경고 색상
             Icon("load"+j,it); // 현재 화물
             j++; // 다음 화물
@@ -141,7 +143,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         page.Show("hand",hand!=null); // 드래그 그림
         if (hand!=null) // 잡은 장비 유무
         {
-            page["hand"].image.texture = page.equipment[hand.type]; // 장비 종류
+            page["hand"].image.color = Rim(hand.tier); // 선택 장비의 불투명 등급 테두리
+            page["handIcon"].image.texture = page.equipment[hand.type]; // 원본 장비 그림
+            page["handIcon"].image.color = Color.white; // 그림의 본래 색과 밝기 유지
             page.Shift("hand",pointer.x-30,pointer.y-30); // 마우스 따라가기
         }
     }

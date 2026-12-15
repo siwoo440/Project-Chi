@@ -1,45 +1,110 @@
-using System; // 기본 자료형
-using System.Collections.Generic; // 목록과 사전
-using UnityEngine; // 게임 엔진 기능
-using UnityEngine.InputSystem; // 키보드와 마우스
-using static UnityEngine.Mathf; // 수치 계산
-using Rng = UnityEngine.Random; // 무작위 추첨
+using System.Collections.Generic; // 레일 정렬 목록
+using UnityEngine; // 좌표와 회전
+using static UnityEngine.Mathf; // 거리 계산
 
-public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
+public sealed partial class Chi : MonoBehaviour // 장비 운송
 {
+    const float RailUnit = 106f; // 레일 한 칸의 픽셀 수
+    const float TreadWidth = 64f; // 철판 한 장의 너비
+    const float Entrance = 10f; // 오른쪽 입구 위치
+    readonly List<Item> beltOrder = new List<Item>(10); // 복귀 시 간격을 맞출 목록
     float feed; // 투입 대기 시간
+    float treadOffset,rollerAngle; // 상판 이동량과 롤러 회전각
+    float Pitch => Max(TreadWidth,Round(rules.feed*rules.railSpeed*RailUnit))/RailUnit; // 철판 한 장 이상의 투입 간격
+
     Rect OnBelt(Item it) // 아이콘 위치
     {
         return page.Area("cargo"+CargoIndex(it)); // 레일 좌표 변환
     }
-    void Transport(float dt) // 컨베이어 이동
+
+    void SpaceAround(Item reserved) // 복귀 자리와 다른 장비 사이의 간격 확보
     {
-        feed -= dt; // 투입 시간 진행
+        beltOrder.Clear(); // 이전 정렬 결과 제거
+        foreach (var it in items) // 레일 위 장비 검색
+        {
+            if (it.slot==Belt && it!=reserved && it!=hand) // 원래 위치를 지킬 장비 제외
+            {
+                beltOrder.Add(it); // 이동 중인 장비 등록
+            }
+        }
+        beltOrder.Sort((a,b)=>a.pos.CompareTo(b.pos)); // 왼쪽 장비부터 정렬
+        float pitch = Pitch; // 최소 중심 거리
+        float right = -pitch; // 왼쪽 끝 기준
+        foreach (var it in beltOrder) // 겹친 장비만 입구 쪽으로 조정
+        {
+            it.pos = Max(it.pos,right+pitch); // 앞 장비와 간격 유지
+            if (reserved!=null && Abs(it.pos-reserved.pos)<pitch-0.0001f) // 복귀 장비와 충돌 확인
+            {
+                it.pos = reserved.pos+pitch; // 복귀 자리 바로 뒤에 배치
+            }
+            if (it.pos>Entrance+0.0001f) // 입구를 넘어선 장비 확인
+            {
+                it.slot = Queue; // 폐기 없이 다시 투입 대기
+                continue; // 다음 장비 검사
+            }
+            right = it.pos = Min(it.pos,Entrance); // 다음 간격의 기준 위치
+        }
+        right = Max(right,reserved?.pos ?? 0f); // 복귀 장비까지 포함한 입구 확인
+        feed = Max(feed,(right+pitch-Entrance)/rules.railSpeed); // 다음 장비의 겹침 방지
+        beltOrder.Clear(); // 임시 참조 정리
+    }
+
+    void AdvanceRail(float dt) // 기존 장비 이동
+    {
+        Item resting = null; // 복귀 직후 보호 대상
         for (int i=items.Count-1;i>=0;i--) // 제거에 안전한 역순 순회
         {
-            Item it = items[i]; // 현재 장비
-            if (it.slot!=Belt || it==hand) // 레일 외부 검사
+            var it = items[i]; // 현재 장비
+            if (it.slot!=Belt || it==hand) // 레일 밖이거나 손에 든 장비 확인
             {
-                continue; // 이동 제외
+                continue; // 현재 위치 보호
             }
-            it.pos -= dt*rules.railSpeed; // 왼쪽으로 이동
-            if (!it.warned && it.pos <= rules.railSpeed*2) // 폐기 2초 전
-            {
-                it.warned = true; // 중복 경고 방지
-                Tell(it.tier>=2 ? "희귀 장비 폐기 임박!" : "장비 폐기 2초 전"); // 손실 안내
-            }
+            float pause = Min(it.rest,dt); // 돌아온 장비의 짧은 대기
+            it.rest -= pause; // 남은 보호 시간 차감
+            it.pos -= (dt-pause)*rules.railSpeed; // 왼쪽으로 이동
             if (it.pos<=0) // 폐기구 도착
             {
                 lost++; // 자동 폐기 수량
                 items.RemoveAt(i); // 반환 없이 소멸
+                continue; // 이미 폐기된 장비 제외
+            }
+            if (pause>0) // 복귀 위치 보호 중
+            {
+                resting = it; // 뒤 장비 간격 확보 대상
+            }
+            if (!it.warned && it.pos<=rules.railSpeed*2) // 폐기 2초 전
+            {
+                it.warned = true; // 중복 경고 방지
+                Tell(it.tier>=2 ? "희귀 장비 폐기 임박!" : "장비 폐기 2초 전"); // 손실 안내
             }
         }
-        var next = At(Queue); // 첫 대기 장비
-        if (next!=null && feed<=0 && CountSlot(Belt)<10) // 투입 조건
+        if (resting!=null) // 복귀한 장비와 충돌 가능성
         {
-            next.slot = Belt; // 레일로 이동
-            next.pos = 10; // 오른쪽 입구 배치
-            feed = rules.feed; // 투입 간격 설정
+            SpaceAround(resting); // 뒤 장비 겹침 방지
+        }
+    }
+
+    void Transport(float dt) // 컨베이어 이동
+    {
+        float pixels = dt*rules.railSpeed*RailUnit; // 진행 거리
+        treadOffset = Repeat(treadOffset+pixels,TreadWidth); // 상판 한 장 단위 반복
+        rollerAngle = Repeat(rollerAngle+pixels/11.5f*Rad2Deg,360f); // 반지름에 맞춘 회전
+        while (dt>0) // 프레임이 길어도 투입 간격 유지
+        {
+            var next = At(Queue); // 첫 대기 장비
+            bool ready = next!=null && CountSlot(Belt)<10; // 입구 투입 가능 여부
+            if (ready && feed<=0) // 다음 장비 출발
+            {
+                next.slot = Belt; // 레일로 이동
+                next.pos = Entrance; // 오른쪽 입구 배치
+                next.warned = false; // 새 운송 경고 준비
+                next.rest = 0; // 복귀 보호 해제
+                feed = Pitch/rules.railSpeed; // 이동 속도에 맞춘 다음 투입 시각
+            }
+            float step = ready ? Min(dt,feed) : dt; // 다음 투입 시각까지의 시간
+            feed = Max(0,feed-step); // 대기 시간 차감
+            AdvanceRail(step); // 같은 시간만큼 이동
+            dt -= step; // 이번 프레임의 남은 시간
         }
     }
 }
