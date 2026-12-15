@@ -1,0 +1,50 @@
+using System; // 기본 자료형
+using System.Collections.Generic; // 목록과 사전
+using UnityEngine; // 게임 엔진 기능
+using UnityEngine.InputSystem; // 키보드와 마우스
+using static UnityEngine.Mathf; // 수치 계산
+using Rng = UnityEngine.Random; // 무작위 추첨
+
+public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
+{
+    Mob target; // 공격 대기 대상
+    float nextHit,windup; // 공격 주기와 준비 시간
+    int pending; // 시작 시점의 피해
+    Mob Nearest(float range) // 가장 가까운 적 검색
+    {
+        Mob best = null; // 선택 초기화
+        foreach (var m in mobs) // 살아 있는 적 검색
+        {
+            if (m.hp > 0 && m.x <= range && (best == null || m.x < best.x)) // 사거리와 우선순위 비교
+            {
+                best = m; // 최근접 적 갱신
+            }
+        }
+        return best; // 검색 결과
+    }
+    void Fight(float dt) // 자동 전투
+    {
+        nextHit -= dt; // 공격 간격 차감
+        swing -= dt; // 공격 동작 진행
+        windup -= dt; // 공격 준비 진행
+        if (target != null && windup <= 0) // 타격 순간
+        {
+            target.hp -= pending; // 기록한 피해 적용
+            target = null; // 대상 해제
+        }
+        mobs.RemoveAll(m => m.hp <= 0); // 쓰러진 적 제거
+        if (nextHit > 0 || target != null) // 공격 중 확인
+        {
+            return; // 다음 기회 대기
+        }
+        target = Nearest(1.6f); // 근접 적 탐색
+        if (target == null) // 대상 부재 확인
+        {
+            return; // 적 접근 대기
+        }
+        pending = Damage(14,target.armor); // 공격 시점 피해 계산
+        nextHit = 0.7f; // 다음 공격 시각
+        windup = 0.14f; // 타격 준비
+        swing = 0.34f; // 공격 그림 재생
+    }
+}
