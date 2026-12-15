@@ -44,6 +44,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         target = null; // 이전 대상 해제
         nextHit = swing = 0; // 공격 초기화
         invincible = 0; // 피격 보호 초기화
+        gear ??= JsonUtility.FromJson<GearTable>(Resources.Load<TextAsset>("Gear").text).entries; // 장비 표 읽기
         items.Clear(); // 기존 장비 제거
         hand = null; // 드래그 초기화
         lost = 0; // 폐기 통계 초기화

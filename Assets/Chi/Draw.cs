@@ -11,7 +11,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void Pool() // 초기 무기 목록
     {
         pool.Clear(); // 이전 목록 비우기
-        pool.AddRange(Array.ConvertAll("0 1 2 3 4 5 6 11 15 19".Split(' '),int.Parse)); // 기본 무기 번호
+        for (int i=0;i<20;i++) // 모든 무기 확인
+        {
+            if (gear[i].initial) // 기본 제공 여부
+            {
+                pool.Add(i); // 추첨 허용
+            }
+        }
     }
     int Pick() // 종류 추첨
     {

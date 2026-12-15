@@ -8,9 +8,9 @@ using Rng = UnityEngine.Random; // 무작위 추첨
 public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
 {
     int weapon => At(12)?.type ?? -1; // 현재 무기 확인
-    int Power => weapon < 0 ? 5 : Max(1,FloorToInt((14+At(12).bonus)*(1+0.1f*At(12).level))); // 기본 공격력
-    float Reach => weapon < 0 ? 1.5f : 1.6f; // 공격 범위
-    float Interval => weapon < 0 ? 1f : 0.7f; // 공격 간격
+    int Power => weapon < 0 ? 5 : Rating(At(12)); // 기본 공격력
+    float Reach => weapon < 0 ? 1.5f : gear[weapon].reach; // 공격 범위
+    float Interval => weapon < 0 ? 1f : gear[weapon].gap; // 공격 간격
     Rect Slot(int i) // 보관과 장착 위치
     {
         return i<12 ? new Rect(25+i%3*54,121+i/3*53,50,50) : new Rect(205+(i-12)%2*52,121+(i-12)/2*53,48,50); // 위치별 화면 좌표

@@ -9,7 +9,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 {
     string Description(Item it) // 장비 옵션 확인
     {
-        string title = "장비 "+(it.type+1)+"  +"+it.level+"   ·   "+("일반 고급 희귀 영웅 전설".Split(' ')[it.tier]); // 이름과 등급
+        string title = gear[it.type].name+"  +"+it.level+"   ·   "+("일반 고급 희귀 영웅 전설".Split(' ')[it.tier]); // 이름과 등급
         string info = "가공 "+it.bonus; // 가공 보정값
         if ((it.magic&1)!=0) // 화염 확인
         {
@@ -23,7 +23,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             info += "   저주 공속 -15%"; // 저주 표시
         }
-        return title+"\n"+info; // 도움말 조합
+        string stats = it.type<20 ? "  공격 "+Rating(it)+" / "+gear[it.type].gap+"초" : ""; // 비교용 성능
+        return title+stats+"\n"+gear[it.type].effect+"\n"+info; // 도움말 조합
     }
     void Tooltip(Item it,Vector2 p) // 장비 정보창
     {
