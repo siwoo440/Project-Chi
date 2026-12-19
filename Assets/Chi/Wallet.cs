@@ -21,6 +21,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void Wallet() // 시작 재화 지급
     {
         rules = JsonUtility.FromJson<Rules>(Resources.Load<TextAsset>("Balance").text); // 수치표 읽기
+        stopRare=stopFull=showRules=false; // 선택 조건 초기화
+        reserve=0; // 기본 소진 허용
+        halt=""; // 이전 사유 삭제
         autoRoll = false; // 새 도전과 이어하기에서 자동 소모 방지
         Array.Clear(reels,0,3); // 이전 결과 초기화
         Pool(); // 기본 무기 목록 구성
@@ -33,7 +36,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     bool autoRoll; // 현재 도전의 자동 뽑기 상태
     void TryAutoRoll() // 레일 입구가 비었을 때 한 묶음 뽑기
     {
-        if (!autoRoll || mode!="play" || gems<1 || feed>0) // 체크 상태와 보석 및 투입 시각 확인
+        if(autoRoll && mode=="play" && stopFull && CountBag()>=12) // 보관함 우선 정지
+        {
+            StopRolling("보관함 가득 참"); // 결제 전 해제
+        }
+        if (!autoRoll || mode!="play" || gems<=reserve || feed>0) // 체크 상태와 보석 및 투입 시각 확인
         {
             return; // 알림 반복 없이 대기
         }
@@ -60,6 +67,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             reels[i] = Make(Pick(),Tier(),Queue); // 대기 순서 유지
         }
-        gems--; // 비용 지불
+        gems--; // 한 묶음 지불
+        if(autoRoll && stopRare && Array.Exists(reels,a=>a.tier>=2)) // 이미 나온 장비 보존
+        {
+            StopRolling("희귀 이상 획득"); // 다음 결제만 중단
+        } // 비용 지불
     }
 }

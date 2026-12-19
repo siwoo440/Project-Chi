@@ -274,6 +274,34 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Press("start","play"); // 실제 새 게임 버튼
         yield return Ready(); // 전투 준비
         yield return CheckAutoToggle(); // 자동 뽑기
+        Press("rule","play"); // 조건 펼치기
+        yield return Ready(); // 레이아웃 반영
+        Press("reserve","play"); // 1개 보유
+        Press("rare","play"); // 희귀 이상 중지
+        Press("full","play"); // 보관함 정지
+        yield return Shot("conditions"); // 조건 화면
+        Check(reserve==1 && stopRare && stopFull,"자동 조건 버튼"); // 연결 확인
+        gems=1; // 보유선
+        autoRoll=true; // 자동 재개 대기
+        TryAutoRoll(); // 보유선 검사
+        Check(gems==1 && CountSlot(Queue)==0,"예약 보석 보존"); // 결제 방지
+        gems=5; // 재화 복구
+        var rngBefore=Rng.state; // 화면 검사 난수 분리
+        rules.tiers[0]=rules.tiers[1]=0; // 희귀 이상 확정 조건
+        TryAutoRoll(); // 1회 결제
+        Check(!autoRoll && gems==4 && CountSlot(Queue)==3,"희귀 정지"); // 다음 결제 차단
+        Transport(2); // 남은 장비 투입
+        Check(CountSlot(Belt)==3,"기결제 장비 투입"); // 투입 보존
+        for(int i=0;i<12;i++) // 보관함 채우기
+        {
+            Make(1,0,i); // 검사 장비
+        }
+        autoRoll=true; // 다시 요청
+        TryAutoRoll(); // 만칸 확인
+        Check(!autoRoll && gems==4,"보관함 정지"); // 차감 없음
+        Rng.state=rngBefore; // 이전 난수 복원
+        ResetRun(); // 규칙과 자원 복원
+        Debug.Log("CHI_OPTIONS_OK"); // 화면 검사
         var sword=At(12); // 철검
         int cash=gold,rock=stones; // 소모 전 수치
         Check(PreviewUpgrade(sword).Contains("유지 10%"),"첫 강화 유지"); // 최저 단계

@@ -69,7 +69,20 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             PlayerPrefs.Save(); // 환경설정 저장
             mode = back; // 이전 화면 복원
             break; // 복귀 처리 끝
-            case "autoRoll": // 자동 뽑기 체크박스
+            case "rule": // 설정 펼치기
+                showRules=!showRules; // 현재 상태 반전
+                break; // 다른 메뉴 차단
+            case "reserve": // 0~5개 순환
+                reserve=(reserve+1)%6; // 보석 보유선
+                break; // 적용
+            case "rare": // 희귀 정지
+                stopRare=!stopRare; // 조건 전환
+                break; // 적용
+            case "full": // 공간 부족 정지
+                stopFull=!stopFull; // 조건 전환
+                break; // 적용
+            case "autoRoll": // 자동 반복
+            halt=""; // 수동 전환 시 사유 제거 // 자동 뽑기 체크박스
             autoRoll = page.autoRoll.isOn; // 체크한 동안만 반복
             page.ShowAutoRoll(autoRoll); // 체크박스 색상 갱신
             break; // 설정 변경 완료

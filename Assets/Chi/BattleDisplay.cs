@@ -38,6 +38,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void BattleView() // 전투판의 수치와 그림 갱신
     {
         BattleEffects(); // 전투 효과 갱신
+        AutoView(); // 조건과 대기 사유 표시
         ShowNumbers(); // 전투 숫자 반영
         page.Fill("life",hp/(float)MaxHp); // 남은 체력
         page.Label("hp",hp+" / "+MaxHp+(shield>0 ? "   방벽" : "")); // 체력 표시
@@ -105,6 +106,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             int icon = spin ? ((int)(clock*30)+i)%27 : reel?.type ?? (i==0 ? 1 : i==1 ? 24 : 25); // 표시 장비
             page["reel"+i].image.texture = page.equipment[icon]; // 뽑기 그림
             page["rim"+i].image.color = reel==null ? new Color32(252,190,88,255) : Rim(reel.tier); // 뽑기 등급
+            float age=clock-rolled-0.15f-i*0.1f; // 각 릴의 정지 이후
+            float pulse=!spin && reel!=null && reel.tier>=2?Clamp01(1-age/0.52f):0; // 희귀 이상 빛
+            page["reel"+i].rect.localScale=Vector3.one*(1-0.18f*pulse*Abs(Sin(age*14))); // 아이콘 반짝임
+            page["rim"+i].image.color=Color.Lerp(page["rim"+i].image.color,Color.white,pulse*0.8f); // 등급 테두리
             var job = At(18+i); // 가공품 상태
             page["shop"+i].image.color = i==selected ? new Color32(255,204,95,255) : new Color32(136,95,73,255); // 시설 선택 표시
             page.Label("price"+i,i==0 ? "8 G   ·   철 "+iron : i==1 ? "12 G   ·   가루 "+dust : "15 G   ·   강화석 "+stones); // 비용과 재료

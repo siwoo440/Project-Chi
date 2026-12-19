@@ -11,7 +11,16 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
         }
         return At(slot)==null || it.slot>=0 && it.slot<12 || CountBag()<12; // 원래 보관 칸 재사용
     }
-    int CountBag() => items.FindAll(a=>a.slot>=0 && a.slot<12).Count; // 실제 보관 수량
+    int CountBag() // 드래그 중 별도 목록을 만들지 않고 계산
+    {
+        int count=0; // 보관 수량
+        foreach(var a in items) // 보관 슬롯만 검사
+        {
+            count+=a.slot>=0 && a.slot<12?1:0; // 수량 증가
+        }
+        return count;
+    }
+     // 실제 보관 수량
     bool Compatible(Item it,int slot) // 이동과 안내에 같은 장착 조건 사용
     {
         int type=it.type; // 분류 기준
