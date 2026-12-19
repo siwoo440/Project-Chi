@@ -19,6 +19,7 @@ public sealed class ChiPage : MonoBehaviour // 씬마다 저장된 화면 연결
     public string screen; // 화면 종류
     public RectTransform surface; // 기준 화면
     public Element[] links; // 하이라키 요소 목록
+    public Texture sword,stances; // 원본과 추가 공격 동작
     public Texture2D[] equipment,creatures; // 장비와 몬스터 원본
     public AudioSource music; // 전투 전용 반복 음악
     public Slider volume; // 음량 조절 막대

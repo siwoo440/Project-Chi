@@ -38,7 +38,18 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
         }
         float flash=Clamp01((invincible-0.17f)/0.18f); // 피격 직후
         page["hero"].image.color=Color.Lerp(Color.white,new Color(1,0.42f,0.48f),flash); // 순간 홍조
-        page.Shift("hero",Round(HeroStep-12*flash)); // 짧은 반동
+        var actor=page["hero"].image; // 실제 전투 캐릭터
+        bool hitting=swing>0; // 공격 중 장비 교체 보호
+        int row=hitting || Engaged || cleared ? Stance(hitting?fired:weapon) : -1; // 교전 자세
+        int span=row==0?124:row==1?218:row==2?158:row==3?166:148; // 프레임별 발 높이 보정
+        actor.texture=row<0?page.sword:page.stances; // 걷기와 교전 분리
+        actor.rectTransform.sizeDelta=new Vector2(span,span); // 실제 키 맞춤
+        if(row>=0) // 추가 무기 계열
+        {
+            int pose=hitting?Clamp((int)((SwingTime-swing)*5/SwingTime),0,4):0; // 준비부터 복귀까지
+            actor.uvRect=new Rect(pose/5f,(3-row)/4f,0.2f,0.25f); // 160픽셀 셀 좌표
+        }
+        page.Shift("hero",Round(HeroStep-12*flash+(148-span)*0.5f),148-span); // 짧은 반동
         bool casting=glow>0; // 스킬 시전
         float u=casting?1-glow/0.4f:1-swing/SwingTime; // 궤적의 진행률
         bool heavy=fired==2 || fired==8 || fired==10 || fired==11 || fired==12; // 중량 무기

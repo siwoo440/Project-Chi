@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: c4fe3e597ab267843a08b6d12be83cdb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7371653568474749399
+    second: Stances_0
+  - first:
+      213: -5811367006249627200
+    second: Stances_1
+  - first:
+      213: -7238532617855684222
+    second: Stances_2
+  - first:
+      213: 4560754614054605799
+    second: Stances_3
+  - first:
+      213: 6363064711644979844
+    second: Stances_4
+  - first:
+      213: 5424058245903026440
+    second: Stances_5
+  - first:
+      213: -8812195609854725615
+    second: Stances_6
+  - first:
+      213: -2371281589323815380
+    second: Stances_7
+  - first:
+      213: -4777805896235673480
+    second: Stances_8
+  - first:
+      213: 8262321028469651695
+    second: Stances_9
+  - first:
+      213: 8037020244544163526
+    second: Stances_10
+  - first:
+      213: -9045097649100406687
+    second: Stances_11
+  - first:
+      213: -8915081253559358635
+    second: Stances_12
+  - first:
+      213: 6034095414902087727
+    second: Stances_13
+  - first:
+      213: 6822581981954087647
+    second: Stances_14
+  - first:
+      213: -9116757474738187521
+    second: Stances_15
+  - first:
+      213: 720818203929666134
+    second: Stances_16
+  - first:
+      213: -1602345060761800227
+    second: Stances_17
+  - first:
+      213: 6757691373388491241
+    second: Stances_18
+  - first:
+      213: -6093402089843131441
+    second: Stances_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Stances_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 485
+        width: 131
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d99d242ddf5d4660800000000000000
+      internalID: 7371653568474749399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_1
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 485
+        width: 129
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c1d01d6f70e95fa0800000000000000
+      internalID: -5811367006249627200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_2
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 485
+        width: 136
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28132a97fe09b8b90800000000000000
+      internalID: -7238532617855684222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_3
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 485
+        width: 141
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e3d276582e0b4f30800000000000000
+      internalID: 4560754614054605799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_4
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 485
+        width: 131
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4822c6c64a52e4850800000000000000
+      internalID: 6363064711644979844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_5
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 325
+        width: 79
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 809041c9c30264b40800000000000000
+      internalID: 5424058245903026440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_6
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 325
+        width: 77
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1123a5728cac4b580800000000000000
+      internalID: -8812195609854725615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_7
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 325
+        width: 72
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c262ee545f3871fd0800000000000000
+      internalID: -2371281589323815380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_8
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 325
+        width: 106
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8781b1de9d2d1bdb0800000000000000
+      internalID: -4777805896235673480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_9
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 325
+        width: 80
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe87c222339a9a270800000000000000
+      internalID: 8262321028469651695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_10
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 165
+        width: 127
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ce8da8945b398f60800000000000000
+      internalID: 8037020244544163526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_11
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 165
+        width: 117
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16046a27c9b597280800000000000000
+      internalID: -9045097649100406687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_12
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 165
+        width: 96
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55ba9d185d4474480800000000000000
+      internalID: -8915081253559358635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_13
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 165
+        width: 131
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f206d025fc96db350800000000000000
+      internalID: 6034095414902087727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_14
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 165
+        width: 126
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fda9a5d3a2eaeae50800000000000000
+      internalID: 6822581981954087647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_15
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 5
+        width: 110
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff2d7de1165ca7180800000000000000
+      internalID: -9116757474738187521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_16
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 5
+        width: 101
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 652ecd0665cd00a00800000000000000
+      internalID: 720818203929666134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_17
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 5
+        width: 123
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd1f0b528a353c9e0800000000000000
+      internalID: -1602345060761800227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_18
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 5
+        width: 113
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e9ea84108428cd50800000000000000
+      internalID: 6757691373388491241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stances_19
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 5
+        width: 110
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcbf6416513ef6ba0800000000000000
+      internalID: -6093402089843131441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Stances_0: 7371653568474749399
+      Stances_1: -5811367006249627200
+      Stances_10: 8037020244544163526
+      Stances_11: -9045097649100406687
+      Stances_12: -8915081253559358635
+      Stances_13: 6034095414902087727
+      Stances_14: 6822581981954087647
+      Stances_15: -9116757474738187521
+      Stances_16: 720818203929666134
+      Stances_17: -1602345060761800227
+      Stances_18: 6757691373388491241
+      Stances_19: -6093402089843131441
+      Stances_2: -7238532617855684222
+      Stances_3: 4560754614054605799
+      Stances_4: 6363064711644979844
+      Stances_5: 5424058245903026440
+      Stances_6: -8812195609854725615
+      Stances_7: -2371281589323815380
+      Stances_8: -4777805896235673480
+      Stances_9: 8262321028469651695
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

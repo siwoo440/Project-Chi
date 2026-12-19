@@ -15016,6 +15016,8 @@ MonoBehaviour:
     image: {fileID: 1850196771}
     text: {fileID: 0}
     button: {fileID: 0}
+  sword: {fileID: 2800000, guid: e032f039db91d295914421d53fe352ea, type: 3}
+  stances: {fileID: 2800000, guid: c4fe3e597ab267843a08b6d12be83cdb, type: 3}
   equipment:
   - {fileID: 2800000, guid: c6248971b0f3fa7f598c3e5c2ec836d3, type: 3}
   - {fileID: 2800000, guid: 1c07b73344b029da6a7eb560ad6288d0, type: 3}

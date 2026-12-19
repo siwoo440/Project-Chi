@@ -514,7 +514,19 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Step(0.01f); // 기본 자세
         yield return Shot("duel"); // 대치 거리
         Step(WindupTime); // 철검 적중
-        yield return Shot("strike"); // 평타
+        yield return Shot("strike"); // 검
+        float originalSwing=swing; // 시점 보존
+        int originalWeapon=fired; // 공격 기록
+        for(int r=0;r<4;r++) // 그림판 행 검사
+        {
+            fired=new[]{4,5,2,3}[r]; // 대표 무기
+            At(12).type=fired; // 장착
+            swing=SwingTime*(r==0?0.52f:0.31f); // 대표 동작
+            yield return Shot(new[]{"bow","staff","heavy","spear"}[r]); // 기록
+            Check(page["hero"].image.texture==page.stances && Approximately(page["hero"].image.uvRect.y,(3-r)/4f),"무기 자세"); // 그림 확인
+        }
+        At(12).type=fired=originalWeapon; // 복원
+        swing=originalSwing; // 시간 복원 // 평타
         Check(numbers[0].value!=null,"일반 피해 표시"); // 실전 숫자
         Pop(520,"32",1); // 치명타 색상 비교
         Pop(370,"회피",3); // 회피 색상 비교
