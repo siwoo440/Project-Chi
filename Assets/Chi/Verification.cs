@@ -48,6 +48,16 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void Verify() // 통합 검증
     {
+        ResetRun(); // 특성 조합 검증
+        traits=255; // 여덟 효과 동시 적용
+        Check(Power==18 && MaxHp==102 && Approximately(Speed,0.8f) && Approximately(Success(4),0.45f),"특성 수치"); // 능력치
+        BeginJob(Make(2,0,0),0); // 주 모루
+        BeginJob(Make(1,0,1),0); // 보조 모루
+        Craft(1.75f); // 단축 시간
+        Check(At(18).remaining==0 && At(21).remaining==0 && iron==1,"동시 가공"); // 재료와 완료
+        ResetRun(); // 새 세션
+        Check(traits==0 && At(21)==null,"특성 초기화"); // 이월 방지
+        Debug.Log("CHI_TRAIT_OK"); // 검증 완료
         CheckMotion(); // 전투 거리와 복귀 검사
         CheckAutoRoll(); // 자동 뽑기 대기와 재개 검사
         Rng.InitState(211); // 재현 가능한 난수

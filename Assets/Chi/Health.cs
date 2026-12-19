@@ -10,7 +10,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     float invincible; // 피격 무적 시간
     float Evade => Min(0.6f,0.05f+0.03f*Worn(23)); // 회피율 상한
     int hp; // 현재 체력
-    int MaxHp => 120+10*Worn(26)-(weapon==9 ? 10 : 0); // 최대 체력
+    int MaxHp => FloorToInt((120+10*Worn(26)-(weapon==9 ? 10 : 0))*(Has(3)?0.85f:1)); // 최대 체력
     int Guard => ArmorValue(); // 기본 방어력
     static int Damage(float power,int armor) // 방어력 반영
     {

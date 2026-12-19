@@ -10,7 +10,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 운송
     readonly List<Item> beltOrder = new List<Item>(10); // 복귀 시 간격을 맞출 목록
     float feed; // 투입 대기 시간
     float treadOffset,rollerAngle; // 상판 이동량과 롤러 회전각
-    float Pitch => Max(TreadWidth,Round(rules.feed*rules.railSpeed*RailUnit))/RailUnit; // 철판 한 장 이상의 투입 간격
+    float Pitch => Max(TreadWidth,Round(rules.feed*Speed*RailUnit))/RailUnit; // 철판 한 장 이상의 투입 간격
 
     Rect OnBelt(Item it) // 아이콘 위치
     {
@@ -45,7 +45,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 운송
             right = it.pos = Min(it.pos,Entrance); // 다음 간격의 기준 위치
         }
         right = Max(right,reserved?.pos ?? 0f); // 복귀 장비까지 포함한 입구 확인
-        feed = Max(feed,(right+pitch-Entrance)/rules.railSpeed); // 다음 장비의 겹침 방지
+        feed = Max(feed,(right+pitch-Entrance)/Speed); // 다음 장비의 겹침 방지
         beltOrder.Clear(); // 임시 참조 정리
     }
 
@@ -61,7 +61,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 운송
             }
             float pause = Min(it.rest,dt); // 돌아온 장비의 짧은 대기
             it.rest -= pause; // 남은 보호 시간 차감
-            it.pos -= (dt-pause)*rules.railSpeed; // 왼쪽으로 이동
+            it.pos -= (dt-pause)*Speed; // 왼쪽으로 이동
             if (it.pos<=0) // 폐기구 도착
             {
                 Melt(it); // 자동 폐기 수량
@@ -72,7 +72,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 운송
             {
                 resting = it; // 뒤 장비 간격 확보 대상
             }
-            if (!it.warned && it.pos<=rules.railSpeed*2) // 폐기 2초 전
+            if (!it.warned && it.pos<=Speed*2) // 폐기 2초 전
             {
                 PlayCue(it.tier>=2?Cue.Alarm:Cue.Wood); // 등급별 경고
                 it.warned = true; // 중복 경고 방지
@@ -87,7 +87,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 운송
 
     void Transport(float dt) // 컨베이어 이동
     {
-        float pixels = dt*rules.railSpeed*RailUnit; // 진행 거리
+        float pixels = dt*Speed*RailUnit; // 진행 거리
         treadOffset = Repeat(treadOffset+pixels,TreadWidth); // 상판 한 장 단위 반복
         rollerAngle = Repeat(rollerAngle+pixels/11.5f*Rad2Deg,360f); // 반지름에 맞춘 회전
         while (dt>0) // 프레임이 길어도 투입 간격 유지
@@ -100,7 +100,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 운송
                 next.pos = Entrance; // 오른쪽 입구 배치
                 next.warned = false; // 새 운송 경고 준비
                 next.rest = 0; // 복귀 보호 해제
-                feed = Pitch/rules.railSpeed; // 이동 속도에 맞춘 다음 투입 시각
+                feed = Pitch/Speed; // 이동 속도에 맞춘 다음 투입 시각
             }
             float step = ready ? Min(dt,feed) : dt; // 다음 투입 시각까지의 시간
             feed = Max(0,feed-step); // 대기 시간 차감

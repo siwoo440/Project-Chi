@@ -38,6 +38,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void BattleView() // 전투판의 수치와 그림 갱신
     {
         BattleEffects(); // 전투 효과 갱신
+        TraitView(); // 특성과 보조 작업 표시
         AutoView(); // 조건과 대기 사유 표시
         ShowNumbers(); // 전투 숫자 반영
         page.Fill("life",hp/(float)MaxHp); // 남은 체력

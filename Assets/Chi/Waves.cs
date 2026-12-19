@@ -58,7 +58,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             gold += 20; // 웨이브 골드
             gems++; // 보석 지급
-            wave++; // 다음 구간
+            wave++; // 다음 웨이브
+            if(wave<3) // 보스 직전은 제외
+            {
+                Offer(); // 다음 특성
+            } // 다음 구간
             sent = 0; // 소환 수 초기화
             spawnTime = wave==3 ? 15 : 2; // 정비 시간
             if (wave==3) // 보스 전 회복

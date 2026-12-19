@@ -32,7 +32,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         float p = Rng.value; // 독립 난수
         int t = 0; // 일반 등급
-        while (t < rules.tiers.Length && p >= rules.tiers[t]) // 누적 확률 비교
+        while (t < rules.tiers.Length && p >= rules.tiers[t]-(Has(1) && t<2?0.08f:0)) // 누적 확률 비교
         {
             t++; // 다음 등급 검사
         }

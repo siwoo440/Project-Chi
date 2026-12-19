@@ -11,6 +11,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     class Item // 장비 개별 정보
     {
         public int id,type,tier,slot,level,bonus,magic; // 번호와 성능 및 소유 위치
+        public float duration; // 투입 당시 소요 시간
         public float pos,remaining; // 레일 위치와 남은 작업 시간
         [NonSerialized] public float rest; // 드래그 복귀 직후 보호 시간
         public bool warned; // 경고 재생 여부

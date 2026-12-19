@@ -6,7 +6,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
     float fallingUntil; // 폐기 연출 종료
     int fallingType; // 마지막 폐기 장비
     readonly float[] readyUntil=new float[3]; // 완료 강조
-    float Duration(int i) => i==0?2.5f:i==1?3:4; // 작업과 진행 막대 공통 시간
+    float Duration(int i) => (i==0?2.5f:i==1?3:4)*(Has(0)?0.7f:1); // 작업과 진행 막대 공통 시간
     void Melt(Item it) // 폐기 카운트와 연출을 한 번만 처리
     {
         PlayCue(Cue.Fall); // 용광로
@@ -21,7 +21,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
             var job=At(18+i); // 현재 작업
             bool busy=job!=null && job.remaining>0; // 가공 중
             page.Show("meter"+i,job!=null); // 비어 있으면 감춤
-            page.Fill("meter"+i,job==null?0:1-job.remaining/Duration(i)); // 실제 진행률
+            page.Fill("meter"+i,job==null?0:1-job.remaining/(job.duration>0?job.duration:Duration(i))); // 실제 진행률
             if(readyUntil[i]>clock && job!=null) // 완료 강조
             {
                 page["shop"+i].image.color=Color.Lerp(Color.green,Color.white,Abs(Sin(clock*10))); // 잠깐 점멸

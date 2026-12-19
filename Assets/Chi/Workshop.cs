@@ -10,7 +10,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     int selected; // 선택된 시설
     Rect Station(int i) // 작업장 범위
     {
-        return page.Area("shop"+i); // 세 시설 간격
+        return page.Area(i==3?"twin":"shop"+i); // 세 시설 간격
     }
     string Shop(int i) // 시설 이름
     {
@@ -20,7 +20,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         int cost = i==0 ? 8 : i==1 ? 12 : 15; // 작업 비용
         int material = i==0 ? iron : i==1 ? dust : stones; // 필요 재료
-        if (At(18+i)!=null || it.remaining>0 || gold<cost || material<1) // 시설과 재화 검사
+        int destination=i==0 && Has(6) && At(18)!=null && it.slot!=18 ? 21 : 18+i; // 첫 칸이 차면 보조 칸
+        if (At(destination)!=null || it.slot==21 && i==0 || it.remaining>0 || gold<cost || material<1) // 시설과 재화 검사
         {
             Tell("시설 점유 중 또는 재료 부족"); // 불가 사유 알림
             return; // 차감 취소
@@ -40,8 +41,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         iron -= i==0 ? 1 : 0; // 철 차감
         dust -= i==1 ? 1 : 0; // 가루 차감
         stones -= i==2 ? 1 : 0; // 강화석 차감
-        it.slot = 18+i; // 착용 해제와 시설 점유
-        it.remaining = Duration(i); // 대기 시간
+        it.slot = destination; // 착용 해제와 시설 점유
+        it.duration=it.remaining=Duration(i); // 대기 시간
         selected = i; // 작업장 선택
     }
     void Craft(float dt) // 가공 진행
@@ -54,6 +55,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         for (int i=0;i<3;i++) // 시설 순회
         {
+            if(i==0 && Has(6) && At(21) is Item extra && extra.remaining>0) // 보조 작업도 동시 진행
+            {
+                extra.remaining=Max(0,extra.remaining-dt); // 개별 시간
+                if(extra.remaining<=0) // 한 번 완료
+                {
+                    Finish(extra,0); // 대장간 판정 공유
+                }
+            }
             var it = At(18+i); // 작업물 확인
             if (it==null || it.remaining<=0) // 빈칸 또는 완료품
             {

@@ -30,7 +30,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
         {
             return "빈칸 대기"; // 회수 후 진행
         }
-        return $"다음 {(feed+CountSlot(Queue)*Pitch/rules.railSpeed):0.0}초  ·  조건"; // 다음 묶음까지
+        return $"다음 {(feed+CountSlot(Queue)*Pitch/Speed):0.0}초  ·  조건"; // 다음 묶음까지
     }
     void AutoView() // 조건 창 표시
     {

@@ -37,6 +37,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             BookAction(command); // 분류와 미리보기 및 해금
             return; // 도감 유지
         }
+        if(choosing) // 선택 화면 입력 제한
+        {
+            if(command.StartsWith("pick") && int.TryParse(command.Substring(4),out int idx)) // 카드 버튼
+            {
+                Choose(idx); // 특성 적용
+            }
+            return; // 다른 입력 차단
+        }
         switch (command) // 버튼 종류 확인
         {
             case "start": // 새 게임

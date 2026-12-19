@@ -21,10 +21,15 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Make(25,0,16); // 공격 장신구 착용
             Make(26,0,17); // 체력 장신구 착용
         }
+        Offer(); // 첫 웨이브
         int observed = -1; // 직전 구간
         bool sawSecond = false; // 단계 전환 관측
         for (int i=0;i<60*480 && mode=="play";i++) // 최대 팔 분 검사
         {
+            if(choosing) // 대조군의 자동 선택
+            {
+                NeutralPick(); // 전투력 유지
+            }
             if (wave!=observed) // 구간 변경 기록
             {
                 observed = wave; // 현재 구간
@@ -273,6 +278,17 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         Press("start","play"); // 실제 새 게임 버튼
         yield return Ready(); // 전투 준비
+        Check(choosing && offers[0]!=offers[1] && offers[1]!=offers[2] && offers[0]!=offers[2],"첫 선택과 중복 방지"); // 후보
+        yield return Shot("traits"); // 선택 화면
+        autoRoll=true; // 결제 차단 확인
+        Step(1); // 정지
+        TryAutoRoll(); // 결제 요청
+        Check(clock==0 && gems==5 && feed==0,"선택 중 정지"); // 자원과 시간
+        autoRoll=false; // 자동 해제
+        Press("pick0","play"); // 실제 클릭
+        Check(Has(offers[0]) && !choosing,"특성 획득"); // 반영
+        ResetRun(); // 다른 검사 격리
+        yield return Ready(); // 화면 갱신
         yield return CheckAutoToggle(); // 자동 뽑기
         Press("rule","play"); // 조건 펼치기
         yield return Ready(); // 레이아웃 반영
@@ -427,7 +443,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Boss(0.1f); // 부하 소환
         slam = 1.2f; // 강타 전조
         yield return Shot("phase"); // 두 번째 단계
-        NewRun(); // 근접 동작 촬영 시작
+        NewRun(); // 첫 선택
+        NeutralPick(); // 근접 동작 촬영 시작
         spawnTime = 20; // 추가 소환 대기
         clock = travel = 6.25f; // 숲의 동일한 장소
         Spawn(1,1.15f); // 가까이 다가온 고블린
@@ -472,6 +489,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         yield return Ready(); // 메뉴 준비
         Press("resume","play"); // 저장 복원
         yield return Shot("rest"); // 자유 정비
+        Check(traits!=0 && !choosing,"특성 저장 복원"); // 지역 완료
         Check(cleared && hp>0 && At(12).level==4,"자유 정비 복원"); // 완료 상태 확인
         Press("collection","collection"); // 전투 중 도감
         yield return Ready(); // 목록 준비

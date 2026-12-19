@@ -39,6 +39,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             tokens = unlocks = 0; // 시험용 상태 초기화
         }
         ResetRun(); // 플레이 데이터 준비
+        if(mode=="play" && !Testing) // 전투 장면 직접 실행
+        {
+            Offer(); // 첫 선택
+        }
         if (Array.IndexOf(Environment.GetCommandLineArgs(),"-chiCapture")>=0) // 문서 촬영 요청
         {
             StartCoroutine(Capture()); // 자동 캡처
@@ -71,6 +75,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 
     void ResetRun() // 새 도전 준비
     {
+        traits=0; // 새 도전 초기화
+        choosing=false; // 선택창 닫기
+        draft=Testing?new System.Random(48):new System.Random(); // 검사 시 고정
         Array.Clear(cooldown,0,3); // 재사용 초기화
         glow = shield = 0; // 효과 초기화
         // 철검은 보관 목록에서 지급
@@ -115,6 +122,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             return; // 장면 고정
         }
+        if(choosing) // 선택 중 게임 조작 중지
+        {
+            return; // 시간 보존
+        }
         Controls(); // 메뉴 상태 검사
         if (mode != "play" || page.screen!=mode) // 플레이 여부 검사
         {
@@ -126,6 +137,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 
     void Step(float dt) // 전투 한 단계
     {
+        if(choosing) // 모의 전투도 같은 정지 조건
+        {
+            return; // 진행 차단
+        }
         if (Keyboard.current?.spaceKey.wasPressedThisFrame == true) // 뽑기 단축키
         {
             Roll(); // 슬롯 사용
@@ -135,7 +150,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Transport(dt); // 장비 운송
         if (!cleared) // 전투 진행 여부
         {
-            Waves(dt); // 적 등장
+            Waves(dt); // 웨이브 판정
+            if(choosing) // 새 선택 직후 후속 공격 차단
+            {
+                return; // 특성 선택 대기
+            } // 적 등장
         }
         if (cleared) // 전투 종료 후 정비 상태
         {

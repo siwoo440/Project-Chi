@@ -3,8 +3,8 @@ using static UnityEngine.Mathf; // 범위와 반올림 처리
 
 public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
 {
-    float Success(int level) => rules.chances[level]; // 표시와 실제 성공 확률 공유
-    float BreakOnFail => 0.5f; // 최고 단계 도전 실패 시 파손 비율
+    float Success(int level) => rules.chances[level]+(Has(5)?0.05f:0); // 표시와 실제 성공 확률 공유
+    float BreakOnFail => Has(5)?0.7f:0.5f; // 최고 단계 도전 실패 시 파손 비율
     string PreviewUpgrade(Item it) // 강화 장치 위에서만 안내
     {
         if(it.type>=20 || it.level>=5) // 가공 불가

@@ -24,7 +24,9 @@ public sealed partial class Chi : MonoBehaviour // 장비 끌기와 놓기
         {
             items.Remove(it); // 영구 삭제
             Melt(it); // 폐기 수량 증가
-            Tell("직접 폐기 · 반환 없음"); // 선택 결과 표시
+            bool salvage=Has(4) && Random.value<0.35f; // 직접 폐기만 재활용
+            iron+=salvage?1:0; // 철 회수
+            Tell(salvage?"재활용 · 철 +1":"직접 폐기 · 반환 없음"); // 선택 결과 표시
             return; // 처리 완료
         }
         for (int i=0;i<18;i++) // 보관과 장착 영역 검색
@@ -51,7 +53,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 끌기와 놓기
         }
         if (it.slot==Belt && items.Contains(it)) // 취소하거나 이동에 실패한 레일 장비
         {
-            it.rest = it.pos<=rules.railSpeed ? 0.85f : 0.2f; // 끝부분에서 다시 잡을 시간 확보
+            it.rest = it.pos<=Speed ? 0.85f : 0.2f; // 끝부분에서 다시 잡을 시간 확보
             SpaceAround(it); // 처음 집은 위치에 겹치지 않게 복귀
         }
     }
@@ -85,7 +87,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 끌기와 놓기
                     continue; // 선택 제외
                 }
                 Rect area = Bounds(it); // 실제 표시 영역
-                float distance = (area.center-pointer).sqrMagnitude; // 중심과의 거리
+                float distance = it.slot==21?0:(area.center-pointer).sqrMagnitude; // 중심과의 거리
                 if (area.Contains(pointer) && distance<best) // 가장 가까운 장비 확인
                 {
                     hovered = it; // 마우스 아래 장비
