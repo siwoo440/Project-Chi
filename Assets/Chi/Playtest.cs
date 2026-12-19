@@ -321,6 +321,24 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         ResetRun(); // 직업 안내
         Press("leaveRoom","town"); // 복귀
         yield return Ready(); // 거점
+        BeginRole(0); // 도전 조건
+        Make(1,4,2); // 전설 획득
+        BeginJob(At(12),2); // 강화 접수
+        RecordGoals(); // 업적 평가
+        Press("house3","town"); // 업적
+        yield return Shot("honors"); // 조건 목록
+        Press("entry4","town"); // 수령
+        Claim(4); // 중복 요청
+        Check(tokens==1 && PlayerPrefs.GetInt(Key("chi.paid"))==16,"업적 단일 수령"); // 저장 검사
+        Press("leaveRoom","town"); // 닫기
+        yield return Ready(); // 대기
+        Press("house4","town"); // 의뢰
+        yield return Shot("quests"); // 의뢰 안내
+        Press("leaveRoom","town"); // 닫기
+        tokens=achieved=claimed=0; // 시험값 초기화
+        SaveMeta(); // 격리된 기록
+        ResetRun(); // 전투 복원
+        yield return Ready(); // 마을
         Press("house2","town"); // 서고 입장
         yield return Shot("creatures"); // 첫 쪽
         Press("turn","town"); // 마지막 쪽

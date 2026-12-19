@@ -32,6 +32,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Setup(); // 소리와 설정 준비
         mode = scenePage.screen; // 직접 연 씬부터 시작
         Attach(scenePage); // 기존 화면 연결
+        achieved=Testing?0:PlayerPrefs.GetInt(Key("chi.done")); // 달성 기록
+        claimed=Testing?0:PlayerPrefs.GetInt(Key("chi.paid")); // 수령 기록
         nextRole=Testing?0:Mathf.Clamp(PlayerPrefs.GetInt(Key("chi.role")),0,5); // 선택 기록
         if(!Testing) LoadGrowth(); // 마을 복원
         tokens = PlayerPrefs.GetInt(Key("chi.tokens")); // 해금 재료 복구
@@ -161,7 +163,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             return; // 정지 상태 유지
         }
         DragView(); // 하이라키의 장비 드래그
-        Step(Time.deltaTime); // 프레임 시간 적용
+        Step(Time.deltaTime); // 실전 진행
+        RecordGoals(); // 프레임 시간 적용
     }
 
     void Step(float dt) // 전투 한 단계

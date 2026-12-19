@@ -2,8 +2,8 @@ using UnityEngine; // 게임 화면과 저장
 
 public sealed partial class Chi : MonoBehaviour // 마을 거점
 {
-    static readonly string[] places={"대장간 · 영구 성장","모험가 회관 · 직업","서고 · 통합 도감","명예의 전당 · 제작진","게시판 · 조작 실습","성문 · 새 게임"}; // 건물 이름
-    static readonly string[] routes={"growth","roles","archive","credits","practice","start"}; // 이동 경로
+    static readonly string[] places={"대장간 · 영구 성장","모험가 회관 · 직업","서고 · 통합 도감","명예의 전당 · 업적","게시판 · 의뢰","성문 · 새 게임"}; // 건물 이름
+    static readonly string[] routes={"growth","roles","archive","honors","quests","start"}; // 이동 경로
     int nextRole,role=-1; // 다음 도전과 현재 직업
     static readonly string[] roles={"기사","광전사","사냥꾼","마법사","대장장이","도적"}; // 여섯 직업
     static readonly int[] starters={1,2,4,5,11,0}; // 주무기
@@ -98,10 +98,11 @@ public sealed partial class Chi : MonoBehaviour // 마을 거점
     bool Facility(string key) // 마을 내부 클릭
     {
         if(ArchiveKey(key)) return true; // 서고
-        if(key=="growth" || key=="roles") room=key; // 시설 열기
+        if(key=="growth" || key=="roles" || key=="honors" || key=="quests") room=key; // 시설 열기
         else if(key=="shade" || key=="leaveRoom") room=""; // 닫기
         else if(room!="" && key.StartsWith("entry") && int.TryParse(key.Substring(5),out int id)) // 메뉴 선택
         {
+            if(room=="honors" || room=="quests") Claim(room=="honors"?id:6+id); // 업적 보상
             if(room=="roles") PickRole(id); // 다음 직업
             if(room=="growth") UpgradeTown(id); // 발전
         }
@@ -113,6 +114,11 @@ public sealed partial class Chi : MonoBehaviour // 마을 거점
         page.Show("shelves",room=="archive"); // 서고 전용
         page.Show("shade",room!=""); // 배경 차단
         if(room=="") return; // 마을 전경
+        if(room=="honors" || room=="quests") // 업적과 의뢰
+        {
+            DeedView(); // 수령 화면
+            return; // 단독 표시
+        }
         if(room=="archive") // 도감
         {
             ArchiveView(); // 설명
