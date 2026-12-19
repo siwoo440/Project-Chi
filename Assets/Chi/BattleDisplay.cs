@@ -45,7 +45,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         ShowNumbers(); // 전투 숫자 반영
         page.Fill("life",hp/(float)MaxHp); // 남은 체력
         page.Label("hp",hp+" / "+MaxHp+(shield>0 ? "   방벽" : "")); // 체력 표시
-        page.Label("avoid",region.title+"   ·   회피 "+RoundToInt(Evade*100)+"%"); // 회피율
+        page.Label("avoid",(role<0?region.title:roles[role])+"   ·   회피 "+RoundToInt(Evade*100)+"%"); // 회피율
         page.Label("stats","공 "+Power+"   방 "+Guard); // 착용 능력치
         page.Label("gold","    "+gold+" G"); // 소지 골드
         page.Label("gems","    보석 "+gems); // 보석 수

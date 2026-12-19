@@ -2,8 +2,41 @@ using UnityEngine; // 게임 화면과 저장
 
 public sealed partial class Chi : MonoBehaviour // 마을 거점
 {
-    static readonly string[] places={"대장간 · 영구 성장","모험가 회관 · 설정","서고 · 장비 도감","명예의 전당 · 제작진","게시판 · 조작 실습","성문 · 새 게임"}; // 건물 이름
-    static readonly string[] routes={"growth","options","collection","credits","practice","start"}; // 이동 경로
+    static readonly string[] places={"대장간 · 영구 성장","모험가 회관 · 직업","서고 · 장비 도감","명예의 전당 · 제작진","게시판 · 조작 실습","성문 · 새 게임"}; // 건물 이름
+    static readonly string[] routes={"growth","roles","collection","credits","practice","start"}; // 이동 경로
+    int nextRole,role=-1; // 다음 도전과 현재 직업
+    static readonly string[] roles={"기사","광전사","사냥꾼","마법사","대장장이","도적"}; // 여섯 직업
+    static readonly int[] starters={1,2,4,5,11,0}; // 주무기
+    static readonly string[] talents={"방어 +2","공격 +20% · 최대 체력 -10","사거리 +1","스킬 피해 +25%","초기 철 +3 · 골드 +20","회피 +10%p"}; // 고유 효과
+    void PickRole(int id) // 다음 도전에 적용
+    {
+        nextRole=id; // 선택 표시
+        PlayerPrefs.SetInt(Key("chi.role"),id); // 설정 저장
+        PlayerPrefs.Save(); // 즉시 반영
+    }
+    void BeginRole(int id) // 새 도전 전용
+    {
+        role=id; // 직업 고정
+        At(12).type=starters[id]; // 시작 무기
+        if(id==4) // 대장장이
+        {
+            iron+=3; // 철
+            gold+=20; // 자금
+        }
+        hp=MaxHp; // 체력 조정
+    }
+    void RolesView() // 직업 선택
+    {
+        page.Label("facilityTitle","모험가 회관  ·  "+roles[nextRole]); // 선택 직업
+        page.Label("facilityHint","직업을 선택하면 다음 새 게임에 적용됩니다"); // 시점 안내
+        for(int i=0;i<6;i++) // 전원 공개
+        {
+            page.Show("entry"+i,true); // 이전 시설 상태 제거
+            page["entry"+i].button.interactable=true; // 변경 가능
+            page["medal"+i].image.texture=page.equipment[starters[i]]; // 시작 무기
+            page.Label("entry"+i+"Text",(i==nextRole?"[선택] ":"")+roles[i]+" · "+gear[starters[i]].name+"\n"+talents[i]); // 효과
+        }
+    }
     string room=""; // 마을 시설 화면
     static readonly string[] projects={"비상 금고","광석 창고","마력 도서관"}; // 시설별 성장
     static readonly string[] extras={"초기 골드 +15","초기 철 +1","초기 마력 가루 +1"}; // 단계 효과
@@ -22,10 +55,11 @@ public sealed partial class Chi : MonoBehaviour // 마을 거점
     }
     bool Facility(string key) // 마을 내부 클릭
     {
-        if(key=="growth") room=key; // 시설 열기
+        if(key=="growth" || key=="roles") room=key; // 시설 열기
         else if(key=="shade" || key=="leaveRoom") room=""; // 닫기
         else if(room!="" && key.StartsWith("entry") && int.TryParse(key.Substring(5),out int id)) // 메뉴 선택
         {
+            if(room=="roles") PickRole(id); // 다음 직업
             if(room=="growth") UpgradeTown(id); // 발전
         }
         else return false; // 장면 전환 명령
@@ -35,6 +69,11 @@ public sealed partial class Chi : MonoBehaviour // 마을 거점
     {
         page.Show("shade",room!=""); // 배경 차단
         if(room=="") return; // 마을 전경
+        if(room=="roles") // 직업 시설
+        {
+            RolesView(); // 여섯 장
+            return; // 성장 창 생략
+        }
         page.Label("facilityTitle","대장간  ·  영구 성장      왕관 조각 "+tokens); // 비용 정보
         page.Label("facilityHint","한 단계에 왕관 조각 1개  ·  다음 새 도전부터 적용"); // 적용 시점
         for(int i=0;i<6;i++) // 시설 항목

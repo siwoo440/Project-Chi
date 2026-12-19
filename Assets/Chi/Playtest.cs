@@ -300,6 +300,18 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         growth[0]=0; // 복원
         Press("leaveRoom","town"); // 나가기
         yield return Ready(); // 화면 전환
+        Press("house1","town"); // 직업 선택
+        yield return Ready(); // 명단
+        for(int k=5;k>=0;k--) // 기본 직업으로 복귀
+        {
+            Press("entry"+k,"town"); // 직업 설정
+            ResetRun(); // 신규 세션
+            BeginRole(nextRole); // 적용
+            Check(role==k && weapon==starters[k],"직업별 무기"); // 검증
+        }
+        yield return Shot("roles"); // 직업 안내
+        Press("leaveRoom","town"); // 복귀
+        yield return Ready(); // 거점
         Press("house2","collection"); // 장비
         yield return Ready(); // 도감 로드
         Press("back","town"); // 원래 거점

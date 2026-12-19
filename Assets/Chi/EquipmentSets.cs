@@ -28,7 +28,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
     bool SetActive(int id) => SetCount(id)==3; // 완성 여부
     float Rage => SetActive(1) && hp*2<=MaxHp?1.4f:1; // 저체력 공격력
     float CritRate => (weapon==6 || weapon==4?0.1f:0.05f)+(SetActive(2)?0.1f:0); // 활 치명
-    float SpellScale => SetActive(3)?1.3f:1; // 마법사 피해
+    float SpellScale => (SetActive(3)?1.3f:1)*(role==3?1.25f:1); // 마법사 피해
     int CurseBonus => SetActive(4)?12:0; // 저주 타격
     void SetView() // 세트 효과 목록
     {
