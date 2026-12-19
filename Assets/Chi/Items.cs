@@ -31,6 +31,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     Item At(int slot) // 지정 칸의 장비 검색
     {
-        return items.Find(it => it.slot==slot); // 해당 장비 반환
+        foreach(var item in items) // 매 프레임 검색할 때 클로저 할당 방지
+        {
+            if(item.slot==slot) // 해당 칸 탐색
+            {
+                return item; // 첫 항목
+            }
+        }
+        return null; // 해당 장비 반환
     }
 }

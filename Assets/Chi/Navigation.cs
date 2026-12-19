@@ -207,6 +207,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         else if (mode=="dead" || mode=="win") // 결과 화면
         {
+            page.Label("runStats",report.Summary(lost)); // 도전 내역
             page.Label("result","처치  "+kills+" / 29      경과  "+(int)clock+"초      폐기  "+lost+"개"); // 진행 기록
         }
     }

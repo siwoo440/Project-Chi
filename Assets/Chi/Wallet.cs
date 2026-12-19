@@ -71,6 +71,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             reels[i] = Make(Pick(),Tier(),Queue); // 대기 순서 유지
         }
+        report.rolls++; // 실제 결제 수
         gems--; // 한 묶음 지불
         if(autoRoll && stopRare && Array.Exists(reels,a=>a.tier>=2)) // 이미 나온 장비 보존
         {

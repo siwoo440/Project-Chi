@@ -7,9 +7,9 @@ using Rng = UnityEngine.Random; // 무작위 추첨
 
 public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
 {
-    void Walkthrough(bool equipped) // 숲 전투 자동 진행
+    void Walkthrough(bool equipped,bool useDrops=false,int seed=291,bool batch=false) // 숲 전투 자동 진행
     {
-        Rng.InitState(291); // 재현용 난수
+        Rng.InitState(seed); // 재현용 난수
         mode = "play"; // 진행 시작
         ResetRun(); // 초기화
         if (equipped) // 성장 후 생존 검사
@@ -30,7 +30,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             {
                 NeutralPick(); // 전투력 유지
             }
-            if (wave!=observed) // 구간 변경 기록
+            if(useDrops) // 공급된 장비 자동 분류
+            {
+                ManageSample(i); // 수급 대조군
+            }
+            if (wave!=observed && !batch) // 구간 변경 기록
             {
                 observed = wave; // 현재 구간
                 Debug.Log($"CHI_WAVE {wave} time={clock:F2} hp={hp} kills={kills}"); // 시점과 생존 체력
@@ -53,6 +57,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Step(1f/60); // 실제 전투 한 프레임
             sawSecond |= phaseTwo; // 두 번째 단계 검사
             Check(mobs.Count-(king!=null ? 1 : 0)<=6,"동시 출현 제한"); // 수량 확인
+        }
+        if(batch) // 반복군은 집계 로그만 기록
+        {
+            return; // 고정 샘플 전용 검사 제외
         }
         Debug.Log($"CHI_END mode={mode} hp={hp} time={clock:F2} kills={kills} phase={sawSecond}"); // 최종 결과
         if (equipped) // 강화 장비 시험 결과
@@ -355,7 +363,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Spawn(0,6.6f); // 슬라임 적
         Spawn(3,8.8f); // 박쥐 적
         yield return Shot("battle"); // 전투
-        Check(page.music.clip==woods && page.music.volume<=0.46f,"숲 음악"); // 숲 음악 연결 // 전투 장면
+        Check(page.music.clip==woods && page.music.volume<=0.46f && page.music.isPlaying,"숲 음악"); // 숲 음악 연결 // 전투 장면
         Press("w","play"); // 제어 기술 시연
         Check(cooldown[1]>0,"W 버튼"); // 재사용 대기 확인
         yield return Shot("skill"); // 발동과 재사용 대기
@@ -436,7 +444,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Boss(0); // 보스 등장
         king.x = 5; // 접근 위치
         yield return Shot("boss"); // 등장
-        Check(page.music.clip==throne && throne.length<woods.length && page.music.loop,"왕 테마 전환"); // 테마 검사
+        Check(page.music.isPlaying && page.music.clip==throne && throne.length<woods.length && page.music.loop,"왕 테마 전환"); // 테마 검사
         var savedVolume=volume; // 사용자 값 보존
         volume=0; // 내부 시험
         Music(); // 반영
@@ -498,6 +506,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         yield return Ready(); // 메뉴 준비
         Press("resume","play"); // 저장 복원
         yield return Shot("rest"); // 자유 정비
+        Check(report.rolls==0 && report.taken>0,"기록 저장 복원"); // 누적 피해 보존
         Check(traits!=0 && !choosing,"특성 저장 복원"); // 지역 완료
         Check(cleared && hp>0 && At(12).level==4,"자유 정비 복원"); // 완료 상태 확인
         Press("collection","collection"); // 전투 중 도감
@@ -510,6 +519,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Check(Unlocked(index) && tokens==0 && !pool.Contains(index),"현재 도전 보존"); // 기존 목록 확인
         ResetRun(); // 다음 도전 준비
         Check(pool.Contains(index),"다음 도전 해금"); // 새 목록 확인
+        unlocks=0; // 기본 장비 풀
+        Walkthrough(false,true); // 실수급군
+        yield return Shot("report"); // 도전 결과
+        Check(page["runStats"].text.text.Contains("생성 "+report.rolls*3+"개") && report.attempts==1,"실제 도전 통계"); // 화면과 기록 대조
+        Debug.Log("CHI_SAMPLE "+report.Summary(lost).Replace("\n"," ")); // 요약
         Debug.Log("CHI_UI_OK"); // 화면 검증 완료
         Application.Quit(0); // 촬영 종료
     }

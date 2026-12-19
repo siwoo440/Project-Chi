@@ -52,7 +52,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if (sent<group.Length && mobs.Count<6 && spawnTime<=0) // 수량과 시간 확인
         {
             Spawn(group[sent++]-'0',11.5f); // 오른쪽에 등장
-            spawnTime = wave==0 ? 2.5f : wave==1 ? 2.2f : 1.8f; // 다음 소환 간격
+            spawnTime = SpawnGap; // 다음 소환 간격
         }
         if (sent==group.Length && mobs.Count==0) // 지정 수량 모두 처치
         {

@@ -78,7 +78,8 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
         if(track.clip!=next) // 반복 재시작 방지
         {
             track.clip=next; // 교체
-            if(!Testing) // 일반 플레이에서만 출력
+            track.mute=Testing; // 촬영 검사는 출력만 차단
+            if(!Testing || capture) // 촬영에서도 실제 재생 상태 확인
             {
                 track.Play(); // 반복
             }

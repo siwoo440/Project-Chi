@@ -53,7 +53,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             {
                 Verify(); // 전투와 경제 검증
                 Walkthrough(false); // 기본 장비 검증
-                Walkthrough(true); // 강화 장비 검증
+                Walkthrough(true); // 사전 장비
+                Benchmarks(); // 강화 장비 검증
                 Application.Quit(0); // 정상 종료
             }
             catch (Exception error) // 실패 보고
@@ -96,6 +97,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         hand = null; // 드래그 초기화
         fallingUntil=0; // 폐기 연출 제거
         Array.Clear(readyUntil,0,3); // 시설 효과 제거
+        report=new RunReport(); // 한 판 통계 초기화
         lost = 0; // 폐기 통계 초기화
         feed = treadOffset = rollerAngle = 0; // 투입 시각과 벨트 위치 초기화
         selected = 0; // 첫 시설 선택

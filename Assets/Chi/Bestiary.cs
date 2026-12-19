@@ -25,7 +25,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         trap -= dt; // 덫 시간 감소
         float left = Max(0,poison-dt); // 중독 남은 시간
-        hp = Max(0,hp-2*(CeilToInt(poison)-CeilToInt(left))); // 초당 중독 피해
+        int tick=Min(hp,2*(CeilToInt(poison)-CeilToInt(left))); // 실제 중독 피해
+        if(tick>0) // 틱마다 표시
+        {
+            report.taken+=tick; // 중독 합산
+            Pop(370,"-"+tick,2); // 숫자
+            hp-=tick; // 체력 감소
+        } // 초당 중독 피해
         poison = left; // 남은 시간 저장
         if (hp<=0) // 독으로 쓰러진 경우
         {
