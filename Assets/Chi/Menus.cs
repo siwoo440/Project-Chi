@@ -17,7 +17,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         mode = "title"; // 첫 화면
         motion = PlayerPrefs.GetInt("chi.motion",1)==1; // 배경 움직임 설정
         volume = PlayerPrefs.GetFloat("chi.volume",0.55f); // 소리 크기 복원
-        speaker = GetComponent<AudioSource>(); // 재생 장치
+        speaker = GetComponent<AudioSource>(); // 기존 효과음 채널
+        Compose(); // 재생 장치
         bell = AudioClip.Create("모루",7938,1,44100,false); // 짧은 효과음 생성
         float[] samples = new float[7938]; // 소리 파형
         for (int i=0;i<samples.Length;i++) // 파형 구성

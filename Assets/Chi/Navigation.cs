@@ -169,6 +169,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         if (battle) // 전투 화면
         {
+            Music(); // 전투 테마 전환
             BattleView(); // 전투와 제작 갱신
         }
         else if (mode=="title") // 시작 화면
@@ -179,9 +180,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         else if (mode=="options") // 설정 화면
         {
-            page.Label("volumeText","효과음   "+RoundToInt(volume*100)+"%"); // 음량 수치
+            page.Label("volumeText","음악과 효과음   "+RoundToInt(volume*100)+"%"); // 음량 수치
             page.Label("fullscreenText",Screen.fullScreen ? "창 모드로 변경" : "전체 화면으로 변경"); // 화면 방식 표시
-            page.Label("motionText","메뉴 애니메이션   "+(motion ? "켜짐" : "꺼짐")); // 배경 설정 표시
+            page.Label("motionText","메뉴 움직임과 진동   "+(motion ? "켜짐" : "꺼짐")); // 배경 설정 표시
         }
         else if (mode=="collection") // 도감
         {

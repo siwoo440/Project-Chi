@@ -13,6 +13,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void Loot(int kind) // 처치 보상
     {
         var s = species[kind]; // 드롭 기준
+        PlayCue(Cue.Coin); // 보상음
         gold += s.coins; // 골드 지급
         iron += Rng.value<s.iron ? 1 : 0; // 철 조각 추첨
         dust += Rng.value<s.dust ? 1 : 0; // 마력 가루 추첨

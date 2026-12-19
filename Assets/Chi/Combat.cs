@@ -46,7 +46,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             return; // 적 접근 대기
         }
-        fired = weapon; // 무기 기록
+        fired = weapon; // 발사 무기 보존
+        PlayCue(fired==5 || fired>=18?Cue.Arcane:Reach>=4?Cue.Wood:Cue.Blade); // 무기 기록
         firedRange = Reach; // 사거리 기록
         pending = Damage(Power*(fired==1 ? 1.05f : fired==15 && target.x>4 ? 1.15f : 1)*(Magic(2) ? 1.2f : 1),target.armor-(target.weak>0 ? 2 : 0))+(Magic(1) ? 4 : 0); // 옵션 적용
         if (Magic(2)) // 피의 계약 확인

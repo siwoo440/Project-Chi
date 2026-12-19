@@ -74,6 +74,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 운송
             }
             if (!it.warned && it.pos<=rules.railSpeed*2) // 폐기 2초 전
             {
+                PlayCue(it.tier>=2?Cue.Alarm:Cue.Wood); // 등급별 경고
                 it.warned = true; // 중복 경고 방지
                 Tell(it.tier>=2 ? "희귀 장비 폐기 임박!" : "장비 폐기 2초 전"); // 손실 안내
             }

@@ -9,6 +9,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
     float Duration(int i) => i==0?2.5f:i==1?3:4; // 작업과 진행 막대 공통 시간
     void Melt(Item it) // 폐기 카운트와 연출을 한 번만 처리
     {
+        PlayCue(Cue.Fall); // 용광로
         lost++; // 손실 기록
         fallingType=it.type; // 그림 보관
         fallingUntil=clock+0.55f; // 낙하와 불티

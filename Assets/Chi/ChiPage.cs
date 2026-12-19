@@ -20,6 +20,7 @@ public sealed class ChiPage : MonoBehaviour // 씬마다 저장된 화면 연결
     public RectTransform surface; // 기준 화면
     public Element[] links; // 하이라키 요소 목록
     public Texture2D[] equipment,creatures; // 장비와 몬스터 원본
+    public AudioSource music; // 전투 전용 반복 음악
     public Slider volume; // 음량 조절 막대
     public Toggle autoRoll; // 전투 씬의 자동 뽑기 체크박스
     readonly Dictionary<string,Element> map = new Dictionary<string,Element>(); // 이름별 요소 연결

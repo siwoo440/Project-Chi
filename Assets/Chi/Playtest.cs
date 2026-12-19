@@ -329,7 +329,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Spawn(1,4.1f); // 칼잡이 적
         Spawn(0,6.6f); // 슬라임 적
         Spawn(3,8.8f); // 박쥐 적
-        yield return Shot("battle"); // 전투 장면
+        yield return Shot("battle"); // 전투
+        Check(page.music.clip==woods && page.music.volume<=0.46f,"숲 음악"); // 숲 음악 연결 // 전투 장면
         Press("w","play"); // 제어 기술 시연
         Check(cooldown[1]>0,"W 버튼"); // 재사용 대기 확인
         yield return Shot("skill"); // 발동과 재사용 대기
@@ -409,7 +410,19 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         spawnTime = 0; // 등장 시작
         Boss(0); // 보스 등장
         king.x = 5; // 접근 위치
-        yield return Shot("boss"); // 첫 단계
+        yield return Shot("boss"); // 등장
+        Check(page.music.clip==throne && throne.length<woods.length && page.music.loop,"왕 테마 전환"); // 테마 검사
+        var savedVolume=volume; // 사용자 값 보존
+        volume=0; // 내부 시험
+        Music(); // 반영
+        Check(page.music.volume==0,"음악 음소거"); // 무음
+        volume=savedVolume; // 되돌림
+        var sound=new float[4096]; // 파형 확인
+        foreach(var clip in cues) // 효과별 검사
+        {
+            Check(clip.GetData(sound,0) && Array.Exists(sound,s=>Abs(s)>0.1f),"효과음 파형"); // 신호 확인
+        }
+        Debug.Log("CHI_AUDIO_OK"); // 기록 // 첫 단계
         king.hp = 224; // 단계 전환
         Boss(0.1f); // 부하 소환
         slam = 1.2f; // 강타 전조

@@ -61,7 +61,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Tell("보석이 부족합니다"); // 비용 부족 안내
             return; // 결제 차단
         }
-        Ping(0.85f); // 뽑기 소리
+        PlayCue(Cue.Roll); // 뽑기 소리
         rolled = clock; // 회전 시작
         for (int i=0;i<3;i++) // 세 장비 독립 추첨
         {

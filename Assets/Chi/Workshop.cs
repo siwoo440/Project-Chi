@@ -35,6 +35,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Tell("추가할 수 있는 효과가 없습니다"); // 중복 안내
             return; // 결제 차단
         }
+        PlayCue(i==1?Cue.Arcane:Cue.Hammer); // 시설 가동
         gold -= cost; // 가공비 차감
         iron -= i==0 ? 1 : 0; // 철 차감
         dust -= i==1 ? 1 : 0; // 가루 차감
@@ -87,12 +88,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         if (Rng.value < Success(it.level)) // 단계별 성공 검사
         {
+            PlayCue(Cue.Win); // 강화 성공
             it.level++; // 강화 성공
             Tell("강화 성공  +"+it.level); // 성공 안내
         }
         else if (it.level==4 && Rng.value<BreakOnFail) // 최종 단계 실패 후 파손
         {
             items.Remove(it); // 장비 삭제
+            PlayCue(Cue.Shatter); // 완전 파손
             stones++; // 강화석 한 개 반환
             Tell("완전 파손 · 강화석 1개 반환"); // 결과 안내
         }

@@ -22,6 +22,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Tell("사거리 안에 적이 없습니다"); // 조준 실패 안내
             return; // 대기시간 유지
         }
+        PlayCue(i==0?Cue.Blade:Cue.Arcane); // 기술 발동
         glow = 0.4f; // 기술 효과 시간
         lastSkill = i; // 기술 종류 기억
         center = focus?.X ?? 370; // 효과 중심
