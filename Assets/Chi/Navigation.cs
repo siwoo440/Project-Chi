@@ -32,6 +32,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             return; // 중복 클릭 방지
         }
+        if(command=="descend") // 숲 완료 후
+        {
+            Descend(); // 다음 지역
+            return; // 다른 메뉴 제외
+        }
         if(command=="tour" && mode=="town") // 탐방
         {
             ResetRun(); // 별도 임시 상태
@@ -152,7 +157,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             return; // 연결 대기
         }
-        if (mode!=page.screen) // 다음 씬 요청 확인
+        if (mode!=page.screen || mode=="play" && underground!=page.mine) // 다음 씬 요청 확인
         {
             loading = true; // 중복 이동 차단
             switch (mode) // 씬 이름 확인
@@ -217,7 +222,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             Music(); // 전투 테마 전환
             BattleView(); // 전투
-            if(page.mine) page.Show("tourExit",touring); // 탐방만
+            if(!page.mine) page.Show("descend",cleared && !setsOpen); // 자유 정비
+            else // 광산
+            {
+                page.Show("cave",king!=null && collapse<=2.5f); // 족장 예고
+                page.Label("fallText",$"낙석 {Max(0,collapse):0.0}초   ·   E 방벽"); // 대응
+                page.Show("tourExit",touring); // 탐방
+            } // 탐방만
             if(touring) page.Label("stage","수정 광산  ·  탐방"); // 임시 입장
             PracticeView(); // 전투와 제작 갱신
         }
@@ -241,6 +252,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         else if (mode=="dead" || mode=="win") // 결과 화면
         {
+            if(mode=="win") // 완료 정보
+            {
+                page.Show("descend",!underground); // 숲에서만
+                page.Label("clearTitle",region.title+" 완료"); // 지역명
+                page.Label("clearLoot",species[7].coins+" G · 보석 3개 · 희귀 이상 장비 · 왕관 조각 1개\n지역 완료 상태를 저장했습니다."); // 실제 보상
+            }
             page.Label("runStats",report.Summary(lost)); // 도전 내역
             page.Label("result","처치  "+kills+" / "+EnemyGoal+"      경과  "+(int)clock+"초      폐기  "+lost+"개"); // 진행 기록
         }

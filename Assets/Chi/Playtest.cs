@@ -7,6 +7,50 @@ using Rng = UnityEngine.Random; // 무작위 추첨
 
 public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
 {
+    System.Collections.IEnumerator CheckDescent() // 숲 완료 화면에서 이어서 검증
+    {
+        int savedTokens=tokens; // 왕관 조각
+        int originalTraits=traits; // 누적 특성
+        var weaponRef=At(12); // 이전 장비
+        Press("descend","play"); // 광산 입장
+        yield return Shot("descent"); // 네 번째 특성
+        Check(page.mine && choosing && pool.Contains(27) && pool.Contains(28) && At(12)==weaponRef && traits==originalTraits,"광산 입장 보존"); // 상태 확인
+        bool bossSeen=false,fallSeen=false; // 장면 기록
+        for(int i=0;i<60*480 && mode=="play";i++) // 실제 전투
+        {
+            if(choosing) NeutralPick(); // 특성 선택
+            var hammer=items.Find(x=>x.type==27 && x.slot==Belt); // 입장 보상
+            if(hammer!=null) Move(hammer,12); // 장착
+            if(Nearest(3)!=null) // 자동 대응
+            {
+                if(cooldown[0]<=0) Cast(0); // 공격
+                if(cooldown[1]<=0 && (king==null || roar<2.3f)) Cast(1); // 포효 대응
+                if(cooldown[2]<=0 && (king==null || collapse<2 || slam<1.5f && phaseTwo)) Cast(2); // 방벽
+            }
+            Step(1f/60); // 전투 진행
+            if(king!=null && !bossSeen && king.x<5) // 첫 조우
+            {
+                bossSeen=true; // 중복 방지
+                yield return Shot("chieftain"); // 촬영
+            }
+            if(king!=null && !fallSeen && collapse<2.3f) // 낙석
+            {
+                fallSeen=true; // 중복 방지
+                yield return Shot("collapse"); // 촬영
+            }
+        }
+        Debug.Log($"CHI_MINE {mode} hp={hp} kills={kills} time={clock:F2}"); // 통합 기록
+        Check(mode=="win" && bossSeen && fallSeen && tokens==savedTokens+1 && kills==EnemyGoal,"광산 완주"); // 승리 검증
+        yield return Shot("mine-win"); // 결과
+        Press("title","title"); // 저장 확인
+        yield return Ready(); // 화면
+        Press("resume","play"); // 광산 복원
+        yield return Shot("mine-rest"); // 정비
+        Check(page.mine && underground && cleared && weapon==27 && tokens==savedTokens+1,"광산 저장 복원"); // 지역과 보상
+        tokens=savedTokens; // 시험 격리
+        PlayerPrefs.DeleteKey(SaveKey); // 시험 저장 정리
+        ResetRun(); // 숲 준비
+    }
     void Walkthrough(bool equipped,bool useDrops=false,int seed=291,bool batch=false,bool unarmedBoss=false) // 숲 전투 자동 진행
     {
         Rng.InitState(seed); // 재현용 난수
@@ -704,7 +748,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Check(!Unlocked(index) && tokens==1,"선택 시 비용 보존"); // 자동 소비 방지
         yield return Shot("unlock"); // 조각 보유 상태
         Press("unlock","collection"); // 별도 버튼으로 해금
-        Check(Unlocked(index) && tokens==0 && !pool.Contains(index),"현재 도전 보존"); // 기존 목록 확인
+        Check(Unlocked(index) && tokens==0 && !pool.Contains(index),"현재 도전 보존"); // 유지
+        Press("back","play"); // 자유 정비
+        yield return Ready(); // 화면 변경
+        yield return CheckDescent(); // 기존 목록 확인
         ResetRun(); // 다음 도전 준비
         Check(pool.Contains(index),"다음 도전 해금"); // 새 목록 확인
         unlocks=0; // 기본 장비 풀

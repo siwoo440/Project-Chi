@@ -13,6 +13,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         public int hp,gold,gems,iron,dust,stones,serial,lost; // 체력과 재화 및 번호
         public RunReport report; // 도전 내역
+        public bool mine; // 완료 지역
         public int jobIndex; // 구버전 0은 직업 없음
         public int traits; // 이번 도전 선택
         public float feed,clock,travel; // 진행 시간
@@ -23,6 +24,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         var save = new Snapshot(); // 저장 대상 생성
         save.report=report; // 누적 저장
+        save.mine=underground; // 지역 저장
         save.jobIndex=role+1; // 이전 저장 호환
         save.traits=traits; // 선택 결과
         save.hp = hp; // 현재 체력
@@ -62,6 +64,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             }
             ResetRun(); // 임시 상태 초기화
             items.Clear(); // 시작 장비 제거
+            underground=save.mine; // 구버전은 숲
+            if(underground) LoadRegion(2); // 광산 복원
             items.AddRange(save.items); // 장비 복원
             pool.Clear(); // 해금 갱신 보류
             pool.AddRange(save.pool); // 이전 목록 복원
@@ -84,7 +88,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             kills = EnemyGoal; // 일반전 완료
             cleared = true; // 재보상 방지
             mode = "play"; // 정비 시작
-            Tell("왕국 외곽 숲 완료 · 자유 정비"); // 복귀 알림
+            Tell(region.title+" 완료 · 자유 정비"); // 복귀 알림
         }
         catch (Exception error) // 손상된 저장 처리
         {

@@ -18,12 +18,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Spawn(7,10); // 보스 단독 등장
             roar=12; // 진입 유예
             king = mobs[0]; // 보스 기록
-            Tell("고블린 왕이 나타났습니다!"); // 등장 안내
+            collapse=11; // 낙석 대기
+            Tell(species[7].name+" 등장!"); // 등장 안내
         }
         if (king==null || king.hp<=0) // 전투 가능 확인
         {
             return; // 대기
         }
+        if(underground && king.x<=6) CaveAttack(dt); // 광산 패턴
         if(king.x<=6) roar-=dt; // 제어 가능한 거리
         if(roar<=0) // 차단 실패
         {
@@ -36,7 +38,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             summon = 0; // 첫 부하 등장
             slam = 4; // 첫 강타 시간
             phaseTwo = true; // 강화 단계 진입
-            Tell("고블린 왕이 분노합니다!"); // 위험 안내
+            Tell(species[7].name+" 분노!"); // 위험 안내
         }
         if (phaseTwo) // 보스 전용 행동
         {

@@ -50,7 +50,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
         page.Show("choice",choosing); // 화면 차단
         if(choosing) // 선택 시에만 갱신
         {
-            page.Label("chooseTitle",$"숲의 축복   ·   {wave+1} / 3"); // 차수
+            page.Label("chooseTitle",(underground?"광산":"숲")+"의 축복   ·   "+(wave+1)+" / 3"); // 차수
             for(int i=0;i<3;i++) // 세 장 표시
             {
                 int id=offers[i]; // 후보
