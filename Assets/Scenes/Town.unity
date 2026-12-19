@@ -7360,6 +7360,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e40c1ef98671c96e3ed0112675684c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChiPage
+  mineEnemies: {fileID: 2800000, guid: 90212233531c2724ca59bdeb0975e5fe, type: 3}
   mine: 0
   screen: town
   surface: {fileID: 1552165224}
@@ -7754,6 +7755,8 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 001a68433a6d0d78c75f929186399574, type: 3}
   - {fileID: 2800000, guid: e20589eef7a1d13e5274229c31650cef, type: 3}
   - {fileID: 2800000, guid: 9fcaaee84cd3ccf0f81019e8a5ca3ce1, type: 3}
+  - {fileID: 2800000, guid: a4cfc5cb522e0d74bacdd7fdc4a283bf, type: 3}
+  - {fileID: 2800000, guid: 012d94addc53848459cf671d23fe6235, type: 3}
   creatures:
   - {fileID: 2800000, guid: baa30431576f09054959a4b5460c7740, type: 3}
   - {fileID: 2800000, guid: f8a96bd0af80c26b2b844fbca1541300, type: 3}

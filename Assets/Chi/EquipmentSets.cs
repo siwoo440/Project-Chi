@@ -15,7 +15,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
             case 0: return (weapon==1?1:0)+Worn(20)+Worn(24); // 기사단
             case 1: return (weapon==10?1:0)+Worn(22)+Worn(21); // 광전사
             case 2: return (weapon==4 || weapon>=15 && weapon<=17?1:0)+Worn(23)+Min(1,Worn(25)); // 사냥꾼
-            case 3: return (weapon==5 || weapon>=18?1:0)+Min(1,Worn(26))+Min(1,Worn(25)); // 마법사
+            case 3: return (Stance(weapon)==1?1:0)+Min(1,Worn(26))+Min(1,Worn(25)); // 마법사
             default: // 저주 장비
                 int count=0; // 착용수
                 foreach(var it in items) // 장착품 선별

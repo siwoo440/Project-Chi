@@ -35,7 +35,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if(command=="tour" && mode=="town") // 탐방
         {
             ResetRun(); // 별도 임시 상태
-            touring=underground=true; // 광산 입장
+            touring=underground=true; // 광산
+            LoadRegion(2); // 광산 입장
             mode="play"; // 이동
             return; // 완료
         }

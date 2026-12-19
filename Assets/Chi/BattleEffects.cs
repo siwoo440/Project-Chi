@@ -30,9 +30,9 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
             {
                 continue; // 표시할 수 없는 항목 건너뛰기
             }
-            page[ghost].image.texture=page.creatures[d.kind]; // 몬스터 외형
+            CreatureArt(page[ghost].image,d.kind); // 몬스터 외형
             page[ghost].image.color=new Color(1,0.73f,0.6f,Clamp01(1-t/0.45f)); // 소멸
-            page.Shift(ghost,d.x-66+125*t,229+FootOffsets[d.kind]-Sin(t*7)*24); // 반동
+            page.Shift(ghost,d.x-66+125*t,229+(underground?12:FootOffsets[d.kind])-Sin(t*7)*24); // 반동
             page.Label(coin,"+"+d.coins+" G"); // 지급액
             page.Shift(coin,Lerp(d.x-42,1036,t*t),Lerp(218,14,t)-74*Sin(PI*t)); // 골드 칸으로 포물선 이동
         }

@@ -13,7 +13,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     static readonly string[] Groups = "전체 무기 장비 장신구".Split(' '); // 도감 분류
     static int Category(int index) // 아이템별 탭 구분
     {
-        return index<20 ? 1 : index<25 ? 2 : 3; // 무기와 장비 및 장신구
+        return Weapon(index) ? 1 : index<25 ? 2 : 3; // 무기와 장비 및 장신구
     }
     void Browse(int index) // 아이템 상세 보기
     {
@@ -38,11 +38,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             bookTier = Clamp(bookTier+(key=="combineUp" ? 1 : -1),0,Grades.Length-1); // 한 단계 이동
         }
-        else if ((key=="enhanceUp" || key=="enhanceDown") && bookItem<20) // 무기 강화 미리보기
+        else if ((key=="enhanceUp" || key=="enhanceDown") && Weapon(bookItem)) // 무기 강화 미리보기
         {
             bookLevel = Clamp(bookLevel+(key=="enhanceUp" ? 1 : -1),0,5); // 최대 강화 제한
         }
-        else if (key=="unlock" && bookItem<20 && !Unlocked(bookItem) && tokens>0) // 해금 버튼과 비용 확인
+        else if (key=="unlock" && Weapon(bookItem) && !Unlocked(bookItem) && tokens>0) // 해금 버튼과 비용 확인
         {
             tokens--; // 왕관 조각 사용
             unlocks |= 1<<bookItem; // 영구 해금
@@ -80,7 +80,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             count++; // 표시 개수 증가
             Highlight(id,"cardFace"+i,bookItem==i); // 선택한 카드 강조
             bool active = Unlocked(i); // 기본 제공과 영구 해금 여부
-            string summary = !active ? "잠김" : i<20 ? "공격 "+gear[i].power : i<25 ? "방어구" : "장신구"; // 짧은 정보
+            string summary = !active ? "잠김" : Weapon(i) ? "공격 "+gear[i].power : i<25 ? "방어구" : "장신구"; // 짧은 정보
             page.Label(id+"Text",gear[i].name+"\n"+summary); // 이름과 상태
             page["icon"+i].image.color = active || bookItem==i ? Color.white : new Color32(151,146,164,255); // 잠긴 항목 구분
         }
@@ -92,13 +92,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         int i = bookItem; // 선택 번호
         var data = gear[i]; // 기본 능력
-        bool weaponType = i<20; // 무기 판정
+        bool weaponType = Weapon(i); // 무기 판정
         bool armor = i>=20 && i<25; // 방어구 판정
         bool locked = weaponType && !Unlocked(i); // 해금 가능 여부
         page["preview"].image.texture = page.equipment[i]; // 확대 그림
         page.Label("itemName",data.name); // 그림 아래 이름
         page.Label("type",weaponType ? data.reach>=4 ? "원거리 무기" : "근접 무기" : armor ? "장비  ·  방어구" : "장신구"); // 세부 종류
-        page.Label("state",locked ? "잠김" : data.initial ? "기본 제공" : "해금 완료"); // 해금 상태
+        page.Label("state",i>=27?"광산 전용":locked ? "잠김" : data.initial ? "기본 제공" : "해금 완료"); // 해금 상태
         page.Label("properties",weaponType ? $"공격 간격 {data.gap:0.00}초   ·   사거리 {data.reach:0.##}칸" : armor ? "착용   ·   서로 다른 방어구 3개" : "착용   ·   장신구 2개"); // 간격과 사거리 또는 착용 한도
         page.Label("ability",data.effect); // 장착 효과
         page.Show("guidance",!locked); // 선택 안내

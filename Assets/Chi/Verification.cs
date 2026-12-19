@@ -72,7 +72,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Rng.InitState(211); // 재현 가능한 난수
         CheckRail(); // 레일
         Check(region.Count==87 && !new Region{title="시험",foes="Forest",waves=new[]{"0","1","7"},intervals=new[]{1f,1f,1f}}.Valid(),"지역 정의와 보스 섞임 방지"); // 레일 시험
-        Check(pool.Count==10 && gear.Length==27,"초기 장비 표"); // 장비 수 확인
+        Check(pool.Count==10 && gear.Length==29,"초기 장비 표"); // 장비 수 확인
         Check(Damage(14,8)==10 && Damage(5,8)==1,"전투 공식"); // 기본 공격 대조
         Spawn(1,1.2f); // 공격 대상 준비
         Fight(0.01f); // 철검 공격 시작

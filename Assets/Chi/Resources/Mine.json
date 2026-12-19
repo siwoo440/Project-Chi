@@ -1,0 +1,100 @@
+{
+    "entries": [
+        {
+            "name": "갱도 오크",
+            "hp": 54,
+            "power": 10,
+            "armor": 3,
+            "speed": 1.35,
+            "coins": 6,
+            "period": 2.5,
+            "iron": 0.34,
+            "dust": 0,
+            "stone": 0.05
+        },
+        {
+            "name": "리자드맨",
+            "hp": 38,
+            "power": 9,
+            "armor": 2,
+            "speed": 1.85,
+            "coins": 6,
+            "period": 2.1,
+            "iron": 0,
+            "dust": 0.24,
+            "stone": 0.05
+        },
+        {
+            "name": "바위 트롤",
+            "hp": 91,
+            "power": 15,
+            "armor": 5,
+            "speed": 0.94,
+            "coins": 10,
+            "period": 3.6,
+            "iron": 0.32,
+            "dust": 0.05,
+            "stone": 0.13
+        },
+        {
+            "name": "미믹",
+            "hp": 44,
+            "power": 11,
+            "armor": 2,
+            "speed": 1.36,
+            "coins": 18,
+            "period": 2.4,
+            "iron": 0.22,
+            "dust": 0.2,
+            "stone": 0.2
+        },
+        {
+            "name": "갑옷 스켈레톤",
+            "hp": 55,
+            "power": 10,
+            "armor": 9,
+            "speed": 1.12,
+            "coins": 8,
+            "period": 2.5,
+            "iron": 0.35,
+            "dust": 0,
+            "stone": 0.12
+        },
+        {
+            "name": "갱도 오크",
+            "hp": 54,
+            "power": 10,
+            "armor": 3,
+            "speed": 1.35,
+            "coins": 6,
+            "period": 2.5,
+            "iron": 0.34,
+            "dust": 0,
+            "stone": 0.05
+        },
+        {
+            "name": "리자드맨",
+            "hp": 38,
+            "power": 9,
+            "armor": 2,
+            "speed": 1.85,
+            "coins": 6,
+            "period": 2.1,
+            "iron": 0,
+            "dust": 0.24,
+            "stone": 0.05
+        },
+        {
+            "name": "오크 족장",
+            "hp": 740,
+            "power": 22,
+            "armor": 11,
+            "speed": 1.2,
+            "coins": 150,
+            "period": 3.3,
+            "iron": 0.6,
+            "dust": 0.3,
+            "stone": 0.4
+        }
+    ]
+}

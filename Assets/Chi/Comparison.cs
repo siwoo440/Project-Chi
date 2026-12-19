@@ -26,7 +26,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
         int type=it.type; // 분류 기준
         if (type<20 || type>=25) // 무기와 장신구
         {
-            return type<20 ? slot==12 : slot>=16 && slot<=17; // 전용 부위
+            return Weapon(type) ? slot==12 : slot>=16 && slot<=17; // 전용 부위
         }
         return slot>=13 && slot<=15 && !items.Exists(a=>a!=it && a.slot!=slot && a.slot>=13 && a.slot<=15 && a.type==type); // 같은 방어구 중복 방지
     }

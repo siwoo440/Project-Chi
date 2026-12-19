@@ -84,7 +84,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 }
                 m.delay = species[m.kind].period; // 다음 공격 준비
             }
-            m.x = Max(m.reach,m.x-m.speed*elapsed*(m.kind==4 && m.x<3 ? 3 : 1)); // 공격 거리에서 정지
+            m.x = Max(m.reach,m.x-m.speed*elapsed*(!underground && m.kind==4 && m.x<3 ? 3 : 1)); // 공격 거리에서 정지
         }
     }
 }

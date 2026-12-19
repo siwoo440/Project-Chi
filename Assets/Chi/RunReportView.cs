@@ -33,7 +33,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
             return; // 대기
         }
         var next=At(Belt); // 가장 먼저 들어온 물건
-        if(switchGear && next.type<20 && At(12) is Item worn && Rating(next)/gear[next.type].gap+gear[next.type].reach>Rating(worn)/Interval+Reach) // 초당 피해와 사거리 비교
+        if(switchGear && Weapon(next.type) && At(12) is Item worn && Rating(next)/gear[next.type].gap+gear[next.type].reach>Rating(worn)/Interval+Reach) // 초당 피해와 사거리 비교
         {
             if(Move(next,12)) // 실제 칸 교체
             {
@@ -41,7 +41,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
                 return; // 같은 대상 중복 방지
             }
         }
-        if(next.type>=20) // 방어구와 장신구
+        if(!Weapon(next.type)) // 방어구와 장신구
         {
             for(int i=13;i<18;i++) // 비어 있는 사용 가능 부위
             {

@@ -31,7 +31,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Tell("시설 점유 중 또는 재료 부족"); // 불가 사유 알림
             return; // 차감 취소
         }
-        if ((i==0 && it.type>=25) || (i==2 && (it.type>=20 || it.level>=5))) // 가공 종류 제한
+        if ((i==0 && (it.type==25 || it.type==26)) || (i==2 && (!Weapon(it.type) || it.level>=5))) // 가공 종류 제한
         {
             Tell("이 장비는 가공할 수 없습니다"); // 대상 안내
             return; // 투입 차단
@@ -96,7 +96,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         if (i==0) // 기본 가공
         {
-            int delta = Rng.value < 0.85f ? (it.type<20 ? 2 : 1) : -1; // 성공과 실패 수치
+            int delta = Rng.value < 0.85f ? (Weapon(it.type) ? 2 : 1) : -1; // 성공과 실패 수치
             it.bonus += delta; // 영구 가공 보너스
             Tell("대장간  "+(delta>0 ? "성공 +" : "실패 ")+delta); // 결과 안내
             return; // 처리 완료

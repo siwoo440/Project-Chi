@@ -55,7 +55,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             var slots = new HashSet<int>(); // 중복 소유 검사
             foreach (var it in save.items) // 전체 장비 확인
             {
-                if (it==null || !ids.Add(it.id) || it.type<0 || it.type>=27 || it.slot<Queue || it.slot>21 || it.slot==21 && (save.traits&64)==0 || (it.slot>=0 && !slots.Add(it.slot))) // 데이터 손상 검사
+                if (it==null || !ids.Add(it.id) || it.type<0 || it.type>=gear.Length || it.slot<Queue || it.slot>21 || it.slot==21 && (save.traits&64)==0 || (it.slot>=0 && !slots.Add(it.slot))) // 데이터 손상 검사
                 {
                     throw new FormatException(); // 불완전한 복구 차단
                 }

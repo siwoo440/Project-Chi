@@ -18,7 +18,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         hits = previous==target ? hits+1 : 1; // 같은 대상 기록
         previous = target; // 연속 공격 기준
-        int count = fired==8 || fired==14 || fired==17 ? 3 : fired==3 || fired==10 || fired==13 ? 2 : 1; // 최대 타격 수
+        int count = fired==8 || fired==28 || fired==14 || fired==17 ? 3 : fired==3 || fired==10 || fired==13 ? 2 : 1; // 최대 타격 수
         int initial=target.hp; // 추가 타격까지 합산
         target.hp -= EffectiveHit(pending,fired,target.kind); // 주 대상 피해
         target.flash = 0.16f; // 명중 표시

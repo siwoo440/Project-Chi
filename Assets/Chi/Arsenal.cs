@@ -21,6 +21,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         public bool initial=false; // 초기 제공 여부
     }
     Gear[] gear; // 장비 데이터
+    static bool Weapon(int index) => index<20 || index>=27; // 기존 방어구와 장신구 번호 보존
     int Rating(Item it) => RatingAt(it,it.level); // 현재 공격력
     int RatingAt(Item it,int level) // 무기 실제 공격력
     {

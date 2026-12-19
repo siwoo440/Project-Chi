@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: 90212233531c2724ca59bdeb0975e5fe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 963425099299832332
+    second: DeepFoes_0
+  - first:
+      213: -4939641603866404735
+    second: DeepFoes_1
+  - first:
+      213: 5079235357352889213
+    second: DeepFoes_2
+  - first:
+      213: 4190725982369160506
+    second: DeepFoes_3
+  - first:
+      213: 1435888108572613946
+    second: DeepFoes_4
+  - first:
+      213: -1175613798431067997
+    second: DeepFoes_5
+  - first:
+      213: 1976019813345759955
+    second: DeepFoes_6
+  - first:
+      213: -548767335498101576
+    second: DeepFoes_7
+  - first:
+      213: -3807770750920035954
+    second: DeepFoes_8
+  - first:
+      213: 6950009543231965338
+    second: DeepFoes_9
+  - first:
+      213: 6116962730344261134
+    second: DeepFoes_10
+  - first:
+      213: -5517124853805202983
+    second: DeepFoes_11
+  - first:
+      213: 8157316135689939616
+    second: DeepFoes_12
+  - first:
+      213: 7457078856100513076
+    second: DeepFoes_13
+  - first:
+      213: 7958916683048166825
+    second: DeepFoes_14
+  - first:
+      213: 1249749951280401479
+    second: DeepFoes_15
+  - first:
+      213: 1236789492772674510
+    second: DeepFoes_16
+  - first:
+      213: 662566016094150953
+    second: DeepFoes_17
+  - first:
+      213: -8111753113940021881
+    second: DeepFoes_18
+  - first:
+      213: 2359037932280971509
+    second: DeepFoes_19
+  - first:
+      213: -7004711977432914560
+    second: DeepFoes_20
+  - first:
+      213: -8641236806031129537
+    second: DeepFoes_21
+  - first:
+      213: 2033574420217037954
+    second: DeepFoes_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DeepFoes_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 435
+        width: 509
+        height: 560
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c02467bf506ce5d00800000000000000
+      internalID: 963425099299832332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_1
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 541
+        width: 506
+        height: 457
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1885dc3f12ed27bb0800000000000000
+      internalID: -4939641603866404735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_2
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 977
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7b8f9585a11d7640800000000000000
+      internalID: 5079235357352889213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_3
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 540
+        width: 564
+        height: 470
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d1d1ad313782a30800000000000000
+      internalID: 4190725982369160506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_4
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 961
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d9da880ac4de310800000000000000
+      internalID: 1435888108572613946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_5
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 780
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a0f77f9a716fafe0800000000000000
+      internalID: -1175613798431067997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_6
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 797
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d29b930d8b3c6b10800000000000000
+      internalID: 1976019813345759955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_7
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 705
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bc4c4f04036268f0800000000000000
+      internalID: -548767335498101576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_8
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 507
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e81f94d2da4182bc0800000000000000
+      internalID: -3807770750920035954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_9
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 511
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a988ae95bd4637060800000000000000
+      internalID: 6950009543231965338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_10
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 513
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e062976b131d3e450800000000000000
+      internalID: 6116962730344261134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_11
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 507
+        width: 31
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d1467b2d2c3f63b0800000000000000
+      internalID: -5517124853805202983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_12
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 0
+        width: 1048
+        height: 542
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa6c5c5ecb943170800000000000000
+      internalID: 8157316135689939616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_13
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 485
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43582f7d5bddc7760800000000000000
+      internalID: 7457078856100513076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_14
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 461
+        width: 23
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a5240a1e80c37e60800000000000000
+      internalID: 7958916683048166825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_15
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 469
+        width: 33
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74c412095f0085110800000000000000
+      internalID: 1249749951280401479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_16
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 465
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecb96aaad75f92110800000000000000
+      internalID: 1236789492772674510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_17
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 467
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 921a98df748e13900800000000000000
+      internalID: 662566016094150953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_18
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 450
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78dafe155834d6f80800000000000000
+      internalID: -8111753113940021881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_19
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 453
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f0874d208cfcb020800000000000000
+      internalID: 2359037932280971509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_20
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 453
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 085ef2fa1934ace90800000000000000
+      internalID: -7004711977432914560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_21
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 446
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f34cb7c78e8241880800000000000000
+      internalID: -8641236806031129537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeepFoes_22
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 0
+        width: 477
+        height: 434
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2848b5d2925b83c10800000000000000
+      internalID: 2033574420217037954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DeepFoes_0: 963425099299832332
+      DeepFoes_1: -4939641603866404735
+      DeepFoes_10: 6116962730344261134
+      DeepFoes_11: -5517124853805202983
+      DeepFoes_12: 8157316135689939616
+      DeepFoes_13: 7457078856100513076
+      DeepFoes_14: 7958916683048166825
+      DeepFoes_15: 1249749951280401479
+      DeepFoes_16: 1236789492772674510
+      DeepFoes_17: 662566016094150953
+      DeepFoes_18: -8111753113940021881
+      DeepFoes_19: 2359037932280971509
+      DeepFoes_2: 5079235357352889213
+      DeepFoes_20: -7004711977432914560
+      DeepFoes_21: -8641236806031129537
+      DeepFoes_22: 2033574420217037954
+      DeepFoes_3: 4190725982369160506
+      DeepFoes_4: 1435888108572613946
+      DeepFoes_5: -1175613798431067997
+      DeepFoes_6: 1976019813345759955
+      DeepFoes_7: -548767335498101576
+      DeepFoes_8: -3807770750920035954
+      DeepFoes_9: 6950009543231965338
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

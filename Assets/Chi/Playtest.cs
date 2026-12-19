@@ -156,7 +156,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         Press("tab1","collection"); // 무기 분류
         yield return Ready(); // 무기 카드 입력 준비
-        Check(page["quantity"].text.text.Contains("20종") && !page["gear20"].rect.gameObject.activeSelf,"무기 분류"); // 무기만 표시
+        Press("gear27","collection"); // 전용 무기
+        yield return Shot("ore"); // 상세
+        Check(page["quantity"].text.text.Contains("22종") && !page["gear20"].rect.gameObject.activeSelf,"무기 분류"); // 무기만 표시
         Press("gear1","collection"); // 철검 선택
         Press("combineUp","collection"); // 고급 등급
         Press("combineUp","collection"); // 희귀 등급
@@ -290,6 +292,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Press("tour","play"); // 미리보기
         Travel(1.2f); // 이동
         yield return Shot("mine"); // 지형
+        At(12).type=27; // 전용 망치
+        Make(28,2,0); // 전용 창
+        for(int i=0;i<5;i++) Spawn(i,1.7f+i*2.05f); // 광산 종
+        yield return Shot("deep-foes"); // 화면
+        Check(Compatible(At(0),12) && page["mob0"].image.texture==page.mineEnemies && Stance(27)==2 && Stance(28)==3,"광산 무기와 적"); // 확인
+        mobs.Clear(); // 정리
         float walked=travel; // 이동 시점
         Spawn(0,1); // 교전
         Travel(1); // 정지 확인

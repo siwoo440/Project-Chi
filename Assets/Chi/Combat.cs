@@ -28,7 +28,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     static int Stance(int id) => id switch // 무기 계열과 동작 행
     {
-        4 or 15 or 16 or 17=>0,5 or 18 or 19=>1,2 or 10 or 11 or 12=>2,3 or 13 or 14=>3,_=>-1 // 기본 검
+        4 or 15 or 16 or 17=>0,5 or 18 or 19=>1,2 or 10 or 11 or 12 or 27=>2,3 or 13 or 14 or 28=>3,_=>-1 // 기본 검
     };
     int StrikePower => weapon==1 ? RoundToInt(Power*1.05f) : Power; // 철검 효과를 정수 피해로 환산
     float BaseDps => (FloorToInt(StrikePower*(Magic(2)?1.2f:1))+(Magic(1)?4:0)+CurseBonus)*(Magic(4)?0.85f:1)/Interval; // 방어력과 치명타 제외
@@ -53,9 +53,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             return; // 적 접근 대기
         }
         fired = weapon; // 발사 무기 보존
-        PlayCue(fired==5 || fired>=18?Cue.Arcane:Reach>=4?Cue.Wood:Cue.Blade); // 무기 기록
+        PlayCue(Stance(fired)==1?Cue.Arcane:Reach>=4?Cue.Wood:Cue.Blade); // 무기 기록
         firedRange = Reach; // 사거리 기록
-        pending = Damage(StrikePower*(fired==15 && target.x>4 ? 1.15f : 1)*(Magic(2) ? 1.2f : 1),target.armor-(target.weak>0 ? 2 : 0))+(Magic(1) ? 4 : 0); // 옵션 적용
+        pending = Damage(StrikePower*(fired==15 && target.x>4 ? 1.15f : 1)*(Magic(2) ? 1.2f : 1),target.armor-(fired==27?5:0)-(target.weak>0 ? 2 : 0))+(Magic(1) ? 4 : 0); // 옵션 적용
         if (Magic(2)) // 피의 계약 확인
         {
             hp = Max(1,hp-1); // 체력 소모

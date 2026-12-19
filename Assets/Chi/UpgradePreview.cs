@@ -7,9 +7,9 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
     float BreakOnFail => Has(5)?0.7f:0.5f; // 최고 단계 도전 실패 시 파손 비율
     string PreviewUpgrade(Item it) // 강화 장치 위에서만 안내
     {
-        if(it.type>=20 || it.level>=5) // 가공 불가
+        if(!Weapon(it.type) || it.level>=5) // 가공 불가
         {
-            return Description(it)+"\n\n"+(it.type>=20?"무기만 강화할 수 있습니다":"최대 강화 단계입니다"); // 이유
+            return Description(it)+"\n\n"+(!Weapon(it.type)?"무기만 강화할 수 있습니다":"최대 강화 단계입니다"); // 이유
         }
         int level=it.level; // 현 단계
         float win=100*Success(level); // 성공

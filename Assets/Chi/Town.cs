@@ -51,10 +51,11 @@ public sealed partial class Chi : MonoBehaviour // 마을 거점
             page.Show("entry"+i,index<total); // 빈 칸 숨김
             if(index>=total) continue; // 마지막 장
             var enemy=shelf==0?species[index]:null; // 적 정보
-            string value=shelf==1?names[index]+"\n"+perks[index].Replace("\n"," "):shelf==2?setNames[index]+"  ·  "+benefits[index]+"\n"+components[index]:enemy.name+"  ·  약점 "+weakness[index]+"\n체력 "+enemy.hp+"    공격 "+enemy.power+"    방어 "+enemy.armor; // 원본 값
+            string value=shelf==1?names[index]+"\n"+perks[index].Replace("\n"," "):shelf==2?setNames[index]+"  ·  "+benefits[index]+"\n"+components[index]:enemy.name+"  ·  약점 "+Weakness(index)+"\n체력 "+enemy.hp+"    공격 "+enemy.power+"    방어 "+enemy.armor; // 원본 값
             page["entry"+i].button.interactable=true; // 이전 상태 해제
             page.Label("entry"+i+"Text",value); // 설명
-            page["medal"+i].image.texture=shelf==0?page.creatures[index]:page.equipment[shelf==1?emblems[index]:badges[index]]; // 분류별 아이콘
+            if(shelf==0) CreatureArt(page["medal"+i].image,index); // 적의 시트
+            else page["medal"+i].image.texture=page.equipment[shelf==1?emblems[index]:badges[index]]; // 분류별 아이콘
         }
     }
     bool ArchiveKey(string command) // 서고 전환

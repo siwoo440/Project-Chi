@@ -215,6 +215,22 @@
             "reach": 0,
             "effect": "최대 체력 +10",
             "initial": true
+        },
+        {
+            "name": "청광석 망치",
+            "power": 31,
+            "gap": 1.1,
+            "reach": 1.75,
+            "effect": "광산에서 등장하며 방어력 5를 무시합니다.",
+            "initial": true
+        },
+        {
+            "name": "자수정 장창",
+            "power": 22,
+            "gap": 0.82,
+            "reach": 3.4,
+            "effect": "광산에서 등장하며 전방 최대 3명을 찌릅니다.",
+            "initial": true
         }
     ]
 }
