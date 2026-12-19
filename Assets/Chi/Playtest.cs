@@ -287,7 +287,20 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         Press("town","town"); // 마을
         yield return Shot("town"); // 전체 건물
-        Press("house0","collection"); // 장비
+        tokens=1; // 실습 재화
+        Press("house0","town"); // 영구 성장
+        yield return Ready(); // 창 표시
+        Press("entry0","town"); // 강화
+        yield return Shot("growth"); // 결과
+        growth[0]=0; // 메모리 초기화
+        LoadGrowth(); // 복원
+        ResetRun(); // 새 도전 반영
+        Check(tokens==0 && gold==115 && growth[0]==1,"마을 성장 저장"); // 수치 확인
+        PlayerPrefs.DeleteKey(Key("chi.rank0")); // 시험값 제거
+        growth[0]=0; // 복원
+        Press("leaveRoom","town"); // 나가기
+        yield return Ready(); // 화면 전환
+        Press("house2","collection"); // 장비
         yield return Ready(); // 도감 로드
         Press("back","town"); // 원래 거점
         yield return Ready(); // 화면 대기

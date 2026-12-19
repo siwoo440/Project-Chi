@@ -32,6 +32,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Setup(); // 소리와 설정 준비
         mode = scenePage.screen; // 직접 연 씬부터 시작
         Attach(scenePage); // 기존 화면 연결
+        if(!Testing) LoadGrowth(); // 마을 복원
         tokens = PlayerPrefs.GetInt(Key("chi.tokens")); // 해금 재료 복구
         unlocks = PlayerPrefs.GetInt(Key("chi.unlocks")); // 무기 목록 복구
         if (Testing) // 검증용 환경 준비

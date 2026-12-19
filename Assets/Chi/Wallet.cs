@@ -27,10 +27,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         autoRoll = false; // 새 도전과 이어하기에서 자동 소모 방지
         Array.Clear(reels,0,3); // 이전 결과 초기화
         Pool(); // 기본 무기 목록 구성
-        gold = rules.gold; // 시작 금액
+        gold = rules.gold+growth[0]*15; // 시작 금액
         gems = rules.gems; // 보석 지급
-        iron = rules.iron; // 철 지급
-        dust = rules.dust; // 가루 지급
+        iron = rules.iron+growth[1]; // 철 지급
+        dust = rules.dust+growth[2]; // 가루 지급
         stones = rules.stones; // 강화석 지급
     }
     bool autoRoll; // 현재 도전의 자동 뽑기 상태

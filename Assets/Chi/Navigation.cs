@@ -38,6 +38,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             mode=back="title"; // 복귀
             return; // 종료
         }
+        if(mode=="town" && Facility(command)) return; // 마을 내부 전환
         if(TrainingAction(command)) return; // 실습 우선
         if (mode=="collection" && command!="back") // 도감 안에서 조작
         {
