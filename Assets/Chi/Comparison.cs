@@ -18,7 +18,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
         {
             count+=a.slot>=0 && a.slot<12?1:0; // 수량 증가
         }
-        return count;
+        return count; // 보관 수량 반환
     }
      // 실제 보관 수량
     bool Compatible(Item it,int slot) // 이동과 안내에 같은 장착 조건 사용
@@ -41,12 +41,12 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
         {
             if (!Fits(it,i)) // 부위와 보관 여유 검사
             {
-                continue;
+                continue; // 표시할 수 없는 항목 건너뛰기
             }
             if (Slot(i).Contains(pointer)) // 가리키는 칸 우선
             {
                 dest=i; // 교체 대상 확정
-                break;
+                break; // 일치하는 위치에서 탐색 중단
             }
             if (dest<0 || At(i)==null) // 빈칸 우선
             {

@@ -28,7 +28,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
             page.Show(coin,t<1 && d.coins>0); // 실제 골드만
             if(t>=1) // 만료
             {
-                continue;
+                continue; // 표시할 수 없는 항목 건너뛰기
             }
             page[ghost].image.texture=page.creatures[d.kind]; // 몬스터 외형
             page[ghost].image.color=new Color(1,0.73f,0.6f,Clamp01(1-t/0.45f)); // 소멸
@@ -50,7 +50,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
             page.Show(k,show); // 가시성
             if(!show) // 범위 밖
             {
-                continue;
+                continue; // 표시할 수 없는 항목 건너뛰기
             }
             float angle=casting?v*PI*2+i*0.19f:(v-0.5f)*2.8f; // 회전 또는 반원
             float radius=casting?52+v*35:heavy?84:62; // 무기별 반경

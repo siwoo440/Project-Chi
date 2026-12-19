@@ -58,6 +58,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         ResetRun(); // 새 세션
         Check(traits==0 && At(21)==null,"특성 초기화"); // 이월 방지
         Debug.Log("CHI_TRAIT_OK"); // 검증 완료
+        CheckSets(); // 세트별 검증
         CheckMotion(); // 전투 거리와 복귀 검사
         CheckAutoRoll(); // 자동 뽑기 대기와 재개 검사
         Rng.InitState(211); // 재현 가능한 난수

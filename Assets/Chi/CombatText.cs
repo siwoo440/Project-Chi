@@ -26,7 +26,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
             }
             if (!busy) // 빈 줄 선택
             {
-                break;
+                break; // 일치하는 위치에서 탐색 중단
             }
             y-=34; // 다음 표시 위치
         }
@@ -43,7 +43,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
             page.Show(key,left>0); // 만료 숨김
             if(left<=0) // 빈 슬롯
             {
-                continue;
+                continue; // 표시할 수 없는 항목 건너뛰기
             }
             var t=page[key].text; // 글꼴과 색
             t.text=a.value; // 실제 피해

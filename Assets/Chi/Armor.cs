@@ -26,7 +26,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     int ArmorValue() // 총 방어력
     {
-        int total = 2-(weapon==10 ? 1 : 0); // 기본 방어와 양날 도끼 보정
+        int total = 2-(weapon==10 ? 1 : 0)+(SetActive(0)?3:0); // 기본 방어와 양날 도끼 보정
         for (int i=13;i<=15;i++) // 방어구 순회
         {
             var it = At(i); // 착용 장비 확인

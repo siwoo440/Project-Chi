@@ -37,6 +37,15 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             BookAction(command); // 분류와 미리보기 및 해금
             return; // 도감 유지
         }
+        if(!choosing && mode=="play" && (setsOpen || command=="sets")) // 장비 세트
+        {
+            if(command=="sets" || command=="closeSets") // 전환 버튼
+            {
+                EndDrag(); // 집은 장비 안전 복귀
+                setsOpen=command=="sets"; // 표시 선택
+            }
+            return; // 하위 요소 무시
+        }
         if(choosing) // 선택 화면 입력 제한
         {
             if(command.StartsWith("pick") && int.TryParse(command.Substring(4),out int idx)) // 카드 버튼

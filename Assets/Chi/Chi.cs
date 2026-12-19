@@ -75,6 +75,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 
     void ResetRun() // 새 도전 준비
     {
+        setsOpen=false; // 현황 닫기
         traits=0; // 새 도전 초기화
         choosing=false; // 선택창 닫기
         draft=Testing?new System.Random(48):new System.Random(); // 검사 시 고정
@@ -121,6 +122,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if (capture || loading || page==null || mode!=page.screen) // 촬영 중 확인
         {
             return; // 장면 고정
+        }
+        if(setsOpen) // 현황을 읽는 동안 정지
+        {
+            if(Keyboard.current?.escapeKey.wasPressedThisFrame==true) // 닫기
+            {
+                setsOpen=false; // 전투 재개
+            }
+            return; // 조작 차단
         }
         if(choosing) // 선택 중 게임 조작 중지
         {

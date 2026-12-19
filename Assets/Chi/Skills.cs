@@ -26,7 +26,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         glow = 0.4f; // 기술 효과 시간
         lastSkill = i; // 기술 종류 기억
         center = focus?.X ?? 370; // 효과 중심
-        cooldown[i] = (8+4*i)*(Has(7)?0.85f:1); // 기술별 재사용 시간
+        cooldown[i] = (8+4*i)*(Has(7)?0.85f:1)*(SetActive(3)?0.8f:1); // 기술별 재사용 시간
         if (i == 2) // 방어 기술 확인
         {
             shield = 3; // 보호 시간 설정
@@ -37,7 +37,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             if (Abs(m.x-focus.x) <= (i==0 ? 2.5f : 3f)) // 광역 범위 확인
             {
-                int dealt=Damage(Power*(i==0 ? 2 : 0.8f),m.armor); // 스킬 실피해
+                int dealt=Damage(Power*SpellScale*(i==0 ? 2 : 0.8f),m.armor); // 스킬 실피해
                 Pop(m.X,dealt.ToString(),0); // 개별 적 표시
                 m.hp-=dealt; // 광역 공격 적용
                 if (i==1) // 제어 기술 확인

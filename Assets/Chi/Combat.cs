@@ -54,11 +54,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             hp = Max(1,hp-1); // 체력 소모
         }
-        critical=Rng.value < (fired==6 || fired==4 ? 0.1f : 0.05f); // 실제 치명 판정 기록
+        critical=Rng.value < CritRate; // 실제 치명 판정 기록
         if (critical) // 치명타 확률 검사
         {
             pending = FloorToInt(pending*(fired==9 ? 1.75f : 1.5f)); // 치명타 피해
         }
+        pending+=CurseBonus; // 치명타 계산 후 고정 피해 추가
         nextHit = Interval*(trap>0 ? 1.3f : 1)/(Magic(4) ? 0.85f : 1); // 다음 공격 시각
         float contact = target.kind==7 ? 138 : 84; // 보스와 일반 적의 그림 크기 보정
         stepDistance = firedRange>=4 ? 0 : Clamp(target.RestX-370-contact,36,126); // 근접 무기만 타격 지점까지 전진

@@ -317,7 +317,16 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Check(!autoRoll && gems==4,"보관함 정지"); // 차감 없음
         Rng.state=rngBefore; // 이전 난수 복원
         ResetRun(); // 규칙과 자원 복원
-        Debug.Log("CHI_OPTIONS_OK"); // 화면 검사
+        Debug.Log("CHI_OPTIONS_OK"); // 자동 조건 확인
+        Make(20,0,13); // 투구
+        Make(24,0,14); // 방패
+        yield return Ready(); // 버튼 표시
+        Press("sets","play"); // 현황 열기
+        yield return Shot("sets"); // 기사단 효과
+        Check(page["benefit0"].text.text.Contains("적용 중") && setsOpen,"세트 현황"); // 표시 확인
+        Press("closeSets","play"); // 복귀
+        ResetRun(); // 원래 장비
+        yield return Ready(); // 갱신 // 화면 검사
         var sword=At(12); // 철검
         int cash=gold,rock=stones; // 소모 전 수치
         Check(PreviewUpgrade(sword).Contains("유지 10%"),"첫 강화 유지"); // 최저 단계
