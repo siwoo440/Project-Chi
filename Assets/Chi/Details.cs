@@ -10,7 +10,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     string Description(Item it) // 장비 옵션 확인
     {
         string title = gear[it.type].name+"  +"+it.level+"   ·   "+("일반 고급 희귀 영웅 전설".Split(' ')[it.tier]); // 이름과 등급
-        string info = "가공 "+it.bonus; // 가공 보정값
+        string info = "가공 "+it.bonus+(it.locked?"   잠금 해제 L":"   잠금 L"); // 가공 보정값
         if ((it.magic&1)!=0) // 화염 확인
         {
             info += "   화염 +4"; // 화염 표시

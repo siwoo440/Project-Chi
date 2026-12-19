@@ -92,6 +92,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         for (int i=0;i<18;i++) // 보관함과 착용칸
         {
             var it = At(i); // 현재 장비
+            page.Show("pad"+i,it!=hand && it!=null && it.locked); // 잠그면 표시
             Icon("item"+i,it); // 장비 그림
             page["slot"+i].image.color = it==null ? new Color32(125,102,105,255) : Rim(it.tier); // 등급 테두리
             if (i>=12) // 착용 칸 여부
@@ -157,7 +158,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if (item!=null) // 대상 확인
         {
             bool upgrade=hand!=null && Station(2).Contains(pointer); // 강화 투입 직전
-            page.Label("description",recycling?"분해 시 소모  ·  "+gear[item.type].name+"\n획득  "+YieldText(item)+"\n우클릭으로 취소":upgrade?PreviewUpgrade(item):(king==null?Description(item)+"\n":"")+CompareGear(item)); // 실제 장비 능력
+            page.Label("description",recycling && item.locked?"잠금 해제 필요  ·  L":recycling?"분해 시 소모  ·  "+gear[item.type].name+"\n획득  "+YieldText(item)+"\n우클릭으로 취소":upgrade?PreviewUpgrade(item):(king==null?Description(item)+"\n":"")+CompareGear(item)); // 실제 장비 능력
             page.Shift("tip",king!=null || hand!=null || capture ? 362 : Clamp(pointer.x+22,10,742),king!=null ? 148 : hand!=null ? 61 : capture ? 160 : Max(12,pointer.y-200)); // 경고 아래
             float height=king!=null && !upgrade?84:192; // 보스전은 세 줄로 제한
             page["tip"].rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height); // 외곽

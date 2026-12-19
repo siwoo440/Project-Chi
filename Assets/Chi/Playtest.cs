@@ -334,7 +334,25 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Check(!autoRoll && gems==4,"보관함 정지"); // 차감 없음
         Rng.state=rngBefore; // 이전 난수 복원
         ResetRun(); // 규칙과 자원 복원
-        Debug.Log("CHI_OPTIONS_OK"); // 자동 조건 확인
+        Debug.Log("CHI_OPTIONS_OK"); // 기존 조건
+        Press("rule","play"); // 조건 열기
+        yield return Ready(); // 표시 대기
+        Press("scrapRule","play"); // 일반
+        Press("scrapRule","play"); // 고급 포함
+        var keep=Make(1,1,Belt); // 잠금 후보
+        ToggleLock(keep); // 보관 이동
+        Release(keep,Bin.center); // 폐기 방지
+        Release(keep,page.Area("salvage").center); // 분해 방지
+        BeginJob(keep,2); // 파손 방지
+        Make(4,1,Belt).pos=0.01f; // 자동 분해 대상
+        hand=Make(1,0,Belt); // 집은 장비 보호
+        Transport(0.1f); // 회수 진행
+        Check(At(0)==keep && report.salvaged==1 && iron==5 && items.Contains(hand),"잠금과 선택 보호"); // 검증
+        EndDrag(); // 취소
+        yield return Shot("protection"); // 조건과 잠금
+        ToggleLock(keep); // 잠금 해제
+        Check(!keep.locked,"해제 확인"); // 상태 확인
+        ResetRun(); // 자동 조건 확인
         Make(20,0,13); // 투구
         Make(24,0,14); // 방패
         yield return Ready(); // 버튼 표시

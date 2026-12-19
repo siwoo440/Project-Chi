@@ -21,6 +21,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         int cost = i==0 ? 8 : i==1 ? 12 : 15; // 작업 비용
         int material = i==0 ? iron : i==1 ? dust : stones; // 필요 재료
         int destination=i==0 && Has(6) && At(18)!=null && it.slot!=18 ? 21 : 18+i; // 첫 칸이 차면 보조 칸
+        if(it.locked) // 강화 파손과 가공 방지
+        {
+            Tell("잠금을 풀어야 가공할 수 있습니다"); // 보호 안내
+            return; // 비용 유지
+        }
         if (At(destination)!=null || it.slot==21 && i==0 || it.remaining>0 || gold<cost || material<1) // 시설과 재화 검사
         {
             Tell("시설 점유 중 또는 재료 부족"); // 불가 사유 알림

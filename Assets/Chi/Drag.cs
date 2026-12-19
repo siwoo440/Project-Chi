@@ -10,8 +10,30 @@ public sealed partial class Chi : MonoBehaviour // 장비 끌기와 놓기
         return it.slot>=18 ? Station(it.slot-18) : it.slot==Belt ? OnBelt(it) : Slot(it.slot); // 장비가 있는 위치
     }
 
+    void ToggleLock(Item it) // 장비 보호
+    {
+        if(it==null || it.remaining>0) return; // 처리 중 제외
+        if(it.slot==Belt) // 떨어지기 전에 보관
+        {
+            int free=0; // 빈칸 탐색
+            while(free<12 && At(free)!=null) free++; // 사용 중인 칸 제외
+            if(free==12) // 공간 확인
+            {
+                Tell("잠그려면 보관함 한 칸을 비워 주세요"); // 보호 실패 안내
+                return; // 위치 유지
+            }
+            it.slot=free; // 레일에서 이동
+        }
+        it.locked=!it.locked; // 보호 전환
+        Tell(it.locked?"장비 잠금  ·  L로 해제":"잠금 해제"); // 상태 안내
+    }
     void Release(Item it,Vector2 p) // 입력한 목적지에만 이동
     {
+        if(it.locked && (Bin.Contains(p) || page.Area("salvage").Contains(p))) // 파괴 제한
+        {
+            Tell("잠긴 장비입니다  ·  L로 해제"); // 안내
+            return; // 원래 위치
+        }
         if(page.Area("salvage").Contains(p)) // 분해대에 직접 놓기
         {
             Salvage(it); // 재료 회수
@@ -100,6 +122,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 끌기와 놓기
                     best = distance; // 선택 거리 갱신
                 }
             }
+            if(Keyboard.current?.lKey.wasPressedThisFrame==true) ToggleLock(hovered); // 가리키는 장비만 보호
             if (mouse.leftButton.wasPressedThisFrame && hovered!=null) // 왼쪽 클릭
             {
                 hand = hovered; // 원래 위치를 바꾸지 않고 선택

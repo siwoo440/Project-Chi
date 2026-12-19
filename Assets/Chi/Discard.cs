@@ -14,7 +14,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     };
     void Salvage(Item it) // 동일 아이템의 중복 회수 방지
     {
-        if(it==null || it.remaining>0 || !items.Remove(it)) return; // 소유 검사
+        if(it==null || it.locked || it.remaining>0 || !items.Remove(it)) return; // 소유 검사
         if(it.tier<2) iron+=it.tier+1; // 일반과 고급
         if(it.tier==2) dust++; // 희귀
         if(it.tier>=3) stones++; // 영웅 이상

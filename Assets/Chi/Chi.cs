@@ -76,6 +76,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 
     void ResetRun() // 새 도전 준비
     {
+        scrapRule=0; // 자동 분해는 직접 활성화
         setsOpen=false; // 현황 닫기
         traits=0; // 새 도전 초기화
         choosing=false; // 선택창 닫기

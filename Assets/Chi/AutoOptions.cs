@@ -4,6 +4,7 @@ using static UnityEngine.Mathf; // 범위와 반올림 처리
 public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
 {
     bool stopRare,stopFull,showRules; // 선택 조건
+    int scrapRule; // 분해 등급 상한
     int reserve; // 보석 보유선
     string halt=""; // 마지막 정지 사유
     void StopRolling(string reason) // 다음 자동 결제만 중단
@@ -39,6 +40,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
         page.Show("rulePanel",showRules); // 세부 조건
         if(showRules) // 열었을 때만 갱신
         {
+            page.Label("scrapTitle","자동 분해   "+(scrapRule==0?"꺼짐":scrapRule==1?"일반":"고급 이하")); // 선택한 기준
             page.Label("reserveText","보석 남기기   "+reserve+"개"); // 누르면 순환
             page.Label("rareText","희귀 이상 정지    "+(stopRare?"켜짐":"꺼짐")); // 희귀 조건
             page.Label("fullText","보관함 가득 차면 정지    "+(stopFull?"켜짐":"꺼짐")); // 공간 조건
