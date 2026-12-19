@@ -7,6 +7,7 @@ using Rng = UnityEngine.Random; // 무작위 추첨
 
 public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
 {
+    readonly float[] recast=new float[3]; // 최초 대기 시간
     readonly float[] cooldown = new float[3]; // 스킬 대기 시간
     float shield,glow,center; // 보호와 효과 시간 및 위치
     int lastSkill; // 마지막 사용 기술
@@ -26,7 +27,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         glow = 0.4f; // 기술 효과 시간
         lastSkill = i; // 기술 종류 기억
         center = focus?.X ?? 370; // 효과 중심
-        cooldown[i] = (8+4*i)*(Has(7)?0.85f:1)*(SetActive(3)?0.8f:1); // 기술별 재사용 시간
+        recast[i] = cooldown[i] = (8+4*i)*(Has(7)?0.85f:1)*(SetActive(3)?0.8f:1); // 기술별 재사용 시간
         if (i == 2) // 방어 기술 확인
         {
             shield = 3; // 보호 시간 설정

@@ -366,7 +366,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Check(page.music.clip==woods && page.music.volume<=0.46f && page.music.isPlaying,"숲 음악"); // 숲 음악 연결 // 전투 장면
         Press("w","play"); // 제어 기술 시연
         Check(cooldown[1]>0,"W 버튼"); // 재사용 대기 확인
-        yield return Shot("skill"); // 발동과 재사용 대기
+        yield return Shot("skill"); // 스킬 촬영
+        Check(page["recast1"].rect.rect.width<1 && page["inlay0"].image.texture!=null && page["shade13"].rect.gameObject.activeSelf,"스킬과 장비 그림"); // 발동과 재사용 대기
         glow = 0; // 시연 종료
         hand = At(Belt); // 레일 장비 선택
         var picked = hand; // 처음 집은 장비

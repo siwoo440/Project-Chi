@@ -46,8 +46,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         page.Label("hp",hp+" / "+MaxHp+(shield>0 ? "   방벽" : "")); // 체력 표시
         page.Label("avoid","왕국 외곽 숲   ·   회피 "+RoundToInt(Evade*100)+"%"); // 회피율
         page.Label("stats","공 "+Power+"   방 "+Guard); // 착용 능력치
-        page.Label("gold",gold+" G"); // 소지 골드
-        page.Label("gems","◆   보석 "+gems); // 보석 수
+        page.Label("gold","    "+gold+" G"); // 소지 골드
+        page.Label("gems","    보석 "+gems); // 보석 수
         page.Label("queue","레일  "+CountSlot(Belt)+" / 10      대기  "+CountSlot(Queue)); // 운송 현황
         bool overFurnace = hand!=null && Bin.Contains(pointer); // 실제 폐기 범위에 든 장비 확인
         page.Show("alert",overFurnace || notice>0); // 폐기 전 안내와 전투 알림
@@ -98,7 +98,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 {
                     page["slot"+i].image.color=new Color32(80,255,172,255); // 민트색 테두리
                 }
-                page.Show("empty"+i,it==null || it==hand); // 위치 설명
+                page.Show("empty"+i,false); // 실루엣으로 대체
+                page.Show("shade"+i,it==null || it==hand); // 위치 설명
             }
         }
         for (int i=0;i<3;i++) // 슬롯과 가공 시설 및 기술
@@ -117,6 +118,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             page.Label("price"+i,i==0 ? "8 G   ·   철 "+iron : i==1 ? "12 G   ·   가루 "+dust : "15 G   ·   강화석 "+stones); // 비용과 재료
             page.Label("job"+i,job==null ? "장비 넣기" : job.remaining>0 ? job.remaining.ToString("0.0")+"초" : "완료 · 끌어서 회수"); // 남은 시간
             Icon("product"+i,job!=null && job.remaining<=0 ? job : null); // 완료 장비
+            page.Fill("recast"+i,1-cooldown[i]/Max(0.01f,recast[i])); // 시전 시점의 대기 시간
             page["skill"+i].image.color = cooldown[i]>0 ? Color.gray : Color.white; // 그림만 어둡게 표시
             string label = i==0 ? "Q  회전 베기" : i==1 ? "W  빙결 사슬" : "E  수호 방벽"; // 스킬 구분
             page.Label("qwe"[i]+"Text",cooldown[i]>0 ? label[0]+"   "+cooldown[i].ToString("0.0")+"초" : label); // 남은 시간 표시
