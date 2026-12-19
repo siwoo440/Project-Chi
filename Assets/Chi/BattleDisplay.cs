@@ -58,6 +58,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         page.Show("wave",!overFurnace && notice<=0 && king==null); // 알림이 없을 때 구간 표시
         string title = wave<3 ? "왕국 외곽 숲    "+(wave+1)+" / 3     처치 "+kills+" / 29" : "고블린 왕 등장까지 "+CeilToInt(Max(0,spawnTime))+"초"; // 구간 제목
         page.Label("stage",cleared ? "왕국 외곽 숲   ·   자유 정비" : title); // 완료 안내
+        page.Show("roar",king!=null && roar<=2.5f); // 공격 전조
+        page.Label("roarText",$"포효  {Max(0,roar):0.0}초   ·   W 차단"); // 대응 수단
         page.Show("boss",king!=null); // 보스 체력 표시
         page.Show("danger",phaseTwo && king!=null && slam<=1.8f); // 강타 예고
         if (king!=null) // 보스 생존 검사
@@ -83,7 +85,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             art.texture = page.creatures[m.kind]; // 적 종류별 이미지
             art.rectTransform.sizeDelta = boss ? new Vector2(286,286) : new Vector2(132,132); // 보스 크기 구분
             page.Shift("mob"+i,Round(m.flash*68),FootOffsets[m.kind]); // 잔디 위에 발 위치 정렬
-            art.color = m.flash>0 ? new Color(1,0.5f,0.5f) : m.stun>0 ? Color.cyan : Color.white; // 피격 또는 빙결 표시
+            art.rectTransform.localScale=m.elite?new Vector3(1.14f,1.14f,1):Vector3.one; // 정예 확대
+            art.color = m.flash>0 ? new Color(1,0.5f,0.5f) : m.stun>0 ? Color.cyan : m.elite?new Color(1,0.69f,0.33f):Color.white; // 피격 또는 빙결 표시
         }
         page.Show("bolt",target!=null && firedRange>=4); // 투사체 표시
         if (target!=null && firedRange>=4) // 원거리 공격 중

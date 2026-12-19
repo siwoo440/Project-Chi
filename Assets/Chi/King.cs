@@ -7,6 +7,7 @@ using Rng = UnityEngine.Random; // 무작위 추첨
 
 public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
 {
+    float roar; // 포효 주기
     float summon,slam; // 부하 소환과 광역 공격 대기
     Mob king; // 보스 객체
     bool phaseTwo; // 두 번째 단계
@@ -15,12 +16,20 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if (king==null && spawnTime<=0) // 정비 종료
         {
             Spawn(7,10); // 보스 단독 등장
+            roar=12; // 진입 유예
             king = mobs[0]; // 보스 기록
             Tell("고블린 왕이 나타났습니다!"); // 등장 안내
         }
         if (king==null || king.hp<=0) // 전투 가능 확인
         {
             return; // 대기
+        }
+        if(king.x<=6) roar-=dt; // 제어 가능한 거리
+        if(roar<=0) // 차단 실패
+        {
+            trap=Max(trap,4); // 공격 간격 증가
+            Tell("포효  ·  4초간 공격 지연"); // 실패 안내
+            roar=15; // 재충전
         }
         if (!phaseTwo && king.hp<=king.limit/2) // 한 번만 전환
         {

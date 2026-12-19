@@ -9,6 +9,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 {
     class Mob // 적 한 마리 정보
     {
+        public bool elite; // 정예 구분
         public int kind,hp,limit,power,armor; // 종류와 전투 수치
         public float x,speed,delay,stun,slow,burn,chill,weak,flash; // 거리와 효과 시간
         public float reach = 1.15f; // 공격 거리

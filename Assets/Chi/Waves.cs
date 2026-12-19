@@ -40,6 +40,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         mobs.RemoveAll(m=>m.hp<=0); // 처치된 적 정리
     }
+    void Promote(Mob foe) // 정예 변형
+    {
+        foe.elite=true; // 구분
+        foe.hp=foe.limit=foe.limit*3/2; // 체력 보정
+        foe.power+=2; // 공격 보정
+    }
     void Waves(float dt) // 고정 웨이브 순서
     {
         spawnTime -= dt; // 대기 시간 감소
@@ -52,6 +58,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if (sent<group.Length && mobs.Count<6 && spawnTime<=0) // 수량과 시간 확인
         {
             Spawn(group[sent++]-'0',11.5f); // 오른쪽에 등장
+            if(sent==group.Length) Promote(mobs[mobs.Count-1]); // 마지막 한 마리
             spawnTime = SpawnGap; // 다음 소환 간격
         }
         if (sent==group.Length && mobs.Count==0) // 지정 수량 모두 처치

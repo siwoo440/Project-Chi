@@ -45,6 +45,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 {
                     if (m.kind==7) // 보스 구분
                     {
+                        if(roar<=2.5f) // 포효 준비 중
+                        {
+                            roar=15; // 이번 주기 무효
+                            Tell("포효 차단 성공"); // 성공 안내
+                        }
                         m.slow = 2; // 보스 둔화
                     }
                     else // 일반 적 판정

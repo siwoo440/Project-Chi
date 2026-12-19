@@ -348,7 +348,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         ResetRun(); // 상태 정리
         At(12).type=11; // 망치
         Spawn(2,2.1f); // 방패병
-        yield return Shot("weakness"); // 상성 안내
+        yield return Shot("weakness"); // 일반 개체
+        Promote(mobs[0]); // 정예 전환
+        yield return Shot("elite"); // 상성 안내
         Check(EffectiveHit(10,11,2)==12 && EffectiveHit(10,11,1)==10 && page["matchText"].text.text.Contains("+20%"),"약점 보정"); // 비교
         ResetRun(); // 복구
         Debug.Log("CHI_OPTIONS_OK"); // 기존 조건
@@ -501,6 +503,15 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Check(clip.GetData(sound,0) && Array.Exists(sound,s=>Abs(s)>0.1f),"효과음 파형"); // 신호 확인
         }
         Debug.Log("CHI_AUDIO_OK"); // 기록 // 첫 단계
+        roar=1.8f; // 전조
+        yield return Shot("roar"); // 대응 촬영
+        cooldown[1]=0; // 사용 가능
+        Cast(1); // 차단
+        Check(roar==15,"포효 차단"); // 확인
+        roar=0; // 미차단
+        Boss(0.01f); // 발동
+        Check(trap==4,"포효 실패 시 약화"); // 효과
+        glow=0; // 연출 정리
         king.hp = 224; // 단계 전환
         Boss(0.1f); // 부하 소환
         slam = 1.2f; // 강타 전조
