@@ -21,11 +21,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             return true; // 변경 생략
         }
-        int type = it.type; // 분류 번호
-        if (dest>=12) // 장착 검사
+        if (dest>=12) // 장착 위치 검사
         {
-            bool valid = type<20 ? dest==12 : type<25 ? dest>=13 && dest<=15 : dest>=16; // 장착 종류 확인
-            if (!valid || (type>=20 && type<25 && items.Exists(a=>a!=it && a.slot!=dest && a.slot>=13 && a.slot<=15 && a.type==type))) // 방어구 중복 검사
+            if (!Compatible(it,dest)) // 비교창과 동일한 제약
             {
                 Tell("장착 부위 또는 방어구 종류를 확인하세요"); // 장착 실패 안내
                 return false; // 취소

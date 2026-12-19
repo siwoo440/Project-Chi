@@ -89,6 +89,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             page["slot"+i].image.color = it==null ? new Color32(125,102,105,255) : Rim(it.tier); // 등급 테두리
             if (i>=12) // 착용 칸 여부
             {
+                if (hand!=null && Fits(hand,i)) // 유효한 장착 칸 표시
+                {
+                    page["slot"+i].image.color=new Color32(80,255,172,255); // 민트색 테두리
+                }
                 page.Show("empty"+i,it==null || it==hand); // 위치 설명
             }
         }
@@ -134,12 +138,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             page.Show("cargo"+j,false); // 빈 칸 숨김
         }
-        var item = capture && example=="detail" ? At(0) : hovered; // 설명 대상 선택
-        page.Show("tip",item!=null && hand==null); // 도움말 표시
+        var item = capture && example=="detail" ? At(0) : hand ?? hovered; // 설명 대상 선택
+        page.Show("tip",item!=null && !overFurnace); // 도움말 표시
         if (item!=null) // 대상 확인
         {
-            page.Label("description",Description(item)); // 실제 장비 능력
-            page.Shift("tip",capture ? 344 : Clamp(pointer.x+22,10,819),capture ? 180 : Max(12,pointer.y-109)); // 화면 범위 안에 배치
+            page.Label("description",Description(item)+"\n"+CompareGear(item)); // 실제 장비 능력
+            page.Shift("tip",hand!=null || capture ? 362 : Clamp(pointer.x+22,10,742),hand!=null ? 54 : capture ? 160 : Max(12,pointer.y-200)); // 화면 범위 안에 배치
         }
         page.Show("hand",hand!=null); // 드래그 그림
         if (hand!=null) // 잡은 장비 유무

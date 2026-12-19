@@ -325,7 +325,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Craft(3.1f); // 회수 대기
         BeginJob(Make(7,2,4),2); // 강화 진행
         yield return Shot("workshop"); // 제작 화면
-        yield return Shot("detail"); // 장비 비교 안내
+        yield return Shot("detail"); // 기본 설명 확인
+        hand=At(18); // 가공 완료 도끼 선택
+        pointer=Slot(12).center; // 철검과 비교
+        yield return Shot("compare"); // 장비 비교 기록
+        Check(hand!=null && hand.slot==18 && At(12).type==1 && page["description"].text.text.Contains("철검") && Fits(hand,12) && !Fits(hand,13),"비교 중 위치와 장착 조건 유지"); // 읽기 전용 검사
+        EndDrag(); // 취소
+        Debug.Log("CHI_COMPARE_OK"); // 완료 기록 // 장비 비교 안내
         Transport(4.6f); // 앞 장비의 폐기 임박 상태
         Check(At(Belt).warned,"폐기 예고"); // 경고 시점 검사
         yield return Shot("warning"); // 경고와 빨간 테두리

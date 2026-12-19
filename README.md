@@ -254,6 +254,17 @@ Windows 빌드의 11개 씬에서 촬영한 32개 화면과 상태입니다. 촬
 ![제작진](Docs/Screens/credits.png)
 
 ---
+### 41일차 · 장착 전후 능력치 비교와 장착 칸 강조
+
+장비를 집고 민트색 장착 칸에 올려 보세요.
+
+도끼로 바꾸면 철검의 고유 효과가 사라지고 공격력이 14에서 25로 오르는 대신 공격 간격은 0.7초에서 1.1초로 늘어납니다.
+
+교체하지 않으려면 우클릭하거나 Esc를 누르세요.
+
+![장착 전후 능력치 비교와 장착 칸 강조](Docs/Screens/compare.png)
+
+---
 ## 씬과 리소스 관리
 
 - `Boot → Canvas → 로고 연출`에서 [우주 배경](Assets/Chi/Brand/Space.png), [팔레트 심볼과 두 줄의 글자](Assets/Chi/Brand/PalettaGames.png), [반짝임](Assets/Chi/Brand/Glint.png)을 개별 편집합니다. 로고 그림은 Unity에서 `Palette`, `Paletta`, `Games` 세 스프라이트로 나뉩니다.
