@@ -64,7 +64,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 운송
             it.pos -= (dt-pause)*rules.railSpeed; // 왼쪽으로 이동
             if (it.pos<=0) // 폐기구 도착
             {
-                lost++; // 자동 폐기 수량
+                Melt(it); // 자동 폐기 수량
                 items.RemoveAt(i); // 반환 없이 소멸
                 continue; // 이미 폐기된 장비 제외
             }

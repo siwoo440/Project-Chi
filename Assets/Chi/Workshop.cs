@@ -40,7 +40,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         dust -= i==1 ? 1 : 0; // 가루 차감
         stones -= i==2 ? 1 : 0; // 강화석 차감
         it.slot = 18+i; // 착용 해제와 시설 점유
-        it.remaining = i==0 ? 2.5f : i==1 ? 3 : 4; // 대기 시간
+        it.remaining = Duration(i); // 대기 시간
         selected = i; // 작업장 선택
     }
     void Craft(float dt) // 가공 진행
@@ -61,6 +61,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             it.remaining = Max(0,it.remaining-dt); // 남은 시간
             if (it.remaining<=0) // 완료 시점
             {
+                readyUntil[i]=clock+0.9f; // 완료 효과
                 Finish(it,i); // 결과 한 번 적용
             }
         }

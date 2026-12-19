@@ -86,6 +86,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         gear ??= JsonUtility.FromJson<GearTable>(Resources.Load<TextAsset>("Gear").text).entries; // 장비 표 읽기
         items.Clear(); // 기존 장비 제거
         hand = null; // 드래그 초기화
+        fallingUntil=0; // 폐기 연출 제거
+        Array.Clear(readyUntil,0,3); // 시설 효과 제거
         lost = 0; // 폐기 통계 초기화
         feed = treadOffset = rollerAngle = 0; // 투입 시각과 벨트 위치 초기화
         selected = 0; // 첫 시설 선택

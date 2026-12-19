@@ -322,8 +322,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Check(At(0)==picked && lost==0,"보관 장비 취소"); // 보관 위치 보존
         Debug.Log("CHI_DRAG_OK"); // 잘못 놓은 장비 복귀 확인
         BeginJob(Make(5,2,3),1); // 지팡이 마법부여
-        Craft(3.1f); // 회수 대기
-        BeginJob(Make(7,2,4),2); // 강화 진행
+        BeginJob(Make(7,2,4),2); // 동시 작업 준비
+        Craft(1.25f); // 대장간 절반
+        yield return Shot("forging"); // 세 시설 작업 중
+        Check(Approximately(page["meter0"].rect.rect.width,page["meter0"].width/2),"가공 진행률"); // 실제 시간 대조
+        Craft(1.85f); // 앞의 두 시설 완료
         yield return Shot("workshop"); // 제작 화면
         yield return Shot("detail"); // 기본 설명 확인
         hand=At(18); // 가공 완료 도끼 선택
@@ -348,6 +351,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         hand = removed; // 같은 장비 재선택
         EndDrag(Bin.center); // 용광로 안에 놓기
         Check(!items.Contains(removed) && lost==beforeLoss+1,"직접 폐기"); // 선택한 장비 한 개만 제거
+        clock+=0.21f; // 용광로 낙하 도중
+        yield return Shot("melt"); // 폐기 후 화면
+        Check(page["molten"].image.texture==page.equipment[removed.type] && lost==beforeLoss+1,"폐기 잔상과 소유 분리"); // 중복 소멸 방지
         Debug.Log("CHI_FURNACE_OK"); // 용광로 그림과 폐기 동작 확인
         Press("pause","pause"); // 정지 버튼
         yield return Shot("pause"); // 메뉴 촬영
@@ -380,6 +386,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Pop(370,"-7",2); // 연속 피격 구분
         yield return Shot("damage"); // 표시 예시
         Check(numbers[2].y!=numbers[3].y && page["hit1"].text.resizeTextMaxSize==34,"피해 분리와 강조"); // 중첩 검사
+        Array.Clear(numbers,0,numbers.Length); // 비교용 예시 제거
         Debug.Log("CHI_DAMAGE_OK"); // 판정 기록 // 주인공 전진
         Step(ReturnTime+0.01f); // 제자리 복귀
         yield return Shot("return"); // 타격 후 제자리

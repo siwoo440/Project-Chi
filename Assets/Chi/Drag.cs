@@ -23,7 +23,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 끌기와 놓기
         if (Bin.Contains(p)) // 폐기구 안에 직접 놓은 경우
         {
             items.Remove(it); // 영구 삭제
-            lost++; // 폐기 수량 증가
+            Melt(it); // 폐기 수량 증가
             Tell("직접 폐기 · 반환 없음"); // 선택 결과 표시
             return; // 처리 완료
         }

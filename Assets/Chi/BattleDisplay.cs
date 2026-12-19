@@ -114,6 +114,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             string label = i==0 ? "Q  회전 베기" : i==1 ? "W  빙결 사슬" : "E  수호 방벽"; // 스킬 구분
             page.Label("qwe"[i]+"Text",cooldown[i]>0 ? label[0]+"   "+cooldown[i].ToString("0.0")+"초" : label); // 남은 시간 표시
         }
+        ForgeEffects(); // 가공과 폐기 상태
         page.Show("cast",glow>0); // 기술 연출 표시
         page.Shift("cast",center-370,glow*100); // 기술 대상 위치
         page.Label("effect",lastSkill==0 ? "회전 베기!" : lastSkill==1 ? "빙결 사슬!" : "수호 방벽!"); // 발동 기술
