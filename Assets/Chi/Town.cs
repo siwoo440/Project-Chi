@@ -2,8 +2,8 @@ using UnityEngine; // 게임 화면과 저장
 
 public sealed partial class Chi : MonoBehaviour // 마을 거점
 {
-    static readonly string[] places={"대장간 · 영구 성장","모험가 회관 · 직업","서고 · 장비 도감","명예의 전당 · 제작진","게시판 · 조작 실습","성문 · 새 게임"}; // 건물 이름
-    static readonly string[] routes={"growth","roles","collection","credits","practice","start"}; // 이동 경로
+    static readonly string[] places={"대장간 · 영구 성장","모험가 회관 · 직업","서고 · 통합 도감","명예의 전당 · 제작진","게시판 · 조작 실습","성문 · 새 게임"}; // 건물 이름
+    static readonly string[] routes={"growth","roles","archive","credits","practice","start"}; // 이동 경로
     int nextRole,role=-1; // 다음 도전과 현재 직업
     static readonly string[] roles={"기사","광전사","사냥꾼","마법사","대장장이","도적"}; // 여섯 직업
     static readonly int[] starters={1,2,4,5,11,0}; // 주무기
@@ -37,6 +37,48 @@ public sealed partial class Chi : MonoBehaviour // 마을 거점
             page.Label("entry"+i+"Text",(i==nextRole?"[선택] ":"")+roles[i]+" · "+gear[starters[i]].name+"\n"+talents[i]); // 효과
         }
     }
+    int shelf,leaf; // 분류와 쪽
+    void ArchiveView() // 서고 목록
+    {
+        int total=shelf==2?setNames.Length:shelf==1?names.Length:species.Length; // 분류별 수량
+        page.Label("facilityTitle","여명의 서고  ·  "+new[]{"몬스터","특성","장비 세트"}[shelf]+"     "+(leaf+1)+" / "+((total+5)/6)); // 페이지
+        page.Label("facilityHint","왼쪽 아래에서 분류를 바꾸고 오른쪽에서 다음 쪽으로 이동하세요"); // 조작
+        page.Show("turn",total>6); // 한 장이면 생략
+        page.Label("turnText",leaf==0?"다음 쪽":"처음으로"); // 순환
+        for(int i=0;i<6;i++) // 한 장 여섯 항목
+        {
+            int index=leaf*6+i; // 실제 번호
+            page.Show("entry"+i,index<total); // 빈 칸 숨김
+            if(index>=total) continue; // 마지막 장
+            var enemy=shelf==0?species[index]:null; // 적 정보
+            string value=shelf==1?names[index]+"\n"+perks[index].Replace("\n"," "):shelf==2?setNames[index]+"  ·  "+benefits[index]+"\n"+components[index]:enemy.name+"  ·  약점 "+weakness[index]+"\n체력 "+enemy.hp+"    공격 "+enemy.power+"    방어 "+enemy.armor; // 원본 값
+            page["entry"+i].button.interactable=true; // 이전 상태 해제
+            page.Label("entry"+i+"Text",value); // 설명
+            page["medal"+i].image.texture=shelf==0?page.creatures[index]:page.equipment[shelf==1?emblems[index]:badges[index]]; // 분류별 아이콘
+        }
+    }
+    bool ArchiveKey(string command) // 서고 전환
+    {
+        if(command=="archive" || command=="creature" || command=="perk" || command=="family") // 분류 선택
+        {
+            shelf=command=="perk"?1:command=="family"?2:0; // 책장
+            leaf=0; // 첫 쪽
+            room="archive"; // 서고
+            return true; // 처리 완료
+        }
+        if(command=="turn") // 다음 쪽
+        {
+            leaf=1-leaf; // 순환
+            return true; // 원래 장면 유지
+        }
+        if(command=="armory") // 장비 도감
+        {
+            room=""; // 창 닫기
+            Open("collection"); // 장비 목록
+            return true; // 거점 복귀 보장
+        }
+        return false; // 기타 명령
+    }
     string room=""; // 마을 시설 화면
     static readonly string[] projects={"비상 금고","광석 창고","마력 도서관"}; // 시설별 성장
     static readonly string[] extras={"초기 골드 +15","초기 철 +1","초기 마력 가루 +1"}; // 단계 효과
@@ -55,6 +97,7 @@ public sealed partial class Chi : MonoBehaviour // 마을 거점
     }
     bool Facility(string key) // 마을 내부 클릭
     {
+        if(ArchiveKey(key)) return true; // 서고
         if(key=="growth" || key=="roles") room=key; // 시설 열기
         else if(key=="shade" || key=="leaveRoom") room=""; // 닫기
         else if(room!="" && key.StartsWith("entry") && int.TryParse(key.Substring(5),out int id)) // 메뉴 선택
@@ -67,8 +110,14 @@ public sealed partial class Chi : MonoBehaviour // 마을 거점
     }
     void FacilityView() // 열린 화면만 표시
     {
+        page.Show("shelves",room=="archive"); // 서고 전용
         page.Show("shade",room!=""); // 배경 차단
         if(room=="") return; // 마을 전경
+        if(room=="archive") // 도감
+        {
+            ArchiveView(); // 설명
+            return; // 다른 화면 생략
+        }
         if(room=="roles") // 직업 시설
         {
             RolesView(); // 여섯 장

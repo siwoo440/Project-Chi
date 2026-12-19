@@ -309,10 +309,28 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             BeginRole(nextRole); // 적용
             Check(role==k && weapon==starters[k],"직업별 무기"); // 검증
         }
-        yield return Shot("roles"); // 직업 안내
+        yield return Shot("roles"); // 명단
+        BeginRole(2); // 현재 사냥꾼
+        SaveRun(); // 도전 저장
+        PickRole(1); // 다음 광전사
+        ResumeRun(); // 도전 복구
+        Check(role==2 && nextRole==1,"직업 저장 분리"); // 현재 유지
+        mode="town"; // 테스트 화면 복원
+        PlayerPrefs.DeleteKey(SaveKey); // 테스트 키 정리
+        PickRole(0); // 기본 기사
+        ResetRun(); // 직업 안내
         Press("leaveRoom","town"); // 복귀
         yield return Ready(); // 거점
-        Press("house2","collection"); // 장비
+        Press("house2","town"); // 서고 입장
+        yield return Shot("creatures"); // 첫 쪽
+        Press("turn","town"); // 마지막 쪽
+        yield return Ready(); // 정보 갱신
+        Check(page["entry1Text"].text.text.Contains("고블린 왕"),"보스 정보"); // 원본 확인
+        Press("perk","town"); // 특성
+        yield return Shot("perks"); // 목록
+        Press("family","town"); // 세트
+        yield return Shot("families"); // 목록
+        Press("armory","collection"); // 장비
         yield return Ready(); // 도감 로드
         Press("back","town"); // 원래 거점
         yield return Ready(); // 화면 대기
