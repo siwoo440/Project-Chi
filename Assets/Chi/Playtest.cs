@@ -273,7 +273,22 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         Press("start","play"); // 실제 새 게임 버튼
         yield return Ready(); // 전투 준비
-        yield return CheckAutoToggle(); // 자동 뽑기와 해제 확인
+        yield return CheckAutoToggle(); // 자동 뽑기
+        var sword=At(12); // 철검
+        int cash=gold,rock=stones; // 소모 전 수치
+        Check(PreviewUpgrade(sword).Contains("유지 10%"),"첫 강화 유지"); // 최저 단계
+        sword.level=4; // 위험 단계
+        hand=sword; // 선택
+        pointer=Station(2).center; // 강화 장치
+        yield return Shot("upgrade"); // 위험 표시
+        var upgradeTip=page["description"].text.text; // 표시 확인
+        Check(upgradeTip.Contains("하락 30%") && upgradeTip.Contains("파손 30%") && upgradeTip.Contains("19 → 21"),"강화 기대치"); // 성공과 위험
+        EndDrag(); // 취소
+        Check(At(12)==sword && gold==cash && stones==rock,"강화 예측 보존"); // 자원 유지
+        sword.level=5; // 최고 단계
+        Check(PreviewUpgrade(sword).Contains("최대") && PreviewUpgrade(new Item{type=25}).Contains("무기만"),"강화 제외"); // 상한과 종류
+        sword.level=0; // 기본 복원
+        Debug.Log("CHI_UPGRADE_OK"); // 검사 완료 // 자동 뽑기와 해제 확인
         Press("roll","play"); // 실제 뽑기 버튼
         Check(gems==4,"뽑기 버튼"); // 비용 확인
         Roll(); // 두 번째 뽑기

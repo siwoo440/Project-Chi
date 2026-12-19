@@ -85,12 +85,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Tell("대장간  "+(delta>0 ? "성공 +" : "실패 ")+delta); // 결과 안내
             return; // 처리 완료
         }
-        if (Rng.value < rules.chances[it.level]) // 단계별 성공 검사
+        if (Rng.value < Success(it.level)) // 단계별 성공 검사
         {
             it.level++; // 강화 성공
             Tell("강화 성공  +"+it.level); // 성공 안내
         }
-        else if (it.level==4 && Rng.value<0.5f) // 최종 단계 실패 후 파손
+        else if (it.level==4 && Rng.value<BreakOnFail) // 최종 단계 실패 후 파손
         {
             items.Remove(it); // 장비 삭제
             stones++; // 강화석 한 개 반환

@@ -145,7 +145,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         page.Show("tip",item!=null && !overFurnace); // 도움말 표시
         if (item!=null) // 대상 확인
         {
-            page.Label("description",Description(item)+"\n"+CompareGear(item)); // 실제 장비 능력
+            bool upgrade=hand!=null && Station(2).Contains(pointer); // 강화 투입 직전
+            page.Label("description",upgrade?PreviewUpgrade(item):Description(item)+"\n"+CompareGear(item)); // 실제 장비 능력
             page.Shift("tip",hand!=null || capture ? 362 : Clamp(pointer.x+22,10,742),hand!=null ? 54 : capture ? 160 : Max(12,pointer.y-200)); // 화면 범위 안에 배치
         }
         page.Show("hand",hand!=null); // 드래그 그림

@@ -21,9 +21,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         public bool initial=false; // 초기 제공 여부
     }
     Gear[] gear; // 장비 데이터
-    int Rating(Item it) // 무기 실제 공격력
+    int Rating(Item it) => RatingAt(it,it.level); // 현재 공격력
+    int RatingAt(Item it,int level) // 무기 실제 공격력
     {
         int raw = Max(1,gear[it.type].power+it.bonus); // 기초 가공 적용
-        return FloorToInt(raw*(1+it.level*0.1f+it.tier*0.08f)); // 강화와 등급 적용
+        return FloorToInt(raw*(1+level*0.1f+it.tier*0.08f)); // 강화와 등급 적용
     }
 }
