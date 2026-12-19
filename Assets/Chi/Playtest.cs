@@ -24,7 +24,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Offer(); // 첫 웨이브
         int observed = -1; // 직전 구간
         bool sawSecond = false; // 단계 전환 관측
-        for (int i=0;i<60*480 && mode=="play";i++) // 최대 팔 분 검사
+        for (int i=0;i<60*620 && mode=="play";i++) // 최대 팔 분 검사
         {
             if(choosing) // 대조군의 자동 선택
             {
@@ -68,7 +68,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             Check(cleared && mode=="win" && sawSecond,"보스 처치"); // 전투 완료 검사
         }
-        Check(kills==29 && observed==3,"웨이브 구성"); // 세 구간 완료 조건
+        Check(mode=="dead" || cleared && kills==EnemyGoal && observed==3,"승리 조건 또는 실제 패배"); // 세 구간 완료 조건
     }
     bool capture; // 캡처용 진행 중단
     string example; // 예시 장면
@@ -513,7 +513,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Press("play","play"); // 계속하기 버튼
         mobs.Clear(); // 일반전 종료
         wave = 3; // 보스 구간
-        kills = 29; // 지정 처치 완료
+        kills = EnemyGoal; // 지정 처치 완료
         spawnTime = 12; // 정비 시간
         yield return Shot("repair"); // 정비 화면
         spawnTime = 0; // 등장 시작

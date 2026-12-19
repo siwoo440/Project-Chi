@@ -56,7 +56,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         page.Show("alert",overFurnace || notice>0); // 폐기 전 안내와 전투 알림
         page.Label("note",overFurnace ? "용광로에 놓으면 장비가 사라집니다  ·  우클릭으로 취소" : note); // 놓기 전 경고
         page.Show("wave",!overFurnace && notice<=0 && king==null); // 알림이 없을 때 구간 표시
-        string title = wave<3 ? "왕국 외곽 숲    "+(wave+1)+" / 3     처치 "+kills+" / 29" : "고블린 왕 등장까지 "+CeilToInt(Max(0,spawnTime))+"초"; // 구간 제목
+        string title = wave<3 ? "왕국 외곽 숲    "+(wave+1)+" / 3     처치 "+kills+" / "+EnemyGoal : "고블린 왕 등장까지 "+CeilToInt(Max(0,spawnTime))+"초"; // 구간 제목
         page.Label("stage",cleared ? "왕국 외곽 숲   ·   자유 정비" : title); // 완료 안내
         page.Show("roar",king!=null && roar<=2.5f); // 공격 전조
         page.Label("roarText",$"포효  {Max(0,roar):0.0}초   ·   W 차단"); // 대응 수단

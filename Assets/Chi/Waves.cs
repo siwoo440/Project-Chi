@@ -9,6 +9,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 {
     int wave,sent,kills; // 구간과 소환 및 처치 수
     float spawnTime; // 다음 등장 대기
+    int EnemyGoal => oldTempo?29:87; // 선택한 편성의 총수
+    readonly string[] extended = "000011330103011330103131 111155544451315414551141514 111226664433231562443616231154226434".Split(' '); // 세 웨이브
     readonly string[] groups = "00001133 111155544 111226664433".Split(' '); // 세 구간 등장 순서
     void Loot(int kind) // 처치 보상
     {
@@ -54,7 +56,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Boss(dt); // 보스전 진행
             return; // 일반전 종료
         }
-        string group = groups[wave]; // 현재 편성
+        string group = (oldTempo?groups:extended)[wave]; // 현재 편성
         if (sent<group.Length && mobs.Count<6 && spawnTime<=0) // 수량과 시간 확인
         {
             Spawn(group[sent++]-'0',11.5f); // 오른쪽에 등장
