@@ -6,10 +6,10 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
     [System.Serializable] // 저장 가능한 한 판 기록
     class RunReport // 장비 손실과 전투 실적
     {
-        public int rolls,manual,attempts,successes,breaks,taken,dodges; // 누적 기록
+        public int salvaged,stardust,rolls,manual,attempts,successes,breaks,taken,dodges; // 누적 기록
         public string Summary(int losses) // 결과 화면
         {
-            return $"뽑기 {rolls}회   ·   생성 {rolls*3}개   ·   직접 폐기 {manual}개   ·   자동 폐기 {losses-manual}개\n강화 성공 {successes}/{attempts}   ·   파손 {breaks}개   ·   받은 피해 {taken}   ·   회피 {dodges}회"; // 보스 보상은 뽑기에서 제외
+            return $"뽑기 {rolls}회   ·   생성 {rolls*3}개   ·   분해 {salvaged}개   ·   직접 폐기 {manual}개   ·   자동 폐기 {losses-manual}개\n강화 성공 {successes}/{attempts}   ·   파손 {breaks}개   ·   받은 피해 {taken}   ·   회피 {dodges}회"; // 보스 보상은 뽑기에서 제외
         }
     }
     RunReport report; // 이번 도전

@@ -48,7 +48,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         page.Label("stats","공 "+Power+"   방 "+Guard); // 착용 능력치
         page.Label("gold","    "+gold+" G"); // 소지 골드
         page.Label("gems","    보석 "+gems); // 보석 수
-        page.Label("queue","레일  "+CountSlot(Belt)+" / 10      대기  "+CountSlot(Queue)); // 운송 현황
+        page.Label("lineState",$"레일 {CountSlot(Belt)}/10  ·  대기 {CountSlot(Queue)}\n분해 {report.salvaged}  ·  별가루 {report.stardust}"); // 분리 집계
+        bool recycling=hand!=null && page.Area("salvage").Contains(pointer); // 회수 예정
+        page["salvage"].image.color=recycling?new Color32(25,119,99,255):new Color32(104,60,39,255); // 놓을 위치 표시
         bool overFurnace = hand!=null && Bin.Contains(pointer); // 실제 폐기 범위에 든 장비 확인
         page.Show("alert",overFurnace || notice>0); // 폐기 전 안내와 전투 알림
         page.Label("note",overFurnace ? "용광로에 놓으면 장비가 사라집니다  ·  우클릭으로 취소" : note); // 놓기 전 경고
@@ -155,7 +157,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if (item!=null) // 대상 확인
         {
             bool upgrade=hand!=null && Station(2).Contains(pointer); // 강화 투입 직전
-            page.Label("description",upgrade?PreviewUpgrade(item):(king==null?Description(item)+"\n":"")+CompareGear(item)); // 실제 장비 능력
+            page.Label("description",recycling?"분해 시 소모  ·  "+gear[item.type].name+"\n획득  "+YieldText(item)+"\n우클릭으로 취소":upgrade?PreviewUpgrade(item):(king==null?Description(item)+"\n":"")+CompareGear(item)); // 실제 장비 능력
             page.Shift("tip",king!=null || hand!=null || capture ? 362 : Clamp(pointer.x+22,10,742),king!=null ? 148 : hand!=null ? 61 : capture ? 160 : Max(12,pointer.y-200)); // 경고 아래
             float height=king!=null && !upgrade?84:192; // 보스전은 세 줄로 제한
             page["tip"].rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height); // 외곽

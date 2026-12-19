@@ -12,6 +12,11 @@ public sealed partial class Chi : MonoBehaviour // 장비 끌기와 놓기
 
     void Release(Item it,Vector2 p) // 입력한 목적지에만 이동
     {
+        if(page.Area("salvage").Contains(p)) // 분해대에 직접 놓기
+        {
+            Salvage(it); // 재료 회수
+            return; // 다른 영역 제외
+        }
         for (int i=0;i<3;i++) // 제작 시설 검사
         {
             if (Station(i).Contains(p)) // 투입 위치 확인

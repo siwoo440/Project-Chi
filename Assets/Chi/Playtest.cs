@@ -298,7 +298,15 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Check(Has(offers[0]) && !choosing,"특성 획득"); // 반영
         ResetRun(); // 다른 검사 격리
         yield return Ready(); // 화면 갱신
-        yield return CheckAutoToggle(); // 자동 뽑기
+        yield return CheckAutoToggle(); // 자동 조건 확인
+        var scrap=hand=Make(3,4,0); // 전설 재료
+        pointer=page.Area("salvage").center; // 수동 분해
+        yield return Shot("salvage"); // 분해 전 보상
+        EndDrag(pointer); // 실제 드롭
+        Salvage(scrap); // 중복 방지
+        for(int grade=0;grade<4;grade++) Salvage(Make(2,grade,0)); // 나머지 보상
+        Check(iron==6 && dust==3 && stones==4 && report.stardust==1 && report.salvaged==5 && lost==0,"등급별 분해와 중복 방지"); // 재료 검사
+        ResetRun(); // 자동 뽑기
         Press("rule","play"); // 조건 펼치기
         yield return Ready(); // 레이아웃 반영
         Press("reserve","play"); // 1개 보유
