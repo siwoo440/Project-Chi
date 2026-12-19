@@ -8,6 +8,7 @@ using Rng = UnityEngine.Random; // 무작위 추첨
 public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
 {
     const int Width = 1280, Height = 720; // 기준 화면 크기
+    bool underground,touring; // 지역과 탐방
     float clock; // 플레이 시간
     string mode = "play"; // 현재 화면
     string note = ""; // 임시 안내 문구
@@ -80,6 +81,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 
     void ResetRun() // 새 도전 준비
     {
+        underground=touring=false; // 초입
         role=-1; // 기본 검증과 실습은 직업 효과 제외
         scrapRule=0; // 자동 분해는 직접 활성화
         setsOpen=false; // 현황 닫기
@@ -142,6 +144,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if(choosing) // 선택 중 게임 조작 중지
         {
             return; // 시간 보존
+        }
+        if(touring && mode=="play") // 탐방
+        {
+            if(Keyboard.current?.escapeKey.wasPressedThisFrame==true) SelectAction("tourExit"); // 복귀
+            else Travel(Time.deltaTime); // 지형만 이동
+            return; // 일반 전투 미실행
         }
         if(lesson>0 && mode=="play") // 연습 전용
         {

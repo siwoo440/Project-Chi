@@ -286,7 +286,16 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             yield return Ready(); // 씬 전환 확인
         }
         Press("town","town"); // 마을
-        yield return Shot("town"); // 전체 건물
+        yield return Shot("town"); // 거점
+        Press("tour","play"); // 미리보기
+        Travel(1.2f); // 이동
+        yield return Shot("mine"); // 지형
+        float walked=travel; // 이동 시점
+        Spawn(0,1); // 교전
+        Travel(1); // 정지 확인
+        Check(page.mine && walked>0 && travel==walked && page["ground0"].image.texture.name=="MineTrack","광산 궤도와 교전"); // 그림 검사
+        Press("tourExit","town"); // 귀환
+        yield return Ready(); // 전체 건물
         tokens=1; // 실습 재화
         Press("house0","town"); // 영구 성장
         yield return Ready(); // 창 표시

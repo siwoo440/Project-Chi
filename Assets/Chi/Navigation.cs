@@ -32,6 +32,22 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             return; // 중복 클릭 방지
         }
+        if(command=="tour" && mode=="town") // 탐방
+        {
+            ResetRun(); // 별도 임시 상태
+            touring=underground=true; // 광산 입장
+            mode="play"; // 이동
+            return; // 완료
+        }
+        if(touring) // 진행 보호
+        {
+            if(command=="tourExit") // 종료
+            {
+                ResetRun(); // 탐방 초기화
+                mode="town"; // 귀환
+            }
+            return; // 다른 입력 무시
+        }
         if(mode=="town" && command.StartsWith("house") && int.TryParse(command.Substring(5),out int home)) command=routes[home]; // 건물 이동
         if(command=="townExit") // 기본 메뉴
         {
@@ -147,7 +163,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu"); // 저장된 씬 열기
                 break; // 이동 종료
                 case "play": // ForestBattle 화면
-                UnityEngine.SceneManagement.SceneManager.LoadScene("ForestBattle"); // 저장된 씬 열기
+                UnityEngine.SceneManagement.SceneManager.LoadScene(underground?"MineBattle":"ForestBattle"); // 저장된 씬 열기
                 break; // 이동 종료
                 case "options": // Settings 화면
                 UnityEngine.SceneManagement.SceneManager.LoadScene("Settings"); // 저장된 씬 열기
@@ -200,6 +216,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             Music(); // 전투 테마 전환
             BattleView(); // 전투
+            if(page.mine) page.Show("tourExit",touring); // 탐방만
+            if(touring) page.Label("stage","수정 광산  ·  탐방"); // 임시 입장
             PracticeView(); // 전투와 제작 갱신
         }
         else if(mode=="town") TownView(); // 마을 배치

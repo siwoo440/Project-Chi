@@ -16,6 +16,7 @@ public sealed class ChiPage : MonoBehaviour // 씬마다 저장된 화면 연결
         internal Vector2 origin; // 원래 위치
         internal float width; // 최초 너비
     }
+    public bool mine; // 광산 씬 표시
     public string screen; // 화면 종류
     public RectTransform surface; // 기준 화면
     public Element[] links; // 하이라키 요소 목록
