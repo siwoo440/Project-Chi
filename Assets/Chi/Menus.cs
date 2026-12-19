@@ -50,6 +50,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         if (Keyboard.current?.escapeKey.wasPressedThisFrame==true) // 메뉴 단축키
         {
+            if(mode=="town") // 마을에서 나가기
+            {
+                mode=back="title"; // 이전 메뉴
+                return; // 이동
+            }
             if (mode=="play" && hand!=null) // 드래그 취소 우선
             {
                 EndDrag(); // 원래 자리로 복귀

@@ -285,6 +285,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Press("back","title"); // 뒤로 가기
             yield return Ready(); // 씬 전환 확인
         }
+        Press("town","town"); // 마을
+        yield return Shot("town"); // 전체 건물
+        Press("house0","collection"); // 장비
+        yield return Ready(); // 도감 로드
+        Press("back","town"); // 원래 거점
+        yield return Ready(); // 화면 대기
+        Press("townExit","title"); // 복귀
+        yield return Ready(); // 메뉴
         var oldRandom=Rng.state; // 기존 조건 보존
         Press("options","options"); // 설정
         yield return Ready(); // 표시

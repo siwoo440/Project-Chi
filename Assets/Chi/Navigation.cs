@@ -32,6 +32,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             return; // 중복 클릭 방지
         }
+        if(mode=="town" && command.StartsWith("house") && int.TryParse(command.Substring(5),out int home)) command=routes[home]; // 건물 이동
+        if(command=="townExit") // 기본 메뉴
+        {
+            mode=back="title"; // 복귀
+            return; // 종료
+        }
         if(TrainingAction(command)) return; // 실습 우선
         if (mode=="collection" && command!="back") // 도감 안에서 조작
         {
@@ -133,6 +139,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             loading = true; // 중복 이동 차단
             switch (mode) // 씬 이름 확인
             {
+                case "town": // 거점
+                UnityEngine.SceneManagement.SceneManager.LoadScene("Town"); // 마을 이동
+                break; // 전환
                 case "title": // MainMenu 화면
                 UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu"); // 저장된 씬 열기
                 break; // 이동 종료
@@ -192,6 +201,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             BattleView(); // 전투
             PracticeView(); // 전투와 제작 갱신
         }
+        else if(mode=="town") TownView(); // 마을 배치
         else if (mode=="title") // 시작 화면
         {
             bool canResume = PlayerPrefs.HasKey(SaveKey); // 저장 확인

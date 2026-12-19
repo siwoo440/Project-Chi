@@ -47,7 +47,7 @@ public sealed partial class Chi : MonoBehaviour // 저장과 분리한 실습
     }
     bool TrainingAction(string key) // 실습 전용 입력 제한
     {
-        if(key=="practice" && mode=="options" && back=="title") // 메뉴에서만
+        if(key=="practice" && (mode=="options" && back=="title" || mode=="town")) // 메뉴에서만
         {
             ResetRun(); // 연습 세션
             mode="play"; // 실습 화면
