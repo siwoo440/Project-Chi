@@ -153,12 +153,15 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             page.Show("cargo"+j,false); // 빈 칸 숨김
         }
+        var pair=hand==null?Partner(hovered):null; // 소모 예정 재료
+        for(int i=0;i<12;i++) page.Show("pair"+i,pair!=null && pair.slot==i); // 표시 갱신
         var item = capture && example=="detail" ? At(0) : hand ?? hovered; // 설명 대상 선택
         page.Show("tip",item!=null && !overFurnace); // 도움말 표시
         if (item!=null) // 대상 확인
         {
             bool upgrade=hand!=null && Station(2).Contains(pointer); // 강화 투입 직전
             page.Label("description",recycling && item.locked?"잠금 해제 필요  ·  L":recycling?"분해 시 소모  ·  "+gear[item.type].name+"\n획득  "+YieldText(item)+"\n우클릭으로 취소":upgrade?PreviewUpgrade(item):(king==null?Description(item)+"\n":"")+CompareGear(item)); // 실제 장비 능력
+            if(pair!=null && king==null) page.Label("description",Description(item)+"\n<color=#FFDA73>F  합성  ·  "+(pair.slot+1)+"번 칸 소모  →  "+Grades[item.tier+1]+"</color>\n"+CompareGear(item)); // 소모 전 안내
             page.Shift("tip",king!=null || hand!=null || capture ? 362 : Clamp(pointer.x+22,10,742),king!=null ? 148 : hand!=null ? 61 : capture ? 160 : Max(12,pointer.y-200)); // 경고 아래
             float height=king!=null && !upgrade?84:192; // 보스전은 세 줄로 제한
             page["tip"].rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height); // 외곽

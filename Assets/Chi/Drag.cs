@@ -122,6 +122,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 끌기와 놓기
                     best = distance; // 선택 거리 갱신
                 }
             }
+            if(Keyboard.current?.fKey.wasPressedThisFrame==true && hovered!=null) Fuse(hovered); // 직접 합성
             if(Keyboard.current?.lKey.wasPressedThisFrame==true) ToggleLock(hovered); // 가리키는 장비만 보호
             if (mouse.leftButton.wasPressedThisFrame && hovered!=null) // 왼쪽 클릭
             {

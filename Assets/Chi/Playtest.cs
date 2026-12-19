@@ -334,6 +334,18 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Check(!autoRoll && gems==4,"보관함 정지"); // 차감 없음
         Rng.state=rngBefore; // 이전 난수 복원
         ResetRun(); // 규칙과 자원 복원
+        var baseItem=hovered=Make(1,2,0); // 남길 장비
+        baseItem.level=2; // 유지할 강화 단계
+        var other=Make(1,2,1); // 소모품
+        other.locked=true; // 잠금
+        Check(Partner(baseItem)==null,"잠금 재료 제외"); // 보호
+        other.locked=false; // 해제
+        pointer=Slot(0).center; // 칸 선택
+        yield return Shot("fusion"); // 안내 기록
+        Fuse(baseItem); // 실제 합성
+        Check(baseItem.tier==3 && baseItem.level==2 && At(1)==null && report.fusions==1,"합성과 가공 보존"); // 결과
+        hovered=null; // 선택 해제
+        ResetRun(); // 상태 정리
         Debug.Log("CHI_OPTIONS_OK"); // 기존 조건
         Press("rule","play"); // 조건 열기
         yield return Ready(); // 표시 대기

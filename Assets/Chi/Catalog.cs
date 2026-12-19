@@ -131,6 +131,6 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             page.Label("numbers",$"{basic}    →    {result}     (+{result-basic})"); // 기준과 최종 수치
             page.Label("change",weaponType ? $"합성 +{afterTier-basic}     ·     강화 +{result-afterTier}" : $"합성 +{afterTier-basic}     ·     강화는 무기 전용"); // 증가분 분리
         }
-        page.Label("rule","같은 등급 2개 → 한 등급 상승\n미리보기에는 장비와 재화가 들지 않습니다."); // 실제 소비 없는 예상치
+        page.Label("rule","같은 종류·등급 2개 → 한 등급 상승\n미리보기에는 장비와 재화가 들지 않습니다."); // 실제 소비 없는 예상치
     }
 }
