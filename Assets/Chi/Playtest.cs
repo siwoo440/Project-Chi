@@ -7,7 +7,7 @@ using Rng = UnityEngine.Random; // 무작위 추첨
 
 public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
 {
-    void Walkthrough(bool equipped,bool useDrops=false,int seed=291,bool batch=false) // 숲 전투 자동 진행
+    void Walkthrough(bool equipped,bool useDrops=false,int seed=291,bool batch=false,bool unarmedBoss=false) // 숲 전투 자동 진행
     {
         Rng.InitState(seed); // 재현용 난수
         mode = "play"; // 진행 시작
@@ -39,7 +39,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 observed = wave; // 현재 구간
                 Debug.Log($"CHI_WAVE {wave} time={clock:F2} hp={hp} kills={kills}"); // 시점과 생존 체력
             }
-            if (Nearest(2.5f)!=null) // 적의 근접 확인
+            if(unarmedBoss && king!=null && At(12)!=null) Move(At(12),10); // 패배 화면은 보스 앞에서 맨손 전환
+            if ((!unarmedBoss || king==null) && Nearest(2.5f)!=null) // 적의 근접 확인
             {
                 if (cooldown[0]==0) // 광역 공격 준비
                 {
@@ -460,7 +461,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         king.hp = 224; // 단계 전환
         Boss(0.1f); // 부하 소환
         slam = 1.2f; // 강타 전조
-        yield return Shot("phase"); // 두 번째 단계
+        yield return Shot("phase"); // 보스 전조
+        hand=Make(2,2,6); // 교체 후보
+        pointer=Slot(12).center; // 무기 칸
+        yield return Shot("boss-compare"); // 전조와 동시 확인
+        Check(StrikePower==15 && page["description"].text.text.Contains("초당 피해") && page.Area("tip").yMin>page.Area("boss").yMax,"철검과 보스 비교"); // 배치 확인
+        EndDrag(); // 두 번째 단계
         NewRun(); // 첫 선택
         NeutralPick(); // 근접 동작 촬영 시작
         spawnTime = 20; // 추가 소환 대기
@@ -492,8 +498,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         yield return Shot("loot"); // 처치 연출
         Check(page["coin0"].rect.gameObject.activeSelf && page["trail0"].rect.gameObject.activeSelf,"보상과 참격"); // 표시 확인
         Debug.Log("CHI_FX_OK"); // 결과 기록 // 적 전진
-        Walkthrough(false); // 기본 철검 자동 전투
-        Check(mode=="dead","기본 장비 전투 결과"); // 종료 상태 확인
+        Walkthrough(false,unarmedBoss:true); // 기본 철검 자동 전투
+        Check(mode=="dead","맨손 보스전 패배 확인"); // 종료 상태 확인
         yield return Shot("dead"); // 패배 화면
         Press("restart","play"); // 재도전
         yield return Ready(); // 전투 준비

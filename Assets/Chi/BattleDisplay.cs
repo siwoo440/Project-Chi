@@ -155,8 +155,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if (item!=null) // 대상 확인
         {
             bool upgrade=hand!=null && Station(2).Contains(pointer); // 강화 투입 직전
-            page.Label("description",upgrade?PreviewUpgrade(item):Description(item)+"\n"+CompareGear(item)); // 실제 장비 능력
-            page.Shift("tip",hand!=null || capture ? 362 : Clamp(pointer.x+22,10,742),hand!=null ? 54 : capture ? 160 : Max(12,pointer.y-200)); // 화면 범위 안에 배치
+            page.Label("description",upgrade?PreviewUpgrade(item):(king==null?Description(item)+"\n":"")+CompareGear(item)); // 실제 장비 능력
+            page.Shift("tip",king!=null || hand!=null || capture ? 362 : Clamp(pointer.x+22,10,742),king!=null ? 148 : hand!=null ? 61 : capture ? 160 : Max(12,pointer.y-200)); // 경고 아래
+            float height=king!=null && !upgrade?84:192; // 보스전은 세 줄로 제한
+            page["tip"].rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height); // 외곽
+            page["description"].rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height-12); // 화면 범위 안에 배치
         }
         page.Show("hand",hand!=null); // 드래그 그림
         if (hand!=null) // 잡은 장비 유무
