@@ -138,6 +138,20 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             return; // 시간 보존
         }
+        if(lesson>0 && mode=="play") // 연습 전용
+        {
+            if(Keyboard.current?.escapeKey.wasPressedThisFrame==true) // 건너뛰기
+            {
+                FinishPractice(); // 메인 메뉴
+                return; // 실습 입력 해제
+            }
+            DragView(); // 실제 장비 처리
+            var keys=Keyboard.current; // 단축키
+            if(lesson==1 && keys?.spaceKey.wasPressedThisFrame==true) Roll(); // 추첨
+            if(lesson>=8 && keys!=null && (lesson==8?keys.qKey:lesson==9?keys.wKey:keys.eKey).wasPressedThisFrame) Cast(lesson-8); // 해당 기술
+            PracticeTick(Time.deltaTime); // 실습만 갱신
+            return; // 일반 전투 분리
+        }
         Controls(); // 메뉴 상태 검사
         if (mode != "play" || page.screen!=mode) // 플레이 여부 검사
         {

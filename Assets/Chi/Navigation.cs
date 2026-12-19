@@ -32,6 +32,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             return; // 중복 클릭 방지
         }
+        if(TrainingAction(command)) return; // 실습 우선
         if (mode=="collection" && command!="back") // 도감 안에서 조작
         {
             BookAction(command); // 분류와 미리보기 및 해금
@@ -188,7 +189,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if (battle) // 전투 화면
         {
             Music(); // 전투 테마 전환
-            BattleView(); // 전투와 제작 갱신
+            BattleView(); // 전투
+            PracticeView(); // 전투와 제작 갱신
         }
         else if (mode=="title") // 시작 화면
         {
@@ -198,6 +200,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         else if (mode=="options") // 설정 화면
         {
+            page.Show("practice",back=="title"); // 진행 중 도전 보호
             page.Label("volumeText","음악과 효과음   "+RoundToInt(volume*100)+"%"); // 음량 수치
             page.Label("fullscreenText",Screen.fullScreen ? "창 모드로 변경" : "전체 화면으로 변경"); // 화면 방식 표시
             page.Label("motionText","메뉴 움직임과 진동   "+(motion ? "켜짐" : "꺼짐")); // 배경 설정 표시

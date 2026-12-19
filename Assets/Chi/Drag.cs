@@ -29,6 +29,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 끌기와 놓기
     }
     void Release(Item it,Vector2 p) // 입력한 목적지에만 이동
     {
+        if(lesson>0 && (it!=practice || lesson!=2 && lesson!=5 && lesson!=6 && lesson!=7 || !page.Area(focusKeys[lesson]).Contains(p))) return; // 연습 목적지만 허용
         if(it.locked && (Bin.Contains(p) || page.Area("salvage").Contains(p))) // 파괴 제한
         {
             Tell("잠긴 장비입니다  ·  L로 해제"); // 안내
@@ -122,8 +123,8 @@ public sealed partial class Chi : MonoBehaviour // 장비 끌기와 놓기
                     best = distance; // 선택 거리 갱신
                 }
             }
-            if(Keyboard.current?.fKey.wasPressedThisFrame==true && hovered!=null) Fuse(hovered); // 직접 합성
-            if(Keyboard.current?.lKey.wasPressedThisFrame==true) ToggleLock(hovered); // 가리키는 장비만 보호
+            if(lesson==0 && Keyboard.current?.fKey.wasPressedThisFrame==true && hovered!=null) Fuse(hovered); // 직접 합성
+            if((lesson==0 || (lesson==3 || lesson==4) && hovered==practice) && Keyboard.current?.lKey.wasPressedThisFrame==true) ToggleLock(hovered); // 가리키는 장비만 보호
             if (mouse.leftButton.wasPressedThisFrame && hovered!=null) // 왼쪽 클릭
             {
                 hand = hovered; // 원래 위치를 바꾸지 않고 선택

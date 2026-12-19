@@ -285,6 +285,35 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Press("back","title"); // 뒤로 가기
             yield return Ready(); // 씬 전환 확인
         }
+        var oldRandom=Rng.state; // 기존 조건 보존
+        Press("options","options"); // 설정
+        yield return Ready(); // 표시
+        Press("practice","play"); // 실습 진입
+        yield return Ready(); // 전투 로드
+        Press("roll","play"); // 뽑기
+        PracticeTick(1); // 이동
+        yield return Shot("practice"); // 보관 안내
+        Release(practice,Slot(0).center); // 보관
+        PracticeTick(0); // 잠금
+        ToggleLock(practice); // 잠그기
+        PracticeTick(0); // 해제 단계
+        ToggleLock(practice); // 잠금 해제
+        PracticeTick(0); // 대장간
+        Release(practice,Station(0).center); // 가공
+        PracticeTick(4); // 완료
+        Release(practice,Slot(0).center); // 회수
+        PracticeTick(0); // 착용 단계
+        Release(practice,Slot(12).center); // 장착
+        PracticeTick(0); // 전투
+        yield return Shot("lesson"); // 기술 실습
+        foreach(char key in "qwe") // 실제 버튼
+        {
+            Press(key.ToString(),"play"); // 시전
+            PracticeTick(0); // 검사
+        }
+        Check(lesson==0 && mode=="title" && gems==5,"실습 수료"); // 일반 도전과 분리
+        yield return Ready(); // 복귀
+        Rng.state=oldRandom; // 난수 복원
         Press("start","play"); // 실제 새 게임 버튼
         yield return Ready(); // 전투 준비
         Check(choosing && offers[0]!=offers[1] && offers[1]!=offers[2] && offers[0]!=offers[2],"첫 선택과 중복 방지"); // 후보
