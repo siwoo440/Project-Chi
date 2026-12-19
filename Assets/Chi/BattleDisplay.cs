@@ -37,6 +37,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     static readonly int[] FootOffsets = { 24,20,22,36,40,31,39,2 }; // 몬스터 그림마다 다른 아래쪽 여백 보정
     void BattleView() // 전투판의 수치와 그림 갱신
     {
+        BattleEffects(); // 전투 효과 갱신
         ShowNumbers(); // 전투 숫자 반영
         page.Fill("life",hp/(float)MaxHp); // 남은 체력
         page.Label("hp",hp+" / "+MaxHp+(shield>0 ? "   방벽" : "")); // 체력 표시
@@ -75,7 +76,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             var art = page["mob"+i].image; // 저장된 그림 요소
             art.texture = page.creatures[m.kind]; // 적 종류별 이미지
             art.rectTransform.sizeDelta = boss ? new Vector2(286,286) : new Vector2(132,132); // 보스 크기 구분
-            page.Shift("mob"+i,0,FootOffsets[m.kind]); // 잔디 위에 발 위치 정렬
+            page.Shift("mob"+i,Round(m.flash*68),FootOffsets[m.kind]); // 잔디 위에 발 위치 정렬
             art.color = m.flash>0 ? new Color(1,0.5f,0.5f) : m.stun>0 ? Color.cyan : Color.white; // 피격 또는 빙결 표시
         }
         page.Show("bolt",target!=null && firedRange>=4); // 투사체 표시

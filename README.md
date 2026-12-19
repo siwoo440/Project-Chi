@@ -274,6 +274,17 @@ Windows 빌드의 11개 씬에서 촬영한 32개 화면과 상태입니다. 촬
 ![피해 숫자와 회피 피드백](Docs/Screens/damage.png)
 
 ---
+### 43일차 · 타격 반동과 스킬 궤적, 처치 보상 연출
+
+근접 무기는 휘두르는 궤적이 다르고 빙결 사슬은 청록색 나선을 그립니다.
+
+처치 골드는 즉시 지급되며 금색 숫자가 잔상에서 오른쪽 위로 이동합니다.
+
+왕의 강타는 배경만 짧게 흔들고 설정에서 애니메이션을 끄면 진동도 사라집니다.
+
+![타격 반동과 스킬 궤적, 처치 보상 연출](Docs/Screens/loot.png)
+
+---
 ## 씬과 리소스 관리
 
 - `Boot → Canvas → 로고 연출`에서 [우주 배경](Assets/Chi/Brand/Space.png), [팔레트 심볼과 두 줄의 글자](Assets/Chi/Brand/PalettaGames.png), [반짝임](Assets/Chi/Brand/Glint.png)을 개별 편집합니다. 로고 그림은 Unity에서 `Palette`, `Paletta`, `Games` 세 스프라이트로 나뉩니다.

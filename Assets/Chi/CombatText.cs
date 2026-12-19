@@ -15,9 +15,9 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
     static readonly Color[] hues={Color.white,new Color32(255,222,50,255),new Color32(255,104,93,255),Color.cyan}; // 전투 유형별 색
     void Pop(float x,string value,int style) // 같은 위치의 연속 타격 분리
     {
-        float y=218; // 머리 위
+        float y=166; // 머리 위
         x=Clamp(x,330,1200); // 좌우 잘림 방지
-        for (int row=0;row<5;row++) // 겹치면 위로 이동
+        for (int row=0;row<3;row++) // 겹치면 위로 이동
         {
             bool busy=false; // 현재 줄 사용 여부
             foreach (var a in numbers) // 활성 숫자 검사
@@ -28,7 +28,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
             {
                 break;
             }
-            y-=30; // 다음 표시 위치
+            y-=34; // 다음 표시 위치
         }
         numbers[cursor]=new Number{x=x,y=y,until=clock+0.76f,value=value,style=style}; // 게임 시간만 사용
         cursor=(cursor+1)%numbers.Length; // 순환

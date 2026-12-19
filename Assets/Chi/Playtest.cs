@@ -384,7 +384,16 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Step(ReturnTime+0.01f); // 제자리 복귀
         yield return Shot("return"); // 타격 후 제자리
         Step(0.20f); // 적 공격
-        yield return Shot("counter"); // 적 전진
+        yield return Shot("counter"); // 반격
+        Spawn(0,3); // 동시 공격 대상
+        mobs[0].hp=1; // 처치 직전 상태
+        Cast(0); // 회전 베기
+        Defeated(); // 골드 획득
+        clock+=0.18f; // 효과 중간
+        glow-=0.18f; // 궤적 진행
+        yield return Shot("loot"); // 처치 연출
+        Check(page["coin0"].rect.gameObject.activeSelf && page["trail0"].rect.gameObject.activeSelf,"보상과 참격"); // 표시 확인
+        Debug.Log("CHI_FX_OK"); // 결과 기록 // 적 전진
         Walkthrough(false); // 기본 철검 자동 전투
         Check(mode=="dead","기본 장비 전투 결과"); // 종료 상태 확인
         yield return Shot("dead"); // 패배 화면

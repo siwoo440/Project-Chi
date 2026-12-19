@@ -143,8 +143,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         float time = battle ? travel : motion ? Time.unscaledTime*0.28f : 0; // 배경 이동 시각
         for (int i=0;i<2;i++) // 두 장의 반복 배경
         {
-            page.Shift("castle"+i,-Round(time*13%1450)); // 먼 풍경
-            page.Shift("ground"+i,-Round(time*154%1280)); // 가까운 지면
+            page.Shift("castle"+i,-Round(time*13%1450),battle?Shake:0); // 먼 풍경
+            page.Shift("ground"+i,-Round(time*154%1280),battle?Shake:0); // 가까운 지면
         }
         if (battle || mode=="title") // 주인공이 보이는 장면
         {

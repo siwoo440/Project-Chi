@@ -76,6 +76,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         // 철검은 보관 목록에서 지급
         target = null; // 이전 대상 해제
         Array.Clear(numbers,0,numbers.Length); // 이전 전투 표시 초기화
+        Array.Clear(drops,0,drops.Length); // 처치 연출 초기화
+        tremor=lastDrop=0; // 진동 해제
         cursor=0; // 숫자 위치 초기화
         hits = 0; // 연속 공격 초기화
         previous = null; // 이전 대상 지우기

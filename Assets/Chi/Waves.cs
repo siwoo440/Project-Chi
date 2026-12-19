@@ -27,6 +27,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         foreach (var m in mobs) // 쓰러진 적 확인
         {
+            if (m.hp<=0) // 처치 처리 전 위치 기억
+            {
+                Vanish(m); // 처치 잔상과 골드
+            }
             if (m.hp<=0 && wave<3) // 일반전 처치 확인
             {
                 Loot(m.kind); // 개별 보상
