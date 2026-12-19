@@ -20,14 +20,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         previous = target; // 연속 공격 기준
         int count = fired==8 || fired==14 || fired==17 ? 3 : fired==3 || fired==10 || fired==13 ? 2 : 1; // 최대 타격 수
         int initial=target.hp; // 추가 타격까지 합산
-        target.hp -= pending; // 주 대상 피해
+        target.hp -= EffectiveHit(pending,fired,target.kind); // 주 대상 피해
         target.flash = 0.16f; // 명중 표시
         foreach (var m in mobs) // 추가 대상 확인
         {
             if (count>1 && m!=target && m.x<=firedRange && m.hp>0) // 범위와 대상 수 검사
             {
                 int before=m.hp; // 광역 타격 전 상태
-                m.hp -= Max(1,pending+FloorToInt(target.armor*0.6f)-FloorToInt(m.armor*0.6f)); // 대상별 방어 보정
+                m.hp -= EffectiveHit(Max(1,pending+FloorToInt(target.armor*0.6f)-FloorToInt(m.armor*0.6f)),fired,m.kind); // 대상별 방어 보정
                 m.flash = 0.16f; // 피격 표시
                 Pop(m.X,(before-m.hp).ToString(),critical?1:0); // 보조 대상 수치
                 count--; // 남은 인원

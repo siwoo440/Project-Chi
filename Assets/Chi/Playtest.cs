@@ -346,6 +346,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Check(baseItem.tier==3 && baseItem.level==2 && At(1)==null && report.fusions==1,"합성과 가공 보존"); // 결과
         hovered=null; // 선택 해제
         ResetRun(); // 상태 정리
+        At(12).type=11; // 망치
+        Spawn(2,2.1f); // 방패병
+        yield return Shot("weakness"); // 상성 안내
+        Check(EffectiveHit(10,11,2)==12 && EffectiveHit(10,11,1)==10 && page["matchText"].text.text.Contains("+20%"),"약점 보정"); // 비교
+        ResetRun(); // 복구
         Debug.Log("CHI_OPTIONS_OK"); // 기존 조건
         Press("rule","play"); // 조건 열기
         yield return Ready(); // 표시 대기

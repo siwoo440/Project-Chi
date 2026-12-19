@@ -37,6 +37,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     static readonly int[] FootOffsets = { 24,20,22,36,40,31,39,2 }; // 몬스터 그림마다 다른 아래쪽 여백 보정
     void BattleView() // 전투판의 수치와 그림 갱신
     {
+        MatchView(); // 가까운 적과 상성
         BattleEffects(); // 전투 효과 갱신
         SetView(); // 세트 현황
         TraitView(); // 특성과 보조 작업 표시
