@@ -15,7 +15,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
     RunReport report; // 이번 도전
     bool oldTempo; // 검증 전용 비교 조건
     bool switchGear; // 전략을 분리한 시험 조건
-    float SpawnGap => oldTempo?(wave==0?3.2f:wave==1?2.8f:2.4f):(wave==0?4.2f:wave==1?3.8f:3.5f); // 장비 정리 여유
+
     void ManageSample(int step) // 실제 아이템으로만 진행하는 자동 검사
     {
         autoRoll=true; // 보석 소진까지 반복

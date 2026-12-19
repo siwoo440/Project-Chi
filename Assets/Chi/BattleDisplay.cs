@@ -45,7 +45,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         ShowNumbers(); // 전투 숫자 반영
         page.Fill("life",hp/(float)MaxHp); // 남은 체력
         page.Label("hp",hp+" / "+MaxHp+(shield>0 ? "   방벽" : "")); // 체력 표시
-        page.Label("avoid","왕국 외곽 숲   ·   회피 "+RoundToInt(Evade*100)+"%"); // 회피율
+        page.Label("avoid",region.title+"   ·   회피 "+RoundToInt(Evade*100)+"%"); // 회피율
         page.Label("stats","공 "+Power+"   방 "+Guard); // 착용 능력치
         page.Label("gold","    "+gold+" G"); // 소지 골드
         page.Label("gems","    보석 "+gems); // 보석 수
@@ -56,8 +56,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         page.Show("alert",overFurnace || notice>0); // 폐기 전 안내와 전투 알림
         page.Label("note",overFurnace ? "용광로에 놓으면 장비가 사라집니다  ·  우클릭으로 취소" : note); // 놓기 전 경고
         page.Show("wave",!overFurnace && notice<=0 && king==null); // 알림이 없을 때 구간 표시
-        string title = wave<3 ? "왕국 외곽 숲    "+(wave+1)+" / 3     처치 "+kills+" / "+EnemyGoal : "고블린 왕 등장까지 "+CeilToInt(Max(0,spawnTime))+"초"; // 구간 제목
-        page.Label("stage",cleared ? "왕국 외곽 숲   ·   자유 정비" : title); // 완료 안내
+        string title = wave<3 ? region.title+"    "+(wave+1)+" / 3     처치 "+kills+" / "+EnemyGoal : species[7].name+" 등장까지 "+CeilToInt(Max(0,spawnTime))+"초"; // 구간 제목
+        page.Label("stage",cleared ? region.title+"   ·   자유 정비" : title); // 완료 안내
         page.Show("roar",king!=null && roar<=2.5f); // 공격 전조
         page.Label("roarText",$"포효  {Max(0,roar):0.0}초   ·   W 차단"); // 대응 수단
         page.Show("boss",king!=null); // 보스 체력 표시
@@ -65,7 +65,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if (king!=null) // 보스 생존 검사
         {
             page.Fill("kingHp",king.hp/(float)king.limit); // 보스 체력 막대
-            page.Label("kingName","고블린 왕   ·   "+(phaseTwo ? "2단계" : "1단계")+"   "+king.hp+" / "+king.limit); // 단계 안내
+            page.Label("kingName",species[7].name+"   ·   "+(phaseTwo ? "2단계" : "1단계")+"   "+king.hp+" / "+king.limit); // 단계 안내
         }
         for (int i=0;i<7;i++) // 보스와 최대 여섯 적
         {
