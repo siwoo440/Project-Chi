@@ -265,6 +265,15 @@ Windows 빌드의 11개 씬에서 촬영한 32개 화면과 상태입니다. 촬
 ![장착 전후 능력치 비교와 장착 칸 강조](Docs/Screens/compare.png)
 
 ---
+### 42일차 · 피해 숫자와 회피 피드백
+
+흰색은 가한 피해, 큰 금색은 치명타, 빨간색은 잃은 체력, 청록색은 회피입니다.
+
+화면은 표시 방식을 비교하기 위해 실제 평타에 치명타·회피·피격 예시를 겹쳐 띄운 Windows 테스트 장면입니다.
+
+![피해 숫자와 회피 피드백](Docs/Screens/damage.png)
+
+---
 ## 씬과 리소스 관리
 
 - `Boot → Canvas → 로고 연출`에서 [우주 배경](Assets/Chi/Brand/Space.png), [팔레트 심볼과 두 줄의 글자](Assets/Chi/Brand/PalettaGames.png), [반짝임](Assets/Chi/Brand/Glint.png)을 개별 편집합니다. 로고 그림은 Unity에서 `Palette`, `Paletta`, `Games` 세 스프라이트로 나뉩니다.

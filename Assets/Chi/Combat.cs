@@ -53,7 +53,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             hp = Max(1,hp-1); // 체력 소모
         }
-        if (Rng.value < (fired==6 || fired==4 ? 0.1f : 0.05f)) // 치명타 확률 검사
+        critical=Rng.value < (fired==6 || fired==4 ? 0.1f : 0.05f); // 실제 치명 판정 기록
+        if (critical) // 치명타 확률 검사
         {
             pending = FloorToInt(pending*(fired==9 ? 1.75f : 1.5f)); // 치명타 피해
         }

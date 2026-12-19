@@ -37,6 +37,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     static readonly int[] FootOffsets = { 24,20,22,36,40,31,39,2 }; // 몬스터 그림마다 다른 아래쪽 여백 보정
     void BattleView() // 전투판의 수치와 그림 갱신
     {
+        ShowNumbers(); // 전투 숫자 반영
         page.Fill("life",hp/(float)MaxHp); // 남은 체력
         page.Label("hp",hp+" / "+MaxHp+(shield>0 ? "   방벽" : "")); // 체력 표시
         page.Label("avoid","왕국 외곽 숲   ·   회피 "+RoundToInt(Evade*100)+"%"); // 회피율

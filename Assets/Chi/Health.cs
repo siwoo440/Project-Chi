@@ -24,11 +24,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         if (Rng.value < Evade) // 자동 회피 판정
         {
-            Tell("회피!"); // 성공 안내
+            Pop(370+HeroStep,"회피",3); // 성공 안내
             return; // 피해 무효화
         }
+        int before=hp; // 실제 감소량 측정
         invincible = 0.35f; // 피격 직후 보호
         hp = Max(0,hp-Max(1,FloorToInt(Damage(amount,Guard)*(shield>0 ? 0.4f : 1)))); // 피해만큼 체력 감소
+        Pop(370+HeroStep,"-"+(before-hp),2); // 방어와 방벽 반영
         if (hp == 0) // 패배 확인
         {
             mode = "dead"; // 진행 중단

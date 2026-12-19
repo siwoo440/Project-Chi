@@ -47,7 +47,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             {
                 float before = m.burn; // 직전 남은 시간
                 m.burn = Max(0,m.burn-dt); // 화상 경과
-                m.hp -= 2*(CeilToInt(before)-CeilToInt(m.burn)); // 매초 화상 피해
+                int tick=2*(CeilToInt(before)-CeilToInt(m.burn)); // 화상 간격
+                if(tick>0) // 실제 적용 시점
+                {
+                    Pop(m.X,tick.ToString(),0); // 화상 표시
+                    m.hp-=tick; // 지속 피해 적용
+                } // 매초 화상 피해
             }
             m.weak -= dt; // 방어 약화 시간
             m.flash -= dt; // 피격 색상 시간

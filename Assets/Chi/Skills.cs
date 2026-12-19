@@ -36,7 +36,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             if (Abs(m.x-focus.x) <= (i==0 ? 2.5f : 3f)) // 광역 범위 확인
             {
-                m.hp -= Damage(Power*(i==0 ? 2 : 0.8f),m.armor); // 광역 공격 적용
+                int dealt=Damage(Power*(i==0 ? 2 : 0.8f),m.armor); // 스킬 실피해
+                Pop(m.X,dealt.ToString(),0); // 개별 적 표시
+                m.hp-=dealt; // 광역 공격 적용
                 if (i==1) // 제어 기술 확인
                 {
                     if (m.kind==7) // 보스 구분

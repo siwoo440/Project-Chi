@@ -373,7 +373,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Step(0.01f); // 기본 자세
         yield return Shot("duel"); // 대치 거리
         Step(WindupTime); // 철검 적중
-        yield return Shot("strike"); // 주인공 전진
+        yield return Shot("strike"); // 평타
+        Check(numbers[0].value!=null,"일반 피해 표시"); // 실전 숫자
+        Pop(520,"32",1); // 치명타 색상 비교
+        Pop(370,"회피",3); // 회피 색상 비교
+        Pop(370,"-7",2); // 연속 피격 구분
+        yield return Shot("damage"); // 표시 예시
+        Check(numbers[2].y!=numbers[3].y && page["hit1"].text.resizeTextMaxSize==34,"피해 분리와 강조"); // 중첩 검사
+        Debug.Log("CHI_DAMAGE_OK"); // 판정 기록 // 주인공 전진
         Step(ReturnTime+0.01f); // 제자리 복귀
         yield return Shot("return"); // 타격 후 제자리
         Step(0.20f); // 적 공격
