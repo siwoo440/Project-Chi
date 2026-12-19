@@ -46,7 +46,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         ResetRun(); // 플레이 데이터 준비
         if(mode=="play" && !Testing) // 전투 장면 직접 실행
         {
-            Offer(); // 첫 선택
+            BeginRole(nextRole); // 편집기에서 직업 적용
+            if(page.mine) // 광산 씬 단독 실행
+            {
+                cleared=true; // 지역 진입 조건
+                Descend(); // 광산 준비
+            }
+            else Offer(); // 첫 선택
         }
         if (Array.IndexOf(Environment.GetCommandLineArgs(),"-chiCapture")>=0) // 문서 촬영 요청
         {
@@ -59,7 +65,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 Verify(); // 전투와 경제 검증
                 Walkthrough(false); // 기본 장비 검증
                 Walkthrough(true); // 사전 장비
-                Benchmarks(); // 강화 장비 검증
+                Benchmarks(); // 장비 전략
+                RoleSamples(); // 여섯 직업
                 Application.Quit(0); // 정상 종료
             }
             catch (Exception error) // 실패 보고

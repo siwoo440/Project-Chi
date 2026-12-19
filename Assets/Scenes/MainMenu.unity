@@ -4866,6 +4866,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e40c1ef98671c96e3ed0112675684c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChiPage
+  deepBg: {fileID: 0}
+  deepTrack: {fileID: 0}
+  mineEnemies: {fileID: 0}
+  mine: 0
   screen: title
   surface: {fileID: 1330223318}
   links:

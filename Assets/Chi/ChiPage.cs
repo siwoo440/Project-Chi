@@ -16,6 +16,7 @@ public sealed class ChiPage : MonoBehaviour // 씬마다 저장된 화면 연결
         internal Vector2 origin; // 원래 위치
         internal float width; // 최초 너비
     }
+    public Texture deepBg,deepTrack; // 광산 결과 배경
     public Texture mineEnemies; // 광산 몬스터 그림판
     public bool mine; // 광산 씬 표시
     public string screen; // 화면 종류

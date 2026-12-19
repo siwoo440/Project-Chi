@@ -51,11 +51,27 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         PlayerPrefs.DeleteKey(SaveKey); // 시험 저장 정리
         ResetRun(); // 숲 준비
     }
-    void Walkthrough(bool equipped,bool useDrops=false,int seed=291,bool batch=false,bool unarmedBoss=false) // 숲 전투 자동 진행
+    void RoleSamples() // 같은 다섯 조건으로 한 차례씩
+    {
+        for(int j=0;j<roles.Length;j++) // 여섯 직업
+        {
+            int wins=0; // 승리 수
+            for(int seed=291;seed<296;seed++) // 재현 가능한 다섯 번
+            {
+                Walkthrough(false,true,seed,true,false,j); // 실제 장비 수급
+                Check(role==j && (mode=="dead" || mode=="win"),"직업별 종료"); // 정상 종료
+                if(cleared) wins++; // 승수 합산
+            }
+            Debug.Log($"CHI_ROLE {roles[j]} wins={wins}/5"); // 시험 결과
+        }
+        Debug.Log("CHI_ROLES_OK"); // 전체 확인
+    }
+    void Walkthrough(bool equipped,bool useDrops=false,int seed=291,bool batch=false,bool unarmedBoss=false,int job=-1) // 숲 전투 자동 진행
     {
         Rng.InitState(seed); // 재현용 난수
         mode = "play"; // 진행 시작
         ResetRun(); // 초기화
+        if(job>=0) BeginRole(job); // 직업별 검증
         if (equipped) // 성장 후 생존 검사
         {
             At(12).level = 4; // 강화 철검
@@ -405,6 +421,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Press("turn","town"); // 마지막 쪽
         yield return Ready(); // 정보 갱신
         Check(page["entry1Text"].text.text.Contains("고블린 왕"),"보스 정보"); // 원본 확인
+        Press("oreBook","town"); // 광산 도감
+        yield return Shot("ore-book"); // 여섯 종
+        Check(page["entry5Text"].text.text.Contains("오크 족장"),"광산 도감"); // 보스
         Press("perk","town"); // 특성
         yield return Shot("perks"); // 목록
         Press("family","town"); // 세트
@@ -441,7 +460,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Press(key.ToString(),"play"); // 시전
             PracticeTick(0); // 검사
         }
-        Check(lesson==0 && mode=="title" && gems==5,"실습 수료"); // 일반 도전과 분리
+        Check(lesson==0 && mode=="title" && gems==5,"실습 수료"); // 완료
+        yield return Ready(); // 메뉴 복귀
+        Press("options","options"); // 재진입
+        yield return Ready(); // 설정
+        Press("practice","play"); // 반복
+        yield return Ready(); // 안내
+        Press("skip","title"); // 건너뛰기
+        Check(lesson==0 && !PlayerPrefs.HasKey(SaveKey),"실습 종료와 본편 분리"); // 일반 도전과 분리
         yield return Ready(); // 복귀
         Rng.state=oldRandom; // 난수 복원
         Press("start","play"); // 실제 새 게임 버튼

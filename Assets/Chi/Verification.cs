@@ -63,6 +63,17 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Craft(0.5f); // 두 작업 일부 진행
         SaveRun(); // 저장 시점
         ResumeRun(); // 복원
+        var copy=JsonUtility.FromJson<Snapshot>(PlayerPrefs.GetString(SaveKey)); // 저장 복제
+        Check(GoodSave(copy),"유효한 저장"); // 정상
+        copy.items[0].tier=5; // 잘못된 등급
+        Check(!GoodSave(copy),"잘못된 등급 거절"); // 범위
+        copy.items[0].tier=0; // 복구
+        copy.pool.Add(99); // 잘못된 무기
+        Check(!GoodSave(copy),"존재하지 않는 무기 거절"); // 범위
+        copy.pool.Remove(99); // 복구
+        copy.mine=true; // 광산 무기 누락
+        Check(!GoodSave(copy),"광산 목록 누락 거절"); // 검증
+        Debug.Log("CHI_SAVE_OK"); // 기록
         Check(Has(6) && At(21)!=null && Approximately(At(21).remaining,1.25f) && Approximately(At(18).remaining,1.25f),"보조 작업 저장"); // 중복 처리 방지
         ResetRun(); // 검사 상태 격리
         Debug.Log("CHI_TRAIT_OK"); // 검증 완료

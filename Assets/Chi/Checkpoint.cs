@@ -44,12 +44,31 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         PlayerPrefs.SetString(SaveKey,JsonUtility.ToJson(save)); // 진행 기록
         PlayerPrefs.Save(); // 저장 완료
     }
+    bool GoodSave(Snapshot save) // 복원 전 검사
+    {
+        if(save.jobIndex<0 || save.jobIndex>6 || save.traits<0 || save.traits>255 || save.gold<0 || save.gems<0 || save.iron<0 || save.dust<0 || save.stones<0 || save.lost<0) return false; // 범위 검사
+        if(float.IsNaN(save.clock) || float.IsInfinity(save.clock) || save.clock<0 || !(save.feed>=0 && save.feed<1000) || !(save.travel>=0 && save.travel<1000000)) return false; // 시간 검사
+        int selectedCount=0; // 보유 특성 수
+        for(int i=0;i<8;i++) if((save.traits&(1<<i))!=0) selectedCount++; // 특성 비트
+        if(selectedCount>(save.mine?6:3)) return false; // 다음 선택 후보 수 보장
+        int held=0; // 레일 수
+        var seen=new HashSet<int>(); // 무기 중복
+        foreach(int id in save.pool) if(id<0 || id>=gear.Length || !Weapon(id) || !seen.Add(id) || id>=27 && !save.mine) return false; // 목록 확인
+        if(save.mine && (!seen.Contains(27) || !seen.Contains(28))) return false; // 광산 전용 무기
+        foreach(var it in save.items) // 개별 항목
+        {
+            if(it==null || it.id<1 || it.id>save.serial || it.tier<0 || it.tier>4 || it.level<0 || it.level>5 || it.magic<0 || it.magic>7 || !(it.remaining>=0 && it.remaining<1000)) return false; // 상태 범위
+            if(it.slot==Belt && (++held>10 || it.locked || !(it.pos>=0 && it.pos<100))) return false; // 적재 한도
+            if(it.slot==12 && !Weapon(it.type) || it.slot>=13 && it.slot<=15 && (it.type<20 || it.type>=25) || it.slot>=16 && it.slot<=17 && it.type!=25 && it.type!=26) return false; // 착용 부위
+        }
+        return true; // 구조 정상
+    }
     void ResumeRun() // 완료 지역 복구
     {
         try // 저장 내용 확인
         {
             var save = JsonUtility.FromJson<Snapshot>(PlayerPrefs.GetString(SaveKey)); // 저장 자료 읽기
-            if (save==null || save.items==null || save.pool==null || save.hp<=0 || save.pool.Count<10) // 자료 유효성
+            if (save==null || save.items==null || save.pool==null || save.hp<=0 || save.pool.Count<10 || !GoodSave(save)) // 자료 유효성
             {
                 throw new FormatException(); // 잘못된 자료 차단
             }

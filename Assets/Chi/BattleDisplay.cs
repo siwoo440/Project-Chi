@@ -36,9 +36,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     static readonly int[] FootOffsets = { 24,20,22,36,40,31,39,2 }; // 몬스터 그림마다 다른 아래쪽 여백 보정
     static readonly Rect[] cells=new[]{new Rect(0,0.52f,0.333f,0.48f),new Rect(0.334f,0.52f,0.314f,0.48f),new Rect(0.648f,0.52f,0.352f,0.48f),new Rect(0,0,0.305f,0.51f),new Rect(0.309f,0,0.301f,0.51f),new Rect(0.61f,0,0.39f,0.52f)}; // 광산의 여섯 칸
-    void CreatureArt(UnityEngine.UI.RawImage art,int kind) // 지역별 이미지
+    void CreatureArt(UnityEngine.UI.RawImage art,int kind,bool? mine=null) // 지역별 이미지
     {
-        if(underground) // 광산 시트
+        if(mine??underground) // 광산 시트
         {
             int index=kind==7?5:kind%5; // 위 세 칸과 아래 세 칸
             art.texture=page.mineEnemies; // 원본
@@ -98,8 +98,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             page.Fill("blood"+i,m.hp/(float)m.limit); // 남은 체력
             var art = page["mob"+i].image; // 저장된 그림 요소
             CreatureArt(art,m.kind); // 적 종류별 이미지
-            art.rectTransform.sizeDelta = boss ? new Vector2(286,286) : new Vector2(132,132); // 보스 크기 구분
-            page.Shift("mob"+i,Round(m.flash*68),underground?(boss?23:12):FootOffsets[m.kind]); // 잔디 위에 발 위치 정렬
+            art.rectTransform.sizeDelta = boss ? (underground?new Vector2(247,211):new Vector2(286,286)) : new Vector2(132,132); // 보스 크기 구분
+            page.Shift("mob"+i,Round(m.flash*68),underground?(boss?-26:12):FootOffsets[m.kind]); // 잔디 위에 발 위치 정렬
             art.rectTransform.localScale=m.elite?new Vector3(1.14f,1.14f,1):Vector3.one; // 정예 확대
             art.color = m.flash>0 ? new Color(1,0.5f,0.5f) : m.stun>0 ? Color.cyan : m.elite?new Color(1,0.69f,0.33f):Color.white; // 피격 또는 빙결 표시
         }

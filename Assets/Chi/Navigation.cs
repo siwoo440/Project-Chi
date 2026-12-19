@@ -252,6 +252,15 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         else if (mode=="dead" || mode=="win") // 결과 화면
         {
+            page.Show("deepSky",underground); // 현재 지역에 맞춤
+            if(underground) // 광산 배경
+            {
+                for(int i=0;i<2;i++) // 두 장
+                {
+                    page["castle"+i].image.texture=page.deepBg; // 동굴
+                    page["ground"+i].image.texture=page.deepTrack; // 발판
+                }
+            }
             if(mode=="win") // 완료 정보
             {
                 page.Show("descend",!underground); // 숲에서만

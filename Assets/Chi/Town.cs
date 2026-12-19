@@ -37,12 +37,15 @@ public sealed partial class Chi : MonoBehaviour // 마을 거점
             page.Label("entry"+i+"Text",(i==nextRole?"[선택] ":"")+roles[i]+" · "+gear[starters[i]].name+"\n"+talents[i]); // 효과
         }
     }
+    Species[] libraryWoods,libraryMine; // 서고 자료
     int shelf,leaf; // 분류와 쪽
     void ArchiveView() // 서고 목록
     {
-        int total=shelf==2?setNames.Length:shelf==1?names.Length:species.Length; // 분류별 수량
-        page.Label("facilityTitle","여명의 서고  ·  "+new[]{"몬스터","특성","장비 세트"}[shelf]+"     "+(leaf+1)+" / "+((total+5)/6)); // 페이지
-        page.Label("facilityHint","왼쪽 아래에서 분류를 바꾸고 오른쪽에서 다음 쪽으로 이동하세요"); // 조작
+        libraryWoods??=JsonUtility.FromJson<Bestiary>(Resources.Load<TextAsset>("Forest").text).entries; // 숲
+        libraryMine??=JsonUtility.FromJson<Bestiary>(Resources.Load<TextAsset>("Mine").text).entries; // 광산
+        int total=shelf==2?setNames.Length:shelf==1?names.Length:shelf==3?6:8; // 분류별 수량
+        page.Label("facilityTitle","여명의 서고  ·  "+new[]{"숲 몬스터","특성","장비 세트","광산 몬스터"}[shelf]+"     "+(leaf+1)+" / "+((total+5)/6)); // 페이지
+        page.Label("facilityHint","왼쪽 아래에서 분류를 바꾸고 오른쪽에서 광산의 적을 확인하세요"); // 조작
         page.Show("turn",total>6); // 한 장이면 생략
         page.Label("turnText",leaf==0?"다음 쪽":"처음으로"); // 순환
         for(int i=0;i<6;i++) // 한 장 여섯 항목
@@ -50,19 +53,20 @@ public sealed partial class Chi : MonoBehaviour // 마을 거점
             int index=leaf*6+i; // 실제 번호
             page.Show("entry"+i,index<total); // 빈 칸 숨김
             if(index>=total) continue; // 마지막 장
-            var enemy=shelf==0?species[index]:null; // 적 정보
-            string value=shelf==1?names[index]+"\n"+perks[index].Replace("\n"," "):shelf==2?setNames[index]+"  ·  "+benefits[index]+"\n"+components[index]:enemy.name+"  ·  약점 "+Weakness(index)+"\n체력 "+enemy.hp+"    공격 "+enemy.power+"    방어 "+enemy.armor; // 원본 값
+            if(shelf==3 && index==5) index=7; // 마지막 칸 족장
+            var enemy=shelf==3?libraryMine[index]:shelf==0?libraryWoods[index]:null; // 적 정보
+            string value=shelf==1?names[index]+"\n"+perks[index].Replace("\n"," "):shelf==2?setNames[index]+"  ·  "+benefits[index]+"\n"+components[index]:enemy.name+"  ·  약점 "+(shelf==3?oreWeak[index]:weakness[index])+"\n체력 "+enemy.hp+"    공격 "+enemy.power+"    방어 "+enemy.armor; // 원본 값
             page["entry"+i].button.interactable=true; // 이전 상태 해제
             page.Label("entry"+i+"Text",value); // 설명
-            if(shelf==0) CreatureArt(page["medal"+i].image,index); // 적의 시트
+            if(shelf==0 || shelf==3) CreatureArt(page["medal"+i].image,index,shelf==3); // 적의 시트
             else page["medal"+i].image.texture=page.equipment[shelf==1?emblems[index]:badges[index]]; // 분류별 아이콘
         }
     }
     bool ArchiveKey(string command) // 서고 전환
     {
-        if(command=="archive" || command=="creature" || command=="perk" || command=="family") // 분류 선택
+        if(command=="oreBook" || command=="archive" || command=="creature" || command=="perk" || command=="family") // 분류 선택
         {
-            shelf=command=="perk"?1:command=="family"?2:0; // 책장
+            shelf=command=="oreBook"?3:command=="perk"?1:command=="family"?2:0; // 책장
             leaf=0; // 첫 쪽
             room="archive"; // 서고
             return true; // 처리 완료
@@ -113,6 +117,10 @@ public sealed partial class Chi : MonoBehaviour // 마을 거점
     void FacilityView() // 열린 화면만 표시
     {
         page.Show("shelves",room=="archive"); // 서고 전용
+        if(room!="") // 분류 전환 잔상 방지
+        {
+            for(int i=0;i<6;i++) page["medal"+i].image.uvRect=new Rect(0,0,1,1); // 원본 그림 전체
+        }
         page.Show("shade",room!=""); // 배경 차단
         if(room=="") return; // 마을 전경
         if(room=="honors" || room=="quests") // 업적과 의뢰
