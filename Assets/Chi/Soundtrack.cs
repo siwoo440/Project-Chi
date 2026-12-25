@@ -74,7 +74,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
     {
         var track=page.music; // 장면에 저장한 소스
         var next=king==null?woods:throne; // 보스 등장 시 전환
-        track.volume=volume*0.46f; // 효과음보다 낮게
+        track.volume=musicVolume*0.46f; // 효과음보다 낮게
         if(track.clip!=next) // 반복 재시작 방지
         {
             track.clip=next; // 교체

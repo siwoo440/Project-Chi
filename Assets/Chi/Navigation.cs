@@ -17,14 +17,15 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         page.ShowAutoRoll(autoRoll); // 메뉴 복귀 시 체크 상태 복원
         if (page.volume!=null) // 설정 화면 확인
         {
-            page.volume.SetValueWithoutNotify(volume); // 저장한 음량 표시
+            page.volume.SetValueWithoutNotify(volume); // 기존 효과음
+            if(page.songLevel!=null) page.songLevel.SetValueWithoutNotify(musicVolume); // 저장한 음량 표시
         }
     }
     public void SetSound(float value) // 슬라이더 변경 처리
     {
         volume = value; // 음량 반영
-        PlayerPrefs.SetFloat("chi.volume",value); // 설정 보관
-        Ping(1); // 시험 재생
+        PlayerPrefs.SetFloat(Key("chi.volume"),value); // 설정 보관
+        if(!Testing) Ping(1); // 시험 재생
     }
     public void SelectAction(string command) // 하이라키의 클릭 이벤트 처리
     {
@@ -119,6 +120,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             case "fullscreen": // 표시 방식 변경
             Screen.fullScreen = !Screen.fullScreen; // 창 모드 전환
             break; // 화면 변경 끝
+            case "shakeMode": // 화면 진동 분리
+            vibration=!vibration; PlayerPrefs.SetInt(Key("chi.shake"),vibration?1:0); // 독립 저장
+            break; // 종료
             case "motion": // 배경 이동 선택
             motion = !motion; // 사용 여부 반전
             PlayerPrefs.SetInt("chi.motion",motion ? 1 : 0); // 설정 저장
@@ -256,9 +260,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         else if (mode=="options") // 설정 화면
         {
             page.Show("practice",back=="title"); // 진행 중 도전 보호
-            page.Label("volumeText","음악과 효과음   "+RoundToInt(volume*100)+"%"); // 음량 수치
+            page.Label("songValue","배경 음악      "+RoundToInt(musicVolume*100)+"%"); // 음악 수치
+            page.Label("shakeModeText","화면 흔들림     "+(vibration?"켜짐":"꺼짐")); // 진동
+            page.Label("volumeText","효과음          "+RoundToInt(volume*100)+"%"); // 음량 수치
             page.Label("fullscreenText",Screen.fullScreen ? "창 모드로 변경" : "전체 화면으로 변경"); // 화면 방식 표시
-            page.Label("motionText","메뉴 움직임과 진동   "+(motion ? "켜짐" : "꺼짐")); // 배경 설정 표시
+            page.Label("motionText","메뉴와 기술 움직임   "+(motion ? "켜짐" : "꺼짐")); // 배경 설정 표시
         }
         else if (mode=="collection") // 도감
         {

@@ -25,6 +25,11 @@ public sealed class ChiPage : MonoBehaviour // 씬마다 저장된 화면 연결
     public Texture sword,stances; // 원본과 추가 공격 동작
     public Texture2D[] equipment,creatures; // 장비와 몬스터 원본
     public AudioSource music; // 전투 전용 반복 음악
+    public Slider songLevel; // 별도 음악 음량
+    public void SetMusicLevel(float value) // 인스펙터에서 음악만 조정
+    {
+        Chi.Session.MusicLevel(value); // 전역 음량 반영
+    }
     public Slider volume; // 음량 조절 막대
     public Toggle autoRoll; // 전투 씬의 자동 뽑기 체크박스
     readonly Dictionary<string,Element> map = new Dictionary<string,Element>(); // 이름별 요소 연결
@@ -71,7 +76,8 @@ public sealed class ChiPage : MonoBehaviour // 씬마다 저장된 화면 연결
     }
     public void Label(string key,string value) // 문구 변경
     {
-        map[key].text.text = value; // 한글과 수치 표시
+        var label=map[key].text; // 변경할 요소
+        if(label.text!=value) label.text=value; // 한글과 수치 표시
     }
     public void Shift(string key,float x,float y=0) // 기준 위치에서 이동
     {

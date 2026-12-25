@@ -348,6 +348,17 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             Press(destination,destination); // 메뉴 버튼 누르기
             yield return Shot(destination); // 메뉴 저장
+            if(destination=="options") // 두 조절막대 연결
+            {
+                var prior=volume; float oldMusic=musicVolume; // 이전 값
+                page.songLevel.value=0.33f; // 독립 변경
+                Check(Approximately(volume,prior) && Approximately(musicVolume,0.33f),"음악만 조절"); // 효과음 유지
+                page.volume.value=0.81f; // 다른 방향 확인
+                Check(Approximately(volume,0.81f) && Approximately(musicVolume,0.33f),"효과음만 조절"); // 음악 유지
+                Press("shakeMode","options"); Check(!vibration,"화면 흔들림 해제"); // 진동만 변경
+                yield return Shot("mixer"); // 분리한 설정
+                Press("shakeMode","options"); page.songLevel.value=oldMusic; page.volume.value=prior; // 시험 설정 복귀
+            }
             if (destination=="collection") // 도감 진입
             {
                 yield return CheckBook(); // 모든 카드와 탭 확인
@@ -699,11 +710,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         king.x = 5; // 접근 위치
         yield return Shot("boss"); // 등장
         Check(page.music.isPlaying && page.music.clip==throne && throne.length<woods.length && page.music.loop,"왕 테마 전환"); // 테마 검사
-        var savedVolume=volume; // 사용자 값 보존
-        volume=0; // 내부 시험
+        var savedVolume=musicVolume; // 사용자 값 보존
+        musicVolume=0; // 내부 시험
         Music(); // 반영
         Check(page.music.volume==0,"음악 음소거"); // 무음
-        volume=savedVolume; // 되돌림
+        musicVolume=savedVolume; // 되돌림
         var sound=new float[4096]; // 파형 확인
         foreach(var clip in cues) // 효과별 검사
         {

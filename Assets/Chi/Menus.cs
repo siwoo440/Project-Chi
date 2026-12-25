@@ -8,6 +8,13 @@ using Rng = UnityEngine.Random; // 무작위 추첨
 public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
 {
     string back = "title"; // 이전 화면
+    float musicVolume; // 전투 음악 음량
+    bool vibration; // 화면 흔들림 설정
+    public void MusicLevel(float gain) // 음악 설정
+    {
+        musicVolume=Clamp01(gain); // 안전한 범위
+        PlayerPrefs.SetFloat(Key("chi.music"),musicVolume); // 사용자 설정
+    }
     float volume; // 소리 크기
     AudioSource speaker; // 소리 출력
     AudioClip bell; // 방울 소리
@@ -17,6 +24,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         mode = "title"; // 첫 화면
         motion = PlayerPrefs.GetInt("chi.motion",1)==1; // 배경 움직임 설정
         volume = PlayerPrefs.GetFloat("chi.volume",0.55f); // 소리 크기 복원
+        musicVolume=Testing?0.55f:PlayerPrefs.GetFloat("chi.music",volume); // 이전 통합 음량 호환
+        vibration=Testing || PlayerPrefs.GetInt("chi.shake",motion?1:0)==1; // 기존 해제 유지
         speaker = GetComponent<AudioSource>(); // 기존 효과음 채널
         Compose(); // 재생 장치
         bell = AudioClip.Create("모루",7938,1,44100,false); // 짧은 효과음 생성

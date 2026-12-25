@@ -11,7 +11,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
     readonly DefeatFx[] drops=new DefeatFx[7]; // 동시 처치 수용
     int lastDrop; // 재사용 위치
     float tremor; // 강타 잔여 시간
-    float Shake => motion && clock<tremor ? Sin((tremor-clock)*115)*(tremor-clock)*23 : 0; // 배경만 진동
+    float Shake => vibration && clock<tremor ? Sin((tremor-clock)*115)*(tremor-clock)*23 : 0; // 배경만 진동
     void Vanish(Mob m) // 소환수에게는 보상 없음
     {
         drops[lastDrop]=new DefeatFx{kind=m.kind,x=m.X,until=clock+0.84f,coins=wave<3?species[m.kind].coins:0}; // 퇴장 잔상
