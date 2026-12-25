@@ -11,18 +11,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         string title = gear[it.type].name+"  +"+it.level+"   ·   "+("일반 고급 희귀 영웅 전설".Split(' ')[it.tier]); // 이름과 등급
         string info = "가공 "+it.bonus+(it.locked?"   잠금 해제 L":"   잠금 L"); // 가공 보정값
-        if ((it.magic&1)!=0) // 화염 확인
-        {
-            info += "   화염 +4"; // 화염 표시
-        }
-        if ((it.magic&2)!=0) // 계약 확인
-        {
-            info += "   공격 +20% / 체력 -1"; // 양면 효과
-        }
-        if ((it.magic&4)!=0) // 저주 확인
-        {
-            info += "   저주 공속 -15%"; // 저주 표시
-        }
+        info+=Spells(it); // 마법 효과 묶음
         string stats = Weapon(it.type) ? "  공격 "+Rating(it)+" / "+gear[it.type].gap+"초" : ""; // 비교용 성능
         return title+stats+"\n"+gear[it.type].effect+"\n"+info+ModLine(it); // 도움말 조합
     }

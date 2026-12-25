@@ -105,7 +105,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Array.Clear(drops,0,drops.Length); // 처치 연출 초기화
         tremor=lastDrop=0; // 진동 해제
         cursor=0; // 숫자 위치 초기화
-        riposte=false; // 반격 대기 해제
+        siphon=0; riposte=false; // 반격 대기 해제
         hits = 0; // 연속 공격 초기화
         previous = null; // 이전 대상 지우기
         nextHit = swing = 0; // 공격 초기화

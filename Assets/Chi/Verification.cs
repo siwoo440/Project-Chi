@@ -99,6 +99,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Check(ModLine(charm).Contains("   ") && charm.mods!=0,"전설 옵션"); // 최소 두 개
         charm.mods=255; Check(MaxHp==126 && Guard==3 && Buff(5)==1,"옵션 장착"); // 적용 시점
         charm.slot=2; Check(MaxHp==120 && Guard==2,"옵션 해제"); // 해제 시점
+        ResetRun(); var rod=At(12); // 마법 가공 원본
+        for(int i=0;i<6;i++) Enchant(rod); // 중복 없는 여섯 효과
+        Check(rod.magic==63 && Guard==0 && MagicScale>1.3f,"마법 여섯 효과"); // 양면 효과와 취약
+        gold=0; Check(Approximately(MagicScale,1.2f),"탐욕 비용"); // 골드가 없으면 혈약만 사용
         CheckMotion(); // 전투 거리와 복귀 검사
         CheckAutoRoll(); // 자동 뽑기 대기와 재개 검사
         Rng.InitState(211); // 재현 가능한 난수

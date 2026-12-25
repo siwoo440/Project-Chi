@@ -20,6 +20,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         hits = previous==target ? hits+1 : 1; // 같은 대상 기록
         previous = target; // 연속 공격 기준
         int count = fired==8 || fired==28 || fired==14 || fired==17 ? 3 : fired==3 || fired==10 || fired==13 ? 2 : 1; // 최대 타격 수
+        if(Magic(8) && ++siphon%4==0) hp=Min(MaxHp,hp+2); // 흡혈은 주 대상 명중 네 번만 집계
         int initial=target.hp; // 첫 대상 체력
         if(role==5) // 도적 연타
         {

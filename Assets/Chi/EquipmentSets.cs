@@ -5,7 +5,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
 {
     bool setsOpen; // 장착 현황 보기
     static readonly string[] setNames={"기사단","광전사","사냥꾼","마법사","저주받은 자"}; // 세트 이름
-    static readonly string[] components={"철검  ·  낡은 투구  ·  나무 방패","양날 도끼  ·  가죽 장갑  ·  가죽 갑옷","활 또는 석궁  ·  가죽 신발  ·  반지","지팡이  ·  목걸이  ·  반지","둔화 저주가 붙은 착용품 세 개"}; // 구성품
+    static readonly string[] components={"철검  ·  낡은 투구  ·  나무 방패","양날 도끼  ·  가죽 장갑  ·  가죽 갑옷","활 또는 석궁  ·  가죽 신발  ·  반지","지팡이  ·  목걸이  ·  반지","둔화 또는 취약이 붙은 착용품 세 개"}; // 구성품
     static readonly string[] benefits={"방어 +3","체력 절반 이하에서 공격 +40%","공격 간격 -15%  ·  치명타 +10%p","스킬 피해 +30%  ·  대기 시간 -20%","기본 공격에 추가 피해 12"}; // 세 가지 완성 보너스
     static readonly int[] badges={24,10,4,5,18}; // 표시 무기
     int SetCount(int id) // 장착 부위로만 계산
@@ -20,7 +20,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
                 int count=0; // 착용수
                 foreach(var it in items) // 장착품 선별
                 {
-                    count+=it.slot>=12 && it.slot<18 && (it.magic&4)!=0?1:0; // 둔화 저주
+                    count+=it.slot>=12 && it.slot<18 && (it.magic&curses)!=0?1:0; // 둔화 저주
                 }
                 return Min(count,3); // 효과 중첩 방지
         }
