@@ -7,6 +7,7 @@ using Rng = UnityEngine.Random; // 무작위 추첨
 
 public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
 {
+    bool riposte; // 도적이 회피한 다음 타격
     int fired,hits; // 공격을 시작한 무기와 연속 횟수
     float firedRange; // 공격 시작 사거리
     Mob previous; // 직전 공격 대상
@@ -19,7 +20,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         hits = previous==target ? hits+1 : 1; // 같은 대상 기록
         previous = target; // 연속 공격 기준
         int count = fired==8 || fired==28 || fired==14 || fired==17 ? 3 : fired==3 || fired==10 || fired==13 ? 2 : 1; // 최대 타격 수
-        int initial=target.hp; // 추가 타격까지 합산
+        int initial=target.hp; // 첫 대상 체력
+        if(role==5) // 도적 연타
+        {
+            pending+=hits%3==0?6:0; // 같은 적 세 번째 공격 추가 피해
+            if(riposte) pending+=Max(6,Power); // 회피 성공 후 추가 피해
+            riposte=false; // 공격 한 번에 소모
+        } // 추가 타격까지 합산
         target.hp -= EffectiveHit(pending,fired,target.kind); // 주 대상 피해
         target.flash = 0.16f; // 명중 표시
         foreach (var m in mobs) // 추가 대상 확인
