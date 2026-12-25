@@ -65,7 +65,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
         {
             if(Has(i)) // 소유 항목
             {
-                line+=(line==""?"":"   ·   ")+names[i]; // 구분
+                line+=(line==""?"":"    <color=#937F91>|</color>    ")+names[i]; // 구분
             }
         }
         page.Show("traitBar",traits!=0 && !choosing && king==null && hand==null); // 보스 경고 우선

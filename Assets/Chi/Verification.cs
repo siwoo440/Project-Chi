@@ -115,6 +115,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Advance(0.1f); Advance(0.1f); // 두 차례 판정
         Check(bone.cracked && bone.armor==Max(0,originalArmor-4),"갑옷 일회 파괴"); // 이중 파괴 방지
         Spawn(2,3); Advance(0.01f); Check(mobs[1].delay>1,"트롤 예고"); // 전조 시간
+        ResetRun(); mode="play"; BeginRole(2); wave=3; // 저장 전 전투 기록
+        At(12).magic=63; At(12).mods=68; report.stardust=2; report.potions=8; // 옵션과 상점
+        fired=4; RecordStrike(18,-10); RecordInjury(7,"고블린 왕"); report.taken=7; // 초과 피해 제외
+        SaveRun(); ResumeRun(); // 같은 지역 복원
+        Check(role==2 && At(12).magic==63 && At(12).mods==68 && report.stardust==2 && Limit(0)=="구매 완료","거래와 옵션 저장"); // 현재 지역 한도
+        Check(report.strikes[4]==18 && report.injuries[0]==7 && report.finalBlow=="고블린 왕","피해 기록 복원"); // 집계
+        Descend(); EquipGift(1); Check(At(12).mods==68 && (report.potions&PotionFlag)==0,"도전 유지와 구간별 구매 한도"); // 광산 입장
+        Debug.Log("CHI_DAY90_SAVE_OK"); // 자동 검증
         CheckMotion(); // 전투 거리와 복귀 검사
         CheckAutoRoll(); // 자동 뽑기 대기와 재개 검사
         Rng.InitState(211); // 재현 가능한 난수

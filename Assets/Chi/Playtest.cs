@@ -348,6 +348,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             Press(destination,destination); // 메뉴 버튼 누르기
             yield return Shot(destination); // 메뉴 저장
+            if(destination=="help") // 안내 화면 검수
+            {
+                Check(page.Area("back").yMax<page.Area("manual").yMax,"안내 버튼 범위"); // 배치
+                foreach(RectTransform child in page["back"].rect) if(child.gameObject.activeSelf) Check(child.anchoredPosition.y-child.rect.height>=-59,"되돌아가기 장식 범위"); // 돌출 방지
+            }
             if(destination=="options") // 두 조절막대 연결
             {
                 var prior=volume; float oldMusic=musicVolume; // 이전 값
@@ -830,10 +835,16 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Walkthrough(false,true); // 실수급군
         yield return Shot("report"); // 도전 결과
         Check(page["val1"].text.text==(report.rolls*3).ToString() && page["val6"].text.text=="1 / 1" && report.attempts==1,"실제 도전 통계"); // 화면과 기록 대조
+        for(int id=0;id<12;id++) // 요약 항목과 수치 영역
+        {
+            Check(page.Area("tag"+id).xMax<=page.Area("val"+id).xMin && !string.IsNullOrEmpty(page["val"+id].text.text),"결과 이름과 수치 분리"); // 각 행 확인
+        }
         Press("moreRecord",mode); // 자연 진행 상세
         yield return Shot("analysis"); // 장비와 비교 기록
         Check(page["best"].text.text.Contains("철검") && page["piece0"].image.texture==page.equipment[weapon],"주 무기 기록과 실제 장착"); // 원화 일치
         Debug.Log("CHI_SAMPLE "+report.Summary(lost).Replace("\n"," ")); // 요약
+        Press("summary",mode); yield return Ready(); // 상세 닫기
+        Check(page["ledger"].rect.gameObject.activeInHierarchy && !page["record"].rect.gameObject.activeInHierarchy,"기록 요약 복귀"); // 버튼 복귀
         Debug.Log("CHI_UI_OK"); // 화면 검증 완료
         Application.Quit(0); // 촬영 종료
     }
