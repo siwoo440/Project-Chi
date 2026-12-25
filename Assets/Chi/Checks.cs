@@ -113,6 +113,15 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Transport(0.8f); // 보호 종료
         Check(!items.Contains(lead) && lost==1,"정상 자동 폐기"); // 원래 폐기 규칙
         ResetRun(); // 시험 흔적 제거
+        hand=Make(1,2,Belt); hand.pos=0.5f; // 폐기 직전 보유
+        SaveRun(); ResumeRun(); // 잡은 채 완료한 상황
+        var restored=At(Belt); // 복원한 장비
+        Check(restored.rescued && Approximately(restored.rest,0.85f),"보호 저장"); // 최초 연장
+        Transport(0.25f); SaveRun(); ResumeRun(); // 일부 시간 소모
+        hand=At(Belt); Check(Approximately(hand.rest,0.6f),"남은 보호 시간"); // 중복 연장 검사
+        EndDrag(); Check(Approximately(At(Belt).rest,0.2f),"재취소 보호"); // 짧은 유예만 적용
+        Transport(0.71f); Check(lost==1 && At(Belt)==null,"보호 만료"); // 한 번만 소멸
+        ResetRun(); // 초기화
         Debug.Log("CHI_RAIL_OK"); // 성공 기록
     }
 }

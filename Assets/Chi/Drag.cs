@@ -82,7 +82,9 @@ public sealed partial class Chi : MonoBehaviour // 장비 끌기와 놓기
         }
         if (it.slot==Belt && items.Contains(it)) // 취소하거나 이동에 실패한 레일 장비
         {
-            it.rest = it.pos<=Speed ? 0.85f : 0.2f; // 끝부분에서 다시 잡을 시간 확보
+            bool rescue=it.pos<=Speed && !it.rescued; // 최초 한 번만 연장
+            it.rescued|=rescue; // 단순 취소는 재투입이 아님
+            it.rest=rescue?0.85f:0.2f; // 끝부분에서 다시 잡을 시간 확보
             SpaceAround(it); // 처음 집은 위치에 겹치지 않게 복귀
         }
     }
