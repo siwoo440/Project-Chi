@@ -91,6 +91,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         underground=touring=false; // 초입
         role=-1; // 기본 검증과 실습은 직업 효과 제외
         scrapRule=0; // 자동 분해는 직접 활성화
+        trading=false; // 거래 상태 초기화
         setsOpen=false; // 현황 닫기
         traits=0; // 새 도전 초기화
         choosingWeapon=false; // 이전 선택 정리
@@ -143,6 +144,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             return; // 장면 고정
         }
+        if(StoreKey()) return; // 상점 입력 우선
         if(setsOpen) // 현황을 읽는 동안 정지
         {
             if(Keyboard.current?.escapeKey.wasPressedThisFrame==true) // 닫기
@@ -187,7 +189,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 
     void Step(float dt) // 전투 한 단계
     {
-        if(choosing) // 모의 전투도 같은 정지 조건
+        if(trading || choosing) // 모의 전투도 같은 정지 조건
         {
             return; // 진행 차단
         }

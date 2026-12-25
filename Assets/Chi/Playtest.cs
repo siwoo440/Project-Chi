@@ -571,6 +571,15 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         yield return Shot("sets"); // 기사단 효과
         Check(page["benefit0"].text.text.Contains("적용 중") && setsOpen,"세트 현황"); // 표시 확인
         Press("closeSets","play"); // 복귀
+        At(12).magic=37; report.stardust=1; // 두 저주와 화염
+        yield return Ready(); // 이전 세트 패널 닫기
+        Press("merchant","play"); // 상점 열기
+        float frozen=clock; int paid=gold,ore=stones; Step(1); // 거래 중 시간 정지
+        yield return Shot("purify"); // 정화 이전
+        Press("cleanse","play"); Press("refine","play"); // 교환 수행
+        StoreAction("cleanse"); StoreAction("refine"); // 연속 입력
+        Check(clock==frozen && At(12).magic==1 && gold==paid-20 && stones==ore+2 && report.stardust==0,"정화 및 중복 차감"); // 효과 확인
+        Press("closeTrade","play"); // 닫기
         ResetRun(); // 원래 장비
         yield return Ready(); // 갱신 // 화면 검사
         var sword=At(12); // 철검

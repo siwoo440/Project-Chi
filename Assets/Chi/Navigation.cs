@@ -32,6 +32,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             return; // 중복 클릭 방지
         }
+        if(StoreAction(command)) return; // 상점 거래 입력
         if(command=="descend") // 숲 완료 후
         {
             Descend(); // 다음 지역
@@ -235,7 +236,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 page.Show("tourExit",touring); // 탐방
             } // 탐방만
             if(touring) page.Label("stage","수정 광산  ·  탐방"); // 임시 입장
-            PracticeView(); // 전투와 제작 갱신
+            PracticeView(); TraderView(); // 전투와 제작 갱신
         }
         else if(mode=="town") TownView(); // 마을 배치
         else if (mode=="title") // 시작 화면

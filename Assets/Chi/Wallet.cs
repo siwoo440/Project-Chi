@@ -36,7 +36,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     bool autoRoll; // 현재 도전의 자동 뽑기 상태
     void TryAutoRoll() // 레일 입구가 비었을 때 한 묶음 뽑기
     {
-        if(choosing || setsOpen) // 안내 중 결제 금지
+        if(trading || choosing || setsOpen) // 안내 중 결제 금지
         {
             return; // 보석 유지
         }
