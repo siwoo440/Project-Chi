@@ -40,7 +40,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             if(king!=null && !fallSeen && collapse<2.3f) // 낙석
             {
                 fallSeen=true; // 중복 방지
-                yield return Shot("collapse"); // 촬영
+                yield return Shot("collapse"); // 실제 낙석
+                Check(page["hazard2"].rect.gameObject.activeInHierarchy && page["landing"].rect.gameObject.activeInHierarchy,"낙석 전조"); // 촬영
             }
         }
         Debug.Log($"CHI_MINE {mode} hp={hp} kills={kills} time={clock:F2}"); // 통합 기록
@@ -721,7 +722,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         king.hp = 224; // 단계 전환
         Boss(0.1f); // 부하 소환
         slam = 1.2f; // 강타 전조
-        yield return Shot("phase"); // 보스 전조
+        yield return Shot("phase"); // 강타
+        Check(page["hazard1"].rect.gameObject.activeInHierarchy && page["hazard1Text"].text.text.Contains("강타"),"강타 표시"); // 보스 전조
         hand=Make(2,2,6); // 교체 후보
         pointer=Slot(12).center; // 무기 칸
         yield return Shot("boss-compare"); // 전조와 동시 확인

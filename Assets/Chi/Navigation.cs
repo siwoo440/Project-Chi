@@ -231,8 +231,6 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             if(!page.mine) page.Show("descend",cleared && !setsOpen); // 자유 정비
             else // 광산
             {
-                page.Show("cave",king!=null && collapse<=2.5f); // 족장 예고
-                page.Label("fallText",$"낙석 {Max(0,collapse):0.0}초   ·   E 방벽"); // 대응
                 page.Show("tourExit",touring); // 탐방
             } // 탐방만
             if(touring) page.Label("stage","수정 광산  ·  탐방"); // 임시 입장

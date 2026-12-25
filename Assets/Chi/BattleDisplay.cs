@@ -75,10 +75,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         page.Show("wave",!overFurnace && notice<=0 && king==null); // 알림이 없을 때 구간 표시
         string title = wave<3 ? region.title+"    "+(wave+1)+" / 3     처치 "+kills+" / "+EnemyGoal : species[7].name+" 등장까지 "+CeilToInt(Max(0,spawnTime))+"초"; // 구간 제목
         page.Label("stage",cleared ? region.title+"   ·   자유 정비" : title); // 완료 안내
-        page.Show("roar",king!=null && roar<=2.5f); // 공격 전조
-        page.Label("roarText",$"포효  {Max(0,roar):0.0}초   ·   W 차단"); // 대응 수단
+        Threats(); // 모든 패턴과 대응 시점 표시
         page.Show("boss",king!=null); // 보스 체력 표시
-        page.Show("danger",phaseTwo && king!=null && slam<=1.8f); // 강타 예고
         if (king!=null) // 보스 생존 검사
         {
             page.Fill("kingHp",king.hp/(float)king.limit); // 보스 체력 막대
