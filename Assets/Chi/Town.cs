@@ -33,7 +33,8 @@ public sealed partial class Chi : MonoBehaviour // 마을 거점
         {
             page.Show("entry"+i,true); // 이전 시설 상태 제거
             page["entry"+i].button.interactable=true; // 변경 가능
-            page["medal"+i].image.texture=page.equipment[starters[i]]; // 시작 무기
+            page["medal"+i].image.texture=page["portraits"].image.texture; // 초상화 원본
+            page["medal"+i].image.uvRect=new Rect(i%3/3f,i<3?0.5f:0,1f/3,0.5f); // 시작 무기
             page.Label("entry"+i+"Text",(i==nextRole?"[선택] ":"")+roles[i]+" · "+gear[starters[i]].name+"\n"+talents[i]); // 효과
         }
     }

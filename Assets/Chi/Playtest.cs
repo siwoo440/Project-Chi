@@ -442,8 +442,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Press("townExit","title"); // 복귀
         yield return Ready(); // 메뉴
         var oldRandom=Rng.state; // 기존 조건 보존
-        Press("options","options"); // 설정
-        yield return Ready(); // 표시
+        Check(page["emblem"].image.texture.name=="SmithLogo","게임 로고"); // 메인 화면 그림
         Press("practice","play"); // 실습 진입
         yield return Ready(); // 전투 로드
         Press("roll","play"); // 뽑기

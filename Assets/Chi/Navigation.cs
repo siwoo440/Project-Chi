@@ -241,6 +241,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         else if(mode=="town") TownView(); // 마을 배치
         else if (mode=="title") // 시작 화면
         {
+            page.Shift("emblem",0,motion?Sin(Time.unscaledTime*1.8f)*3:0); // 은은한 로고 움직임
             string saved=ResumeLabel(); bool canResume=saved!=null; // 저장 확인
             page["resume"].button.interactable = canResume; // 사용 가능 상태
             page.Label("resumeText",canResume ? "이어하기\n<size=15>"+saved+"</size>" : "이어하기   ·   저장 없음"); // 버튼 안내
