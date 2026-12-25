@@ -69,7 +69,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         rolled = clock; // 회전 시작
         for (int i=0;i<3;i++) // 세 장비 독립 추첨
         {
-            reels[i] = Make(Pick(),Tier(),Queue); // 대기 순서 유지
+            reels[i] = Imbue(Make(Pick(),Tier(),Queue)); // 대기 순서 유지
         }
         report.rolls++; // 실제 결제 수
         gems--; // 한 묶음 지불

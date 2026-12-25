@@ -95,6 +95,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         traits=0; // 새 도전 초기화
         choosingWeapon=false; // 이전 선택 정리
         choosing=false; // 선택창 닫기
+        runeBag=Testing?new System.Random(139):new System.Random(); // 장비 옵션 난수
         draft=Testing?new System.Random(48):new System.Random(); // 검사 시 고정
         Array.Clear(cooldown,0,3); // 재사용 초기화
         glow = shield = 0; // 효과 초기화

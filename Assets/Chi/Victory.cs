@@ -30,7 +30,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         king = target = null; // 대상 정리
         Loot(7); // 왕의 골드와 재료 한 번 지급
         gems += 3; // 보석 보상
-        Make(Pick(),Max(2,Tier()),Queue); // 희귀 이상 장비
+        Imbue(Make(Pick(),Max(2,Tier()),Queue)); // 희귀 이상 장비
         tokens++; // 해금 재료
         SaveMeta(); // 영구 성장 기록
         SaveRun(); // 지역 완료 기록

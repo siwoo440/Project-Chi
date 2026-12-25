@@ -21,7 +21,7 @@ public sealed partial class Chi : MonoBehaviour // 보관함 합성
             return; // 소모 없음
         }
         items.Remove(material); // 재료 한 개 소비
-        keep.tier++; // 고유 옵션 유지
+        keep.tier++; Imbue(keep); // 고유 옵션 유지
         report.fusions++; // 도전 기록
         PlayCue(Cue.Arcane); // 완료음
         Tell("합성 성공   "+gear[keep.type].name+"  ·  "+Grades[keep.tier]); // 새 등급

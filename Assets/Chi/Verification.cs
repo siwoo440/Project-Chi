@@ -95,6 +95,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         ResetRun(); cleared=true; mode="play"; At(12).level=3; // 승급 후보
         Descend(); EquipGift(3); // 기존 무기
         Check(At(12).tier==2 && At(12).bonus==4 && At(12).level==3 && CountSlot(Queue)==0,"무기 승급 보존"); // 중복 지급 차단
+        ResetRun(); var charm=Imbue(Make(25,4,16)); // 전설 등급
+        Check(ModLine(charm).Contains("   ") && charm.mods!=0,"전설 옵션"); // 최소 두 개
+        charm.mods=255; Check(MaxHp==126 && Guard==3 && Buff(5)==1,"옵션 장착"); // 적용 시점
+        charm.slot=2; Check(MaxHp==120 && Guard==2,"옵션 해제"); // 해제 시점
         CheckMotion(); // 전투 거리와 복귀 검사
         CheckAutoRoll(); // 자동 뽑기 대기와 재개 검사
         Rng.InitState(211); // 재현 가능한 난수

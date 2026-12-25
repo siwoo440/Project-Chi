@@ -24,6 +24,6 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             info += "   저주 공속 -15%"; // 저주 표시
         }
         string stats = Weapon(it.type) ? "  공격 "+Rating(it)+" / "+gear[it.type].gap+"초" : ""; // 비교용 성능
-        return title+stats+"\n"+gear[it.type].effect+"\n"+info; // 도움말 조합
+        return title+stats+"\n"+gear[it.type].effect+"\n"+info+ModLine(it); // 도움말 조합
     }
 }

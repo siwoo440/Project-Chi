@@ -59,7 +59,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if(save.mine && (!seen.Contains(27) || !seen.Contains(28))) return false; // 광산 전용 무기
         foreach(var it in save.items) // 개별 항목
         {
-            if(it==null || !(it.rest>=0 && it.rest<=0.85f) || it.id<1 || it.id>save.serial || it.tier<0 || it.tier>4 || it.level<0 || it.level>5 || it.magic<0 || it.magic>7 || !(it.remaining>=0 && it.remaining<1000)) return false; // 상태 범위
+            if(it==null || !(it.rest>=0 && it.rest<=0.85f) || it.mods<0 || it.mods>255 || it.id<1 || it.id>save.serial || it.tier<0 || it.tier>4 || it.level<0 || it.level>5 || it.magic<0 || it.magic>7 || !(it.remaining>=0 && it.remaining<1000)) return false; // 상태 범위
             if(it.slot==Belt && (++held>10 || it.locked || !(it.pos>=0 && it.pos<100))) return false; // 적재 한도
             if(it.slot==12 && !Weapon(it.type) || it.slot>=13 && it.slot<=15 && (it.type<20 || it.type>=25) || it.slot>=16 && it.slot<=17 && it.type!=25 && it.type!=26) return false; // 착용 부위
         }

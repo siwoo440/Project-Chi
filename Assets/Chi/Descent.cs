@@ -13,9 +13,9 @@ public sealed partial class Chi : MonoBehaviour // 숲에서 광산으로
             var w=At(12); // 착용 중 장비
             if(w==null || w.tier>=4) return; // 대상 확인
             w.tier=Mathf.Max(2,w.tier+1); // 최소 희귀 등급
-            w.bonus+=4; // 기존 제작 수치 유지
+            w.bonus+=4; Imbue(w); // 기존 제작 수치 유지
         }
-        else Make(MineGift(pick),2,Queue); // 선택한 장비 한 개만 공급
+        else Imbue(Make(MineGift(pick),2,Queue)); // 선택한 장비 한 개만 공급
         choosingWeapon=false; // 일반 특성 화면으로 이동
     }
     void GiftView() // 광산 선택지
