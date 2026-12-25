@@ -5,7 +5,7 @@ public sealed partial class Chi : MonoBehaviour // 저장과 분리한 실습
 {
     int lesson; // 현재 실습 번호
     Item practice; // 지급된 연습 검
-    static readonly string[] guides={"","장비 뽑기를 눌러 보석 한 개를 사용하세요","레일의 검을 왼쪽 보관함 첫 칸으로 옮기세요","검 위에서 L을 눌러 잠그세요","다시 L을 눌러 잠금을 해제하세요","검을 대장간으로 끌어 놓으세요","가공이 끝나면 첫 칸으로 가져오세요","검을 무기 칸에 장착하세요","Q로 회전 베기를 사용하세요","W로 적을 얼리세요","E로 수호 방벽을 펼치세요"}; // 순서
+    static readonly string[] guides={"","장비 뽑기를 눌러 보석 한 개를 사용하세요","레일의 검을 왼쪽 보관함 첫 칸으로 옮기세요","검 위에서 L을 눌러 잠그세요","다시 L을 눌러 잠금을 해제하세요","검을 대장간으로 끌어 놓으세요","가공이 끝나면 첫 칸으로 가져오세요","검을 무기 칸에 장착하세요","Q로 회전 베기를 사용하세요","W로 방패 강타를 사용해 적을 멈추세요","E로 수호 방벽을 펼치세요"}; // 순서
     static readonly string[] focusKeys={"","roll","slot0","slot0","slot0","shop0","slot0","slot12","q","w","e"}; // 강조 목표
     void PracticeView() // 시각 안내
     {
@@ -15,7 +15,9 @@ public sealed partial class Chi : MonoBehaviour // 저장과 분리한 실습
         var area=page.Area(focusKeys[lesson]); // 실제 영역
         page.Shift("focusMark",area.x,area.yMax-4); // 아래쪽 강조
         page["focusMark"].rect.sizeDelta=new Vector2(area.width,4); // 폭
-        page.Label("guide",lesson+"/10   "+guides[lesson]); // 안내
+        page.Label("guide",guides[lesson]); // 한 가지 목표
+        page.Label("lessonStep",lesson+" / 10"); // 진행 상황 분리
+        page.Fill("lessonMeter",lesson/10f); // 안내
     }
     void PracticeTick(float dt) // 일반 웨이브와 폐기 타이머 정지
     {

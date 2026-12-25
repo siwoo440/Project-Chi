@@ -793,7 +793,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Press("title","title"); // 완료 후 메뉴 이동
         yield return Shot("continue"); // 이어하기 가능 메뉴
         Press("start","confirm"); // 저장 경고 버튼
-        yield return Shot("confirm"); // 확인 화면
+        yield return Shot("confirm"); // 기존 기록 확인
+        Check(page["savedName"].text.text.Contains("숲"),"교체할 저장 이름"); // 확인 화면
         Press("back","title"); // 저장 유지
         yield return Ready(); // 메뉴 준비
         Press("resume","play"); // 저장 복원

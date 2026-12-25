@@ -154,8 +154,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             page["wait"+i].text.color=cooldown[i]>0?new Color32(255,191,113,255):new Color32(123,218,186,255); // 상태 구분
         }
         ForgeEffects(); // 가공과 폐기 상태
-        page.Show("cast",glow>0); // 기술 연출 표시
-        page.Shift("cast",Clamp(center,475,859)-370,motion?glow*86:0); // 전투 영역 안에 표시
+        page.Show("cast",glow>0 && hand==null); // 기술 연출 표시
+        page.Shift("cast",0,motion?glow*7:0); // 전투 영역 안에 표시
         if(glow>0) // 짧은 기술 표식
         {
             var sign=page["sigil"].image; // 별도 시전 아이콘

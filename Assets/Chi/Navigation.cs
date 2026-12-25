@@ -249,6 +249,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             page["resume"].button.interactable = canResume; // 사용 가능 상태
             page.Label("resumeText",canResume ? "이어하기\n<size=15>"+saved+"</size>" : "이어하기   ·   저장 없음"); // 버튼 안내
         }
+        else if(mode=="confirm") // 덮어쓰는 기록 명시
+        {
+            page.Label("savedName",ResumeLabel()??"불러올 수 없는 저장 기록"); // 삭제 대상
+        }
         else if (mode=="options") // 설정 화면
         {
             page.Show("practice",back=="title"); // 진행 중 도전 보호
