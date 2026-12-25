@@ -37,7 +37,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Pop(370+HeroStep,"-"+(before-hp),2); // 방어와 방벽 반영
         if (hp == 0) // 패배 확인
         {
-            mode = "dead"; // 진행 중단
+            Defeat(); // 진행 중단
         }
     }
 }

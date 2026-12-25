@@ -49,6 +49,17 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     void Verify() // 통합 검증
     {
         ResetRun(); // 특성 조합 검증
+        SaveRun(); // 기존 이어하기 생성
+        mode="play"; // 마지막 프레임 재현
+        Spawn(7,1.15f); king=mobs[0]; wave=3; phaseTwo=true; // 보스 강타 설정
+        king.hp=hp=1; target=king; pending=5; // 양쪽 체력 1
+        windup=slam=0.005f; summon=roar=4; Rng.InitState(291); // 같은 프레임의 강타와 반격
+        int beforeTie=tokens; // 보상 확인
+        Step(1f/60); // 한 프레임 판정
+        Victory(); // 지연된 승리 호출도 검사
+        Check(mode=="dead" && !cleared && hp==0 && tokens==beforeTie && !PlayerPrefs.HasKey(SaveKey),"동시 사망 우선 처리"); // 중복 지급 및 무효 저장 방지
+        Debug.Log("CHI_DAY71_TIE_OK"); // 판정 기록
+        mode="play"; ResetRun(); // 뒤 시험 분리
         traits=255; // 여덟 효과 동시 적용
         Check(Power==18 && MaxHp==102 && Approximately(Speed,0.8f) && Approximately(Success(4),0.45f),"특성 수치"); // 능력치
         BeginJob(Make(2,0,0),0); // 주 모루

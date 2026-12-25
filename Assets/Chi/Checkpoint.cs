@@ -22,6 +22,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void SaveRun() // 지역 완료 시 저장
     {
+        if(hp<=0) return; // 사망 상태는 저장하지 않음
         var save = new Snapshot(); // 저장 대상 생성
         save.report=report; // 누적 저장
         save.mine=underground; // 지역 저장
@@ -46,6 +47,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     bool GoodSave(Snapshot save) // 복원 전 검사
     {
+        if(save==null || save.items==null || save.pool==null || save.hp<=0) return false; // 사망 저장 거부
         if(save.jobIndex<0 || save.jobIndex>6 || save.traits<0 || save.traits>255 || save.gold<0 || save.gems<0 || save.iron<0 || save.dust<0 || save.stones<0 || save.lost<0) return false; // 범위 검사
         if(float.IsNaN(save.clock) || float.IsInfinity(save.clock) || save.clock<0 || !(save.feed>=0 && save.feed<1000) || !(save.travel>=0 && save.travel<1000000)) return false; // 시간 검사
         int selectedCount=0; // 보유 특성 수

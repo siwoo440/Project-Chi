@@ -198,6 +198,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if (!cleared) // 전투 진행 여부
         {
             Waves(dt); // 웨이브 판정
+            if(hp<=0){Defeat();return;} // 강타와 낙석의 치명타는 같은 프레임의 공격보다 먼저 확정
             if(choosing) // 새 선택 직후 후속 공격 차단
             {
                 return; // 특성 선택 대기

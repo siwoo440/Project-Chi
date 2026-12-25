@@ -35,7 +35,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         poison = left; // 남은 시간 저장
         if (hp<=0) // 독으로 쓰러진 경우
         {
-            mode = "dead"; // 패배
+            Defeat(); // 패배
         }
     }
 }
