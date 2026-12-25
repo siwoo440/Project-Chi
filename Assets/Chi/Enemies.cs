@@ -10,6 +10,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     class Mob // 적 한 마리 정보
     {
         public float venom; // 독 단검 남은 시간
+        public bool first=true,cracked; // 첫 동작과 갑옷 파괴
         public bool elite; // 정예 구분
         public int kind,hp,limit,power,armor; // 종류와 전투 수치
         public float x,speed,delay,stun,slow,burn,chill,weak,flash; // 거리와 효과 시간
@@ -39,6 +40,19 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         m.x = x; // 시작 거리
         mobs.Add(m); // 목록 등록
     }
+    static readonly string[] tactics={"돌진","도약","분쇄","기습","갑옷","돌진","도약","강타"}; // 광산 적 대응
+    float Pace(Mob m) // 종별 접근 주기
+    {
+        if(!underground) return m.kind==4 && m.x<3?3:1; // 숲늑대
+        return m.kind switch // 광산
+        {
+            0 or 5=>m.x<3?1.35f:1, // 오크 돌진
+            1 or 6=>m.x>3 && m.x<5?1.65f:1, // 도약
+            3=>m.x>5?0.92f:1.3f, // 미믹 기습
+            _=>1 // 일반 접근
+        };
+    }
+    float WarningTime(Mob m)=>underground && m.kind==2?1.25f:0.6f; // 트롤 공격 대비
     void Advance(float dt) // 적 접근
     {
         foreach (var m in mobs) // 화면 속 적 순회
@@ -71,27 +85,32 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 continue; // 행동 생략
             }
             float elapsed = dt*(m.slow>0 ? 0.7f : m.chill>0 ? 0.8f : 1); // 둔화 반영
+            if(underground && m.kind==4 && !m.cracked && m.hp*2<=m.limit) // 갑옷 붕괴
+            {
+                m.cracked=true; m.armor=Max(0,m.armor-4); Pop(m.X,"방어 -4",1); // 한 번만
+            }
             if (m.x>m.reach) // 접근 단계
             {
-                m.delay = m.kind==7 ? 1.4f : 0.65f; // 공격 전조 시간
+                m.delay = m.kind==7 ? 1.4f : underground && m.kind==2 ? 1.3f : underground && m.kind==3 && m.first?0.5f:0.65f; // 공격 전조 시간
             }
             m.delay -= elapsed; // 다음 공격까지 대기
             if (m.x <= m.reach && m.delay <= 0) // 타격 거리와 시간 확인
             {
                 m.retreat = ReturnTime; // 타격 지점에서 복귀 시작
                 int beforeHit = hp; // 회피 확인용 체력
-                Hurt(m.power); // 주인공 피해 적용
-                if (hp<beforeHit && m.kind==6) // 숲 거미 공격 적중
+                int force=underground && m.kind==2 && m.first?3:0; // 트롤 예고 후 강타
+                Hurt(m.power+force); m.first=false; // 주인공 피해 적용
+                if (hp<beforeHit && !underground && m.kind==6) // 숲 거미 공격 적중
                 {
                     poison = 5; // 중독 적용
                 }
-                if (hp<beforeHit && m.kind==5) // 광부 덫 적중
+                if (hp<beforeHit && !underground && m.kind==5) // 광부 덫 적중
                 {
                     trap = 3; // 공격 속도 감소
                 }
                 m.delay = species[m.kind].period; // 다음 공격 준비
             }
-            m.x = Max(m.reach,m.x-m.speed*elapsed*(!underground && m.kind==4 && m.x<3 ? 3 : 1)); // 공격 거리에서 정지
+            m.x = Max(m.reach,m.x-m.speed*elapsed*Pace(m)); // 공격 거리에서 정지
         }
     }
 }

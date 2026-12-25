@@ -95,7 +95,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             bool boss = m.kind==7; // 왕 구분
             float bob = (m.x>m.reach ? Abs(Sin(clock*9+m.x))*5 : 0)+(underground ? 0 : m.kind==3 ? 30+Sin(clock*6)*12 : m.kind==4 && m.x>1.2f && m.x<3 ? 26 : 0); // 공중 이동
             page.Shift("enemy"+i,Round(m.X-370),-Round(bob)); // 계속 접근
-            page.Show("warning"+i,m.delay<=0.6f && m.x<=m.reach); // 적 공격 예고
+            page.Show("warning"+i,m.delay<=WarningTime(m) && m.x<=m.reach && m.stun<=0); // 기절 중 제외
+            page.Label("warning"+i,underground && m.kind==2?"분쇄!":"!"); // 적 공격 예고
             page.Show("strip"+i,!boss); // 일반 적 체력
             page.Fill("blood"+i,m.hp/(float)m.limit); // 남은 체력
             var art = page["mob"+i].image; // 저장된 그림 요소

@@ -110,6 +110,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Check(shield>=3 && roar==15 && cooldown[0]>0 && king.hp<king.limit,"직업 기술과 포효 차단"); // 공통 동작
             Check(id switch {0=>king.weak>0,1=>hp==47,2=>Evade>0.25f,3=>king.chill>0,4=>hp==44,_=>king.venom>0 && riposte},"고유 효과"); // 직업 효과
         }
+        ResetRun(); mode="play"; cleared=true; Descend(); EquipGift(0); // 광산
+        Spawn(4,4); var bone=mobs[0]; int originalArmor=bone.armor; bone.hp=bone.limit/2; // 절반
+        Advance(0.1f); Advance(0.1f); // 두 차례 판정
+        Check(bone.cracked && bone.armor==Max(0,originalArmor-4),"갑옷 일회 파괴"); // 이중 파괴 방지
+        Spawn(2,3); Advance(0.01f); Check(mobs[1].delay>1,"트롤 예고"); // 전조 시간
         CheckMotion(); // 전투 거리와 복귀 검사
         CheckAutoRoll(); // 자동 뽑기 대기와 재개 검사
         Rng.InitState(211); // 재현 가능한 난수

@@ -21,7 +21,7 @@ public sealed partial class Chi : MonoBehaviour // 무기 상성
         page.Show("match",show); // 상태 반영
         if(!show) return; // 빈 화면 생략
         bool good=Matches(weapon,foe.kind); // 현재 무기
-        page.Label("matchText",(foe.elite?"정예  ":"")+species[foe.kind].name+"   ·   약점  "+Weakness(foe.kind)+(good?"   +20%":"")); // 추천
+        page.Label("matchText",(foe.elite?"정예  ":"")+species[foe.kind].name+(underground?"  ["+(foe.cracked?"파괴":tactics[foe.kind])+"]":"")+"   ·   약점  "+Weakness(foe.kind)+(good?"   +20%":"")); // 추천
         page["matchText"].text.color=good?new Color32(117,255,184,255):new Color32(255,222,149,255); // 강조
     }
 }
