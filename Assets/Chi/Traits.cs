@@ -34,7 +34,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
     }
     void Choose(int i) // 선택 확정
     {
-        if(!choosing || i<0 || i>=3) // 중복 클릭 방지
+        if(choosingWeapon || !choosing || i<0 || i>=3) // 중복 클릭 방지
         {
             return; // 무효 입력
         }
@@ -47,7 +47,8 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
     }
     void TraitView() // 특성 카드와 보유 내역
     {
-        page.Show("choice",choosing); // 화면 차단
+        GiftView(); // 광산 진입 시 먼저 장비 선택
+        page.Show("choice",choosing && !choosingWeapon); // 화면 차단
         if(choosing) // 선택 시에만 갱신
         {
             page.Label("chooseTitle",(underground?"광산":"숲")+"의 축복   ·   "+(wave+1)+" / 3"); // 차수

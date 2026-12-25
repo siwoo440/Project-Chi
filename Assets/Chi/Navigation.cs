@@ -76,6 +76,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             }
             return; // 하위 요소 무시
         }
+        if(choosingWeapon) // 광산 무기 선택
+        {
+            if(command.StartsWith("gift") && int.TryParse(command.Substring(4),out int pick)) EquipGift(pick); // 실제 선택
+            return; // 배경 입력 차단
+        }
         if(choosing) // 선택 화면 입력 제한
         {
             if(command.StartsWith("pick") && int.TryParse(command.Substring(4),out int idx)) // 카드 버튼

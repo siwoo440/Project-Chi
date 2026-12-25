@@ -13,6 +13,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         int originalTraits=traits; // 누적 특성
         var weaponRef=At(12); // 이전 장비
         Press("descend","play"); // 광산 입장
+        yield return Shot("gifts"); // 광산의 보상
+        int countBefore=items.Count; // 추가 지급 방지
+        Press("gift0","play"); EquipGift(1); // 중복 요청
+        Check(!choosingWeapon && items.Count==countBefore+1,"광산 보상 한 번"); // 지급 확인
         yield return Shot("descent"); // 네 번째 특성
         Check(page.mine && choosing && pool.Contains(27) && pool.Contains(28) && At(12)==weaponRef && traits==originalTraits,"광산 입장 보존"); // 상태 확인
         bool bossSeen=false,fallSeen=false; // 장면 기록

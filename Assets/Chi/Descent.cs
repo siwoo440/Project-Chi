@@ -2,6 +2,39 @@ using UnityEngine; // 지역 전환과 표시
 
 public sealed partial class Chi : MonoBehaviour // 숲에서 광산으로
 {
+    bool choosingWeapon; // 광산 첫 보상 선택
+    static readonly int[] heirlooms={7,10,15,18,11,9}; // 각 직업 전용 세 번째 후보
+    int MineGift(int index)=>index==0?27:index==1?28:heirlooms[Mathf.Max(0,role)]; // 후보 번호
+    void EquipGift(int pick) // 하나만 선택
+    {
+        if(!choosingWeapon || pick<0 || pick>3) return; // 중복 및 잘못된 입력 거부
+        if(pick==3) // 기존 무기 승급
+        {
+            var w=At(12); // 착용 중 장비
+            if(w==null || w.tier>=4) return; // 대상 확인
+            w.tier=Mathf.Max(2,w.tier+1); // 최소 희귀 등급
+            w.bonus+=4; // 기존 제작 수치 유지
+        }
+        else Make(MineGift(pick),2,Queue); // 선택한 장비 한 개만 공급
+        choosingWeapon=false; // 일반 특성 화면으로 이동
+    }
+    void GiftView() // 광산 선택지
+    {
+        if(!page.mine) return; // 광산 전용
+        page.Show("gifts",choosingWeapon); // 선택 상태
+        if(!choosingWeapon) return; // 갱신 종료
+        for(int i=0;i<3;i++) // 세 장비의 정보
+        {
+            int id=MineGift(i); // 종류
+            page["present"+i].image.texture=page.equipment[id]; // 원본 그림
+            page.Label("giftName"+i,gear[id].name); // 이름
+            page.Label("giftNote"+i,gear[id].effect); // 고유 효과
+            page.Label("giftPower"+i,$"공격 {Rating(new Item{type=id,tier=2})}    /    {gear[id].gap:0.##}초"); // 실제 수치
+        }
+        var w=At(12); // 승급 조건
+        page["gift3"].button.interactable=w!=null && w.tier<4; // 최대 등급은 제외
+        page.Label("gift3Text",w==null?"착용 무기 없음":w.tier==4?"최고 등급":"기존 "+gear[w.type].name+" 승급    ·    최소 희귀, 등급 +1 및 가공 +4"); // 대안
+    }
     float collapse; // 낙석까지 남은 시간
     void Descend() // 보상과 장비를 보존하는 전환
     {
@@ -11,7 +44,7 @@ public sealed partial class Chi : MonoBehaviour // 숲에서 광산으로
         LoadRegion(2); // 몬스터와 편성
         pool.Add(27); // 망치
         pool.Add(28); // 창
-        Make(27,2,Queue); // 지역 장비 한 개
+        choosingWeapon=true; // 지역 장비 한 개
         hp=MaxHp; // 입장 시 회복
         wave=kills=sent=0; // 지역별 진행
         spawnTime=travel=nextHit=invincible=0; // 이동 정리

@@ -92,6 +92,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         ResetRun(); BeginRole(5); Spawn(1,1); // 도적 반격 조건
         target=mobs[0]; fired=0; pending=5; riposte=true; Impact(); // 단검 타격
         Check(!riposte && target.hp==16 && Approximately(Evade,0.20f),"도적 반격 소비"); // 첫 공격만 14 피해
+        ResetRun(); cleared=true; mode="play"; At(12).level=3; // 승급 후보
+        Descend(); EquipGift(3); // 기존 무기
+        Check(At(12).tier==2 && At(12).bonus==4 && At(12).level==3 && CountSlot(Queue)==0,"무기 승급 보존"); // 중복 지급 차단
         CheckMotion(); // 전투 거리와 복귀 검사
         CheckAutoRoll(); // 자동 뽑기 대기와 재개 검사
         Rng.InitState(211); // 재현 가능한 난수
