@@ -782,6 +782,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Walkthrough(false,unarmedBoss:true); // 기본 철검 자동 전투
         Check(mode=="dead","맨손 보스전 패배 확인"); // 종료 상태 확인
         yield return Shot("dead"); // 패배 화면
+        Press("moreRecord","dead"); // 사망 원인
+        yield return Shot("failure"); // 상세
+        Check(page["ending"].text.text.Contains("마지막 피해") && !string.IsNullOrEmpty(report.finalBlow),"패배 원인"); // 실제 기록
+        Press("summary","dead"); yield return Ready(); // 요약 복귀
         Press("restart","play"); // 재도전
         yield return Ready(); // 전투 준비
         Walkthrough(true); // 강화 장비 자동 전투
@@ -814,6 +818,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Walkthrough(false,true); // 실수급군
         yield return Shot("report"); // 도전 결과
         Check(page["val1"].text.text==(report.rolls*3).ToString() && page["val6"].text.text=="1 / 1" && report.attempts==1,"실제 도전 통계"); // 화면과 기록 대조
+        Press("moreRecord",mode); // 자연 진행 상세
+        yield return Shot("analysis"); // 장비와 비교 기록
+        Check(page["best"].text.text.Contains("철검") && page["piece0"].image.texture==page.equipment[weapon],"주 무기 기록과 실제 장착"); // 원화 일치
         Debug.Log("CHI_SAMPLE "+report.Summary(lost).Replace("\n"," ")); // 요약
         Debug.Log("CHI_UI_OK"); // 화면 검증 완료
         Application.Quit(0); // 촬영 종료

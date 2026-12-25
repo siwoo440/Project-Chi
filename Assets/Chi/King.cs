@@ -52,7 +52,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             if (slam<=0) // 강타 발동
             {
                 tremor=clock+0.24f; // 강타 순간 배경 진동
-                Hurt(24); // 범위 피해
+                Hurt(24,species[7].name+" 강타"); // 범위 피해
                 slam = 9; // 다음 강타
             }
         }

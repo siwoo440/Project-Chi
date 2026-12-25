@@ -32,6 +32,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             return; // 중복 클릭 방지
         }
+        if(mode=="win" || mode=="dead") // 결과 표시 중
+        {
+            if(command=="moreRecord"){detailsOpen=true; return;} // 세부 기록
+            if(detailsOpen){if(command=="summary") detailsOpen=false; return;} // 요약 버튼
+        }
         if(StoreAction(command)) return; // 상점 거래 입력
         if(command=="descend") // 숲 완료 후
         {

@@ -16,7 +16,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         return Max(1,FloorToInt(power)-FloorToInt(Max(0,armor)*0.6f)); // 최소 피해 보장
     }
-    void Hurt(int amount) // 주인공 피격
+    void Hurt(int amount,string source="공격") // 주인공 피격
     {
         if (invincible > 0 || hp<=0) // 무적과 사망 검사
         {
@@ -34,7 +34,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         int before=hp; // 실제 감소량 측정
         invincible = 0.35f; // 피격 직후 보호
         hp = Max(0,hp-Max(1,FloorToInt(Damage(amount,Guard)*(shield>0 ? WardRatio : 1)))); // 피해만큼 체력 감소
-        report.taken+=before-hp; // 실제 피격 피해
+        report.taken+=before-hp; RecordInjury(before-hp,source); // 실제 피격 피해
         Pop(370+HeroStep,"-"+(before-hp),2); // 방어와 방벽 반영
         if (hp == 0) // 패배 확인
         {

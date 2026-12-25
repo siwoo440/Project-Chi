@@ -9,6 +9,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 {
     void Defeat() // 체력이 소진되면 즉시 진행 저장을 무효화
     {
+        if(mode=="dead") return; // 같은 틱 중복 패배 제외
+        RecordGoals(); ArchiveRun(); // 패배 비교 기록
         mode="dead"; // 패배 화면
         if(!PlayerPrefs.HasKey(SaveKey)) return; // 지울 기록이 없는 경우
         PlayerPrefs.DeleteKey(SaveKey); // 영구 재화는 보존
@@ -33,6 +35,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Imbue(Make(Pick(),Max(2,Tier()),Queue)); // 희귀 이상 장비
         tokens++; // 해금 재료
         SaveMeta(); // 영구 성장 기록
+        ArchiveRun(); // 직전 지역 기록
         SaveRun(); // 지역 완료 기록
         mode = "win"; // 지역 완료 화면
     }

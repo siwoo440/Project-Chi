@@ -37,6 +37,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 int before=m.hp; // 광역 타격 전 상태
                 m.hp -= EffectiveHit(Max(1,pending+FloorToInt(target.armor*0.6f)-FloorToInt(m.armor*0.6f)),fired,m.kind); // 대상별 방어 보정
                 m.flash = 0.16f; // 피격 표시
+                RecordStrike(before,m.hp); // 추가 대상 기여
                 Pop(m.X,(before-m.hp).ToString(),critical?1:0); // 보조 대상 수치
                 count--; // 남은 인원
             }
@@ -83,6 +84,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             }
             break; // 판정 종료
         }
+        RecordStrike(initial,target.hp); // 주 대상 기여
         Pop(target.X,(initial-target.hp).ToString(),critical?1:0); // 주 대상 최종 피해
     }
 }

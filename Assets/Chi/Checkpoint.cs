@@ -108,6 +108,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             pool.Clear(); // 해금 갱신 보류
             pool.AddRange(save.pool); // 이전 목록 복원
             report=save.report??new RunReport(); // 이전 저장 호환
+            if(report.strikes?.Length!=29) report.strikes=new int[29]; // 기존 기록 호환
+            if(report.injuries?.Length!=24 || report.sources?.Length!=24){report.injuries=new int[24]; report.sources=new string[24];} // 손상된 세부 항목만 초기화
             role=Clamp(save.jobIndex-1,-1,5); // 도전 직업 복원
             traits=save.traits&255; // 기존 저장은 0으로 복원
             hp = save.hp; // 체력 복원

@@ -28,7 +28,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         int tick=Min(hp,2*(CeilToInt(poison)-CeilToInt(left))); // 실제 중독 피해
         if(tick>0) // 틱마다 표시
         {
-            report.taken+=tick; // 중독 합산
+            report.taken+=tick; RecordInjury(tick,"거미 독"); // 중독 합산
             Pop(370,"-"+tick,2); // 숫자
             hp-=tick; // 체력 감소
         } // 초당 중독 피해

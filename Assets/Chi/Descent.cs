@@ -60,7 +60,7 @@ public sealed partial class Chi : MonoBehaviour // 숲에서 광산으로
     {
         collapse-=dt; // 예고 시간
         if(collapse>0) return; // 대기
-        Hurt(shield>0?8:25); // 방벽 대응
+        Hurt(shield>0?8:25,"광산 낙석"); // 방벽 대응
         if(shield<=0) trap=3; // 방벽이 없으면 추가 지연
         collapse=phaseTwo?9:13; // 후반 가속
         tremor=clock+0.24f; // 충격

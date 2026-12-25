@@ -99,7 +99,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 m.retreat = ReturnTime; // 타격 지점에서 복귀 시작
                 int beforeHit = hp; // 회피 확인용 체력
                 int force=underground && m.kind==2 && m.first?3:0; // 트롤 예고 후 강타
-                Hurt(m.power+force); m.first=false; // 주인공 피해 적용
+                Hurt(m.power+force,species[m.kind].name); m.first=false; // 주인공 피해 적용
                 if (hp<beforeHit && !underground && m.kind==6) // 숲 거미 공격 적중
                 {
                     poison = 5; // 중독 적용

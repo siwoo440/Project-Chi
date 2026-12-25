@@ -20,6 +20,7 @@ public sealed partial class Chi : MonoBehaviour // 영구 도전 기록
             if(it.level==5) achieved|=2; // 최고 강화
             if(it.tier==4) achieved|=16; // 전설
         }
+        report.earned|=achieved&~before; // 이번 도전의 새 달성
         if(achieved!=before) SaveMeta(); // 새 조건 기록
     }
     void Claim(int index) // 한 번만 지급
