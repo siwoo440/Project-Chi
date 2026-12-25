@@ -103,6 +103,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         for(int i=0;i<6;i++) Enchant(rod); // 중복 없는 여섯 효과
         Check(rod.magic==63 && Guard==0 && MagicScale>1.3f,"마법 여섯 효과"); // 양면 효과와 취약
         gold=0; Check(Approximately(MagicScale,1.2f),"탐욕 비용"); // 골드가 없으면 혈약만 사용
+        for(int id=0;id<6;id++) // 직업별 기술 조합
+        {
+            ResetRun(); mode="play"; BeginRole(id); Spawn(7,2); king=mobs[0]; roar=1; hp=40; // 보스와 대치
+            Cast(0); Cast(1); Cast(2); // 세 기술
+            Check(shield>=3 && roar==15 && cooldown[0]>0 && king.hp<king.limit,"직업 기술과 포효 차단"); // 공통 동작
+            Check(id switch {0=>king.weak>0,1=>hp==47,2=>Evade>0.25f,3=>king.chill>0,4=>hp==44,_=>king.venom>0 && riposte},"고유 효과"); // 직업 효과
+        }
         CheckMotion(); // 전투 거리와 복귀 검사
         CheckAutoRoll(); // 자동 뽑기 대기와 재개 검사
         Rng.InitState(211); // 재현 가능한 난수

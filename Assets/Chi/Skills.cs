@@ -30,15 +30,16 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         recast[i] = cooldown[i] = (8+4*i)*(Has(7)?0.85f:1)*(SetActive(3)?0.8f:1); // 기술별 재사용 시간
         if (i == 2) // 방어 기술 확인
         {
-            shield = 3; // 보호 시간 설정
+            Ward(); // 보호 시간 설정
             center = 370; // 주인공 위치
             return; // 공격 제외
         }
         foreach (var m in mobs) // 범위 내 적 순회
         {
-            if (Abs(m.x-focus.x) <= (i==0 ? 2.5f : 3f)) // 광역 범위 확인
+            if (Abs(m.x-focus.x) <= (i==0 ? role==2?4:2.5f : 3f)) // 광역 범위 확인
             {
                 int dealt=Damage(Power*SpellScale*(i==0 ? 2 : 0.8f),m.armor); // 스킬 실피해
+                dealt=Special(m,i,dealt); // 직업 효과 추가
                 Pop(m.X,dealt.ToString(),0); // 개별 적 표시
                 m.hp-=dealt; // 광역 공격 적용
                 if (i==1) // 제어 기술 확인
@@ -50,7 +51,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                             roar=15; // 이번 주기 무효
                             Tell("포효 차단 성공"); // 성공 안내
                         }
-                        m.slow = 2; // 보스 둔화
+                        m.slow = Max(2,m.slow); // 보스 둔화
                     }
                     else // 일반 적 판정
                     {

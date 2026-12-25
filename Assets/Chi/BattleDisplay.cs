@@ -148,7 +148,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Icon("product"+i,job!=null && job.remaining<=0 ? job : null); // 완료 장비
             page.Fill("recast"+i,1-cooldown[i]/Max(0.01f,recast[i])); // 시전 시점의 대기 시간
             page["skill"+i].image.color = cooldown[i]>0 ? Color.gray : Color.white; // 그림만 어둡게 표시
-            string label = i==0 ? "Q  회전 베기" : i==1 ? "W  빙결 사슬" : "E  수호 방벽"; // 스킬 구분
+            string label = "QWE"[i]+"  "+ArtName(i); // 스킬 구분
             page.Label("qwe"[i]+"Text",label); // 기술명 고정
             page.Label("wait"+i,cooldown[i]>0 ? cooldown[i].ToString("0.0")+"초" : "준비"); // 대기 시간 전용 줄
             page["wait"+i].text.color=cooldown[i]>0?new Color32(255,191,113,255):new Color32(123,218,186,255); // 상태 구분
@@ -156,7 +156,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         ForgeEffects(); // 가공과 폐기 상태
         page.Show("cast",glow>0); // 기술 연출 표시
         page.Shift("cast",center-370,glow*100); // 기술 대상 위치
-        page.Label("effect",lastSkill==0 ? "회전 베기!" : lastSkill==1 ? "빙결 사슬!" : "수호 방벽!"); // 발동 기술
+        page.Label("effect",ArtName(lastSkill)+"!"); // 발동 기술
         page.Shift("treads",-Round(treadOffset)); // 왼쪽으로 흐르는 금속 상판
         var turn = Quaternion.Euler(0,0,rollerAngle); // 상판과 맞물리는 회전
         for (int i=0;i<11;i++) // 하단 롤러

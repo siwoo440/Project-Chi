@@ -9,6 +9,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 {
     class Mob // 적 한 마리 정보
     {
+        public float venom; // 독 단검 남은 시간
         public bool elite; // 정예 구분
         public int kind,hp,limit,power,armor; // 종류와 전투 수치
         public float x,speed,delay,stun,slow,burn,chill,weak,flash; // 거리와 효과 시간
@@ -54,6 +55,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                     Pop(m.X,tick.ToString(),0); // 화상 표시
                     m.hp-=tick; // 지속 피해 적용
                 } // 매초 화상 피해
+            }
+            if(m.venom>0) // 중독은 화상과 별개
+            {
+                int seconds=CeilToInt(m.venom); m.venom=Max(0,m.venom-dt); // 경과
+                int tick=(seconds-CeilToInt(m.venom))*2; // 초당 2
+                if(tick>0){m.hp-=tick; Pop(m.X,tick.ToString(),0);} // 피해
             }
             m.weak -= dt; // 방어 약화 시간
             m.flash -= dt; // 피격 색상 시간
