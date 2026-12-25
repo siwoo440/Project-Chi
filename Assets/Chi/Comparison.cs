@@ -82,7 +82,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
                 old.slot=Queue; // 장착 범위 밖으로 분리
             }
             it.slot=dest; // 새 효과 적용
-            string swap=old==null?"빈칸에 장착":"교체  "+gear[old.type].name+"  ·  "+gear[old.type].effect; // 사라지는 효과
+            string swap="<color=#FFD78E>"+(old==null?"빈칸에 장착":"교체   /   "+gear[old.type].name)+"</color>"; // 사라지는 효과
             string changes=""; // 세트 변동
             int after=ActiveMask(); // 교체한 세트
             for(int i=0;i<5;i++) // 종류별 비교

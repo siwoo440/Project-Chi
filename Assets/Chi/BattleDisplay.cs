@@ -60,6 +60,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         ShowNumbers(); // 전투 숫자 반영
         page.Fill("life",hp/(float)MaxHp); // 남은 체력
         page.Label("hp",hp+" / "+MaxHp+(shield>0 ? "   방벽" : "")); // 체력 표시
+        int portrait=Max(0,role); // 실습은 기사
+        page["portrait"].image.uvRect=new Rect(portrait%3/3f,portrait<3?0.5f:0,1f/3,0.5f); // 직업 표시
         page.Label("avoid",(role<0?region.title:roles[role])+"   ·   회피 "+RoundToInt(Evade*100)+"%"); // 회피율
         page.Label("stats","공 "+Power+"   방 "+Guard); // 착용 능력치
         page.Label("gold",gold.ToString("N0")+" G"); // 소지 골드
@@ -137,13 +139,19 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             page["rim"+i].image.color=Color.Lerp(page["rim"+i].image.color,Color.white,pulse*0.8f); // 등급 테두리
             var job = At(18+i); // 가공품 상태
             page["shop"+i].image.color = i==selected ? new Color32(255,204,95,255) : new Color32(136,95,73,255); // 시설 선택 표시
-            page.Label("price"+i,i==0 ? "8 G   ·   철 "+iron : i==1 ? "12 G   ·   가루 "+dust : "15 G   ·   강화석 "+stones); // 비용과 재료
+            int supply=i==0?iron:i==1?dust:stones; // 보유량
+            int fee=i==0?8:i==1?12:15; // 시설 비용
+            page.Label("price"+i,(gold<fee?"<color=#FF947A>":"<color=#FFDC89>")+fee+" G</color>   "+(i==0?"철":i==1?"가루":"강화석")+" 1"); // 필요량
+            page.Label("owned"+i,"보유 "+supply); // 재고
+            page["owned"+i].text.color=supply<1?new Color32(255,140,117,255):new Color32(136,230,214,255); // 부족 표시
             page.Label("job"+i,job==null ? "장비 넣기" : job.remaining>0 ? job.remaining.ToString("0.0")+"초" : "완료 · 끌어서 회수"); // 남은 시간
             Icon("product"+i,job!=null && job.remaining<=0 ? job : null); // 완료 장비
             page.Fill("recast"+i,1-cooldown[i]/Max(0.01f,recast[i])); // 시전 시점의 대기 시간
             page["skill"+i].image.color = cooldown[i]>0 ? Color.gray : Color.white; // 그림만 어둡게 표시
             string label = i==0 ? "Q  회전 베기" : i==1 ? "W  빙결 사슬" : "E  수호 방벽"; // 스킬 구분
-            page.Label("qwe"[i]+"Text",cooldown[i]>0 ? label[0]+"   "+cooldown[i].ToString("0.0")+"초" : label); // 남은 시간 표시
+            page.Label("qwe"[i]+"Text",label); // 기술명 고정
+            page.Label("wait"+i,cooldown[i]>0 ? cooldown[i].ToString("0.0")+"초" : "준비"); // 대기 시간 전용 줄
+            page["wait"+i].text.color=cooldown[i]>0?new Color32(255,191,113,255):new Color32(123,218,186,255); // 상태 구분
         }
         ForgeEffects(); // 가공과 폐기 상태
         page.Show("cast",glow>0); // 기술 연출 표시
@@ -181,10 +189,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             bool upgrade=hand!=null && Station(2).Contains(pointer); // 강화 투입 직전
             page.Label("description",recycling && item.locked?"잠금 해제 필요  ·  L":recycling?"분해 시 소모  ·  "+gear[item.type].name+"\n획득  "+YieldText(item)+"\n우클릭으로 취소":upgrade?PreviewUpgrade(item):(king==null?Description(item)+"\n":"")+CompareGear(item)); // 실제 장비 능력
             if(pair!=null && king==null) page.Label("description",Description(item)+"\n<color=#FFDA73>F  합성  ·  "+(pair.slot+1)+"번 칸 소모  →  "+Grades[item.tier+1]+"</color>\n"+CompareGear(item)); // 소모 전 안내
-            page.Shift("tip",king!=null || hand!=null || capture ? 362 : Clamp(pointer.x+22,10,742),king!=null ? 148 : hand!=null ? 61 : capture ? 160 : Max(12,pointer.y-200)); // 경고 아래
-            float height=king!=null && !upgrade?84:192; // 보스전은 세 줄로 제한
+            int lines=page["description"].text.text.Split('\n').Length; // 옵션별 가변 높이
+            float height=Clamp(30+lines*24,104,310); // 접힌 비교와 상세 구분
+            page.Shift("tip",king!=null || hand!=null || capture ? 355 : Clamp(pointer.x+22,12,692),king!=null ? 148 : hand!=null ? 62 : capture ? 120 : Clamp(pointer.y-height-12,12,700-height)); // 화면 밖으로 벗어나지 않게 처리
             page["tip"].rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height); // 외곽
-            page["description"].rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height-12); // 화면 범위 안에 배치
+            page["description"].rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height-18); // 화면 범위 안에 배치
         }
         page.Show("hand",hand!=null); // 드래그 그림
         if (hand!=null) // 잡은 장비 유무

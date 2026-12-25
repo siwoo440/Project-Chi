@@ -612,11 +612,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Spawn(1,4.1f); // 칼잡이 적
         Spawn(0,6.6f); // 슬라임 적
         Spawn(3,8.8f); // 박쥐 적
-        yield return Shot("battle"); // 전투
+        yield return Shot("battle"); // 가공 재료 검사
+        Check(page["price0"].text.text.Contains("철 1") && page["owned0"].text.text.Contains(iron.ToString()),"필요량과 보유량 구분"); // 전투
         Check(page.music.clip==woods && page.music.volume<=0.46f && page.music.isPlaying,"숲 음악"); // 숲 음악 연결 // 전투 장면
         Press("w","play"); // 제어 기술 시연
         Check(cooldown[1]>0,"W 버튼"); // 재사용 대기 확인
-        yield return Shot("skill"); // 스킬 촬영
+        yield return Shot("skill"); // 대기 정보 확인
+        Check(page["wText"].text.text.Length>3 && page["wait1"].text.text.Contains("초"),"기술명과 대기 시간 분리"); // 스킬 촬영
         Check(page["recast1"].rect.rect.width<1 && page["inlay0"].image.texture!=null && page["shade13"].rect.gameObject.activeSelf,"스킬과 장비 그림"); // 발동과 재사용 대기
         glow = 0; // 시연 종료
         hand = At(Belt); // 레일 장비 선택
