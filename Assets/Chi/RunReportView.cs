@@ -6,6 +6,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
     [System.Serializable] // 저장 가능한 한 판 기록
     class RunReport // 장비 손실과 전투 실적
     {
+        public int potions; // 웨이브별 회복 구매 기록
         public int fusions,salvaged,stardust,rolls,manual,attempts,successes,breaks,taken,dodges; // 누적 기록
         public string Summary(int losses) // 결과 화면
         {
