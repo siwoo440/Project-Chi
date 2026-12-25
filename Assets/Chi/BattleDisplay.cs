@@ -62,8 +62,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         page.Label("hp",hp+" / "+MaxHp+(shield>0 ? "   방벽" : "")); // 체력 표시
         page.Label("avoid",(role<0?region.title:roles[role])+"   ·   회피 "+RoundToInt(Evade*100)+"%"); // 회피율
         page.Label("stats","공 "+Power+"   방 "+Guard); // 착용 능력치
-        page.Label("gold","    "+gold+" G"); // 소지 골드
-        page.Label("gems","    보석 "+gems); // 보석 수
+        page.Label("gold",gold.ToString("N0")+" G"); // 소지 골드
+        page.Label("gems","보석 "+gems); // 보석 수
         page.Label("lineState",$"레일 {CountSlot(Belt)}/10  ·  대기 {CountSlot(Queue)}\n분해 {report.salvaged}  ·  별가루 {report.stardust}"); // 분리 집계
         bool recycling=hand!=null && page.Area("salvage").Contains(pointer); // 회수 예정
         page["salvage"].image.color=recycling?new Color32(25,119,99,255):new Color32(104,60,39,255); // 놓을 위치 표시

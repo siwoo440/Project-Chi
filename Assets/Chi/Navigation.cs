@@ -235,9 +235,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         else if(mode=="town") TownView(); // 마을 배치
         else if (mode=="title") // 시작 화면
         {
-            bool canResume = PlayerPrefs.HasKey(SaveKey); // 저장 확인
+            string saved=ResumeLabel(); bool canResume=saved!=null; // 저장 확인
             page["resume"].button.interactable = canResume; // 사용 가능 상태
-            page.Label("resumeText",canResume ? "이어하기" : "이어하기   ·   저장 없음"); // 버튼 안내
+            page.Label("resumeText",canResume ? "이어하기\n<size=15>"+saved+"</size>" : "이어하기   ·   저장 없음"); // 버튼 안내
         }
         else if (mode=="options") // 설정 화면
         {
@@ -252,23 +252,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         else if (mode=="dead" || mode=="win") // 결과 화면
         {
-            page.Show("deepSky",underground); // 현재 지역에 맞춤
-            if(underground) // 광산 배경
-            {
-                for(int i=0;i<2;i++) // 두 장
-                {
-                    page["castle"+i].image.texture=page.deepBg; // 동굴
-                    page["ground"+i].image.texture=page.deepTrack; // 발판
-                }
-            }
-            if(mode=="win") // 완료 정보
-            {
-                page.Show("descend",!underground); // 숲에서만
-                page.Label("clearTitle",region.title+" 완료"); // 지역명
-                page.Label("clearLoot",species[7].coins+" G · 보석 3개 · 희귀 이상 장비 · 왕관 조각 1개\n지역 완료 상태를 저장했습니다."); // 실제 보상
-            }
-            page.Label("runStats",report.Summary(lost)); // 도전 내역
-            page.Label("result","처치  "+kills+" / "+EnemyGoal+"      경과  "+(int)clock+"초      폐기  "+lost+"개"); // 진행 기록
+            ShowReport(); // 진행 기록
         }
     }
 }

@@ -65,6 +65,31 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         return true; // 구조 정상
     }
+    string savedText; // 같은 파일을 매 프레임 해석하지 않도록 보관
+    string savedRegion; // 이어하기 목적지
+    string ResumeLabel() // 유효한 저장만 표시
+    {
+        var source=PlayerPrefs.GetString(SaveKey,""); // 현재 자료
+        if(source==savedText) return savedRegion; // 바뀌지 않은 자료
+        savedText=source; savedRegion=null; // 실패 기본값
+        if(source.Length==0) return null; // 기록 없음
+        try // 구버전과 잘못된 자료도 검사
+        {
+            var file=JsonUtility.FromJson<Snapshot>(source); // 원본 읽기
+            if(GoodSave(file) && file.pool.Count>=10 && UniqueSlots(file)) savedRegion=(file.mine?"수정 광산":"왕국 외곽 숲")+" 완료 · 자유 정비"; // 진행 위치
+        }
+        catch(ArgumentException){return null;} // 손상 파일 거부
+        return savedRegion; // 버튼 설명
+    }
+    static bool UniqueSlots(Snapshot save) // 중복 소유 검사
+    {
+        var ids=new HashSet<int>(); var occupied=new HashSet<int>(); // 식별자와 소유 칸
+        foreach(var it in save.items) // 모든 장비 순회
+        {
+            if(!ids.Add(it.id) || it.type<0 || it.type>=29 || it.slot<Queue || it.slot>21 || it.slot==21 && (save.traits&64)==0 || it.slot>=0 && !occupied.Add(it.slot)) return false; // 중복 및 위치 확인
+        }
+        return true; // 정상
+    }
     void ResumeRun() // 완료 지역 복구
     {
         try // 저장 내용 확인
@@ -74,15 +99,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             {
                 throw new FormatException(); // 잘못된 자료 차단
             }
-            var ids = new HashSet<int>(); // 중복 번호 검사
-            var slots = new HashSet<int>(); // 중복 소유 검사
-            foreach (var it in save.items) // 전체 장비 확인
-            {
-                if (it==null || !ids.Add(it.id) || it.type<0 || it.type>=gear.Length || it.slot<Queue || it.slot>21 || it.slot==21 && (save.traits&64)==0 || (it.slot>=0 && !slots.Add(it.slot))) // 데이터 손상 검사
-                {
-                    throw new FormatException(); // 불완전한 복구 차단
-                }
-            }
+            if(!UniqueSlots(save)) throw new FormatException(); // 표시와 복구 기준 통일
             ResetRun(); // 임시 상태 초기화
             items.Clear(); // 시작 장비 제거
             underground=save.mine; // 구버전은 숲

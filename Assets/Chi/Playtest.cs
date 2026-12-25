@@ -44,7 +44,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         yield return Shot("mine-win"); // 결과
         Press("title","title"); // 저장 확인
         yield return Ready(); // 화면
+        Check(ResumeLabel().Contains("광산"),"광산 이어하기 표시"); // 복원 지역 검사
         Press("resume","play"); // 광산 복원
+        yield return Ready(); // 광산 화면 연결 후 위치 확인
+        Check(page.Area("mint").xMax<=page.Area("gold").xMin+0.1f && page.Area("jewel").xMax<=page.Area("gems").xMin+0.1f,"재화 그림과 값 분리"); // 실제 UI 영역
         yield return Shot("mine-rest"); // 정비
         Check(page.mine && underground && cleared && weapon==27 && tokens==savedTokens+1,"광산 저장 복원"); // 지역과 보상
         tokens=savedTokens; // 시험 격리
@@ -783,7 +786,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         unlocks=0; // 기본 장비 풀
         Walkthrough(false,true); // 실수급군
         yield return Shot("report"); // 도전 결과
-        Check(page["runStats"].text.text.Contains("생성 "+report.rolls*3+"개") && report.attempts==1,"실제 도전 통계"); // 화면과 기록 대조
+        Check(page["val1"].text.text==(report.rolls*3).ToString() && page["val6"].text.text=="1 / 1" && report.attempts==1,"실제 도전 통계"); // 화면과 기록 대조
         Debug.Log("CHI_SAMPLE "+report.Summary(lost).Replace("\n"," ")); // 요약
         Debug.Log("CHI_UI_OK"); // 화면 검증 완료
         Application.Quit(0); // 촬영 종료
