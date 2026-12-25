@@ -770,6 +770,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         yield return Shot("loot"); // 처치 연출
         Check(page["coin0"].rect.gameObject.activeSelf && page["trail0"].rect.gameObject.activeSelf,"보상과 참격"); // 표시 확인
         Debug.Log("CHI_FX_OK"); // 결과 기록 // 적 전진
+        for(int job=0;job<6;job++) // 직업별 스킬 연결 확인
+        {
+            ResetRun(); BeginRole(job); Spawn(7,3); // 시전 상대
+            Cast(job%3); glow=0.31f; // 서로 다른 기술
+            yield return Shot("kit"+job); // 그림과 설명
+            for(int slot=0;slot<3;slot++) Check(Approximately(page["skill"+slot].image.uvRect.x,job/6f) && page["qwe"[slot]+"Text"].text.text.Contains(arts[job,slot]),"직업별 스킬 그림"); // 좌표와 이름
+        }
         Walkthrough(false,unarmedBoss:true); // 기본 철검 자동 전투
         Check(mode=="dead","맨손 보스전 패배 확인"); // 종료 상태 확인
         yield return Shot("dead"); // 패배 화면

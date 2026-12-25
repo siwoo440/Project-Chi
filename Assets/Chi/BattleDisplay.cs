@@ -147,6 +147,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             page.Label("job"+i,job==null ? "장비 넣기" : job.remaining>0 ? job.remaining.ToString("0.0")+"초" : "완료 · 끌어서 회수"); // 남은 시간
             Icon("product"+i,job!=null && job.remaining<=0 ? job : null); // 완료 장비
             page.Fill("recast"+i,1-cooldown[i]/Max(0.01f,recast[i])); // 시전 시점의 대기 시간
+            page["skill"+i].image.uvRect=new Rect(portrait/6f,(2-i)/3f,1f/6,1f/3); // 분리된 테두리는 유지
             page["skill"+i].image.color = cooldown[i]>0 ? Color.gray : Color.white; // 그림만 어둡게 표시
             string label = "QWE"[i]+"  "+ArtName(i); // 스킬 구분
             page.Label("qwe"[i]+"Text",label); // 기술명 고정
@@ -155,7 +156,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         ForgeEffects(); // 가공과 폐기 상태
         page.Show("cast",glow>0); // 기술 연출 표시
-        page.Shift("cast",center-370,glow*100); // 기술 대상 위치
+        page.Shift("cast",Clamp(center,475,859)-370,motion?glow*86:0); // 전투 영역 안에 표시
+        if(glow>0) // 짧은 기술 표식
+        {
+            var sign=page["sigil"].image; // 별도 시전 아이콘
+            sign.uvRect=page["skill"+lastSkill].image.uvRect; // 시전 기술에 대응
+            sign.color=new Color(1,1,1,Clamp01(glow*12)); // 마지막 구간에서 사라짐
+            page.Shift("sigil",0,motion?-8*Sin(glow*8):0); // 작은 상승
+        } // 기술 대상 위치
         page.Label("effect",ArtName(lastSkill)+"!"); // 발동 기술
         page.Shift("treads",-Round(treadOffset)); // 왼쪽으로 흐르는 금속 상판
         var turn = Quaternion.Euler(0,0,rollerAngle); // 상판과 맞물리는 회전

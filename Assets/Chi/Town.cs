@@ -35,6 +35,7 @@ public sealed partial class Chi : MonoBehaviour // 마을 거점
             page["entry"+i].button.interactable=true; // 변경 가능
             page["medal"+i].image.texture=page["portraits"].image.texture; // 초상화 원본
             page["medal"+i].image.uvRect=new Rect(i%3/3f,i<3?0.5f:0,1f/3,0.5f); // 시작 무기
+            page.Label("kit"+i,arts[i,0]+"    /    "+arts[i,1]+"    /    "+arts[i,2]); // 세 기술 소개
             page.Label("entry"+i+"Text",(i==nextRole?"[선택] ":"")+roles[i]+" · "+gear[starters[i]].name+"\n"+talents[i]); // 효과
         }
     }
@@ -117,6 +118,11 @@ public sealed partial class Chi : MonoBehaviour // 마을 거점
     }
     void FacilityView() // 열린 화면만 표시
     {
+        for(int i=0;i<6;i++) // 직업 정보 전용 줄
+        {
+            page.Show("kit"+i,room=="roles"); // 직업 화면
+            page["entry"+i+"Text"].rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,room=="roles"?61:91); // 제목과 효과
+        }
         page.Show("shelves",room=="archive"); // 서고 전용
         if(room!="") // 분류 전환 잔상 방지
         {
