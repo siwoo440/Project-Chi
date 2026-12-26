@@ -1,0 +1,60 @@
+using UnityEngine; // 기기 내 실습 기록
+public sealed partial class Chi // 동의한 회차만 측정
+{
+    bool studyOpen,measuring; // 메뉴와 실습 분리
+    string pendingStudy="",lastStudy=""; // 저장 전 임시 결과와 최근 기록
+    static string StudyKey=>Key("chi.practice.last"); // 테스트용 키 별도
+    void CloseStudy() // 저장하지 않고 닫기
+    {
+        studyOpen=false; pendingStudy=""; // 임시 값 비우기
+    }
+    void FinishStudy() // 실습을 마친 경우만 안내
+    {
+        if(!measuring) return; // 기본 실습은 기록 안 함
+        measuring=false; // 중단도 즉시 해제
+        if(lesson!=11) return; // 단계 미완료
+        pendingStudy=$"실습 10단계 완료     ·     {clock:F1}초"; // 진행 시간
+        studyOpen=true; // 저장 전 확인
+    }
+    bool StudyAction(string cmd) // 동의 창의 명령만 허용
+    {
+        if(mode!="title" || pickingLevel) return false; // 다른 창에서 열지 않음
+        if(!studyOpen && cmd=="study") // 기록 보기
+        {
+            lastStudy=PlayerPrefs.GetString(StudyKey,""); // 한 번만 읽기
+            studyOpen=true; return true; // 열기
+        }
+        if(!studyOpen) return false; // 다른 입력은 기존 메뉴
+        if(cmd=="studyBack") CloseStudy(); // 취소
+        else if(cmd=="studyDelete" && pendingStudy=="") // 최근 결과만 지우기
+        {
+            PlayerPrefs.DeleteKey(StudyKey); PlayerPrefs.Save(); lastStudy=""; // 본편과 분리
+        }
+        else if(cmd=="studyGo") // 단계에 따라 실행 또는 저장
+        {
+            if(pendingStudy=="") // 명시적 시작
+            {
+                CloseStudy(); measuring=true; TrainingAction("practice"); // 실습 진입
+            }
+            else // 저장 버튼
+            {
+                lastStudy=pendingStudy; pendingStudy=""; // 최근 기록 교체
+                PlayerPrefs.SetString(StudyKey,lastStudy); PlayerPrefs.Save(); // 장치 밖으로 전송하지 않음
+            }
+        }
+        return true; // 뒤의 버튼 차단
+    }
+    void StudyView() // 실습 결과와 동의
+    {
+        page.Show("studyShade",studyOpen); // 메인 위에 표시
+        if(!studyOpen) return; // 갱신 생략
+        bool ready=pendingStudy!=""; // 완료 결과
+        page.Label("studyHeadline",ready?"실습을 마쳤습니다":"조작 테스트"); // 화면 제목
+        page.Label("studyDescription",ready?"저장하면 이 기기의 최근 기록 한 건을 교체합니다.":"10단계를 직접 따라 하며 조작 시간을 확인합니다."); // 동의 범위
+        page.Label("studyTag",ready?"이번 결과   /   저장 전":"최근에 저장한 결과"); // 구분
+        page.Label("studySummary",ready?pendingStudy:lastStudy==""?"저장된 기록이 없습니다":lastStudy); // 임시 결과 구분
+        page.Label("studyGoText",ready?"기기에 저장":"측정 시작"); // 저장 전 확인
+        page.Label("studyBackText",ready?"저장 안 함":"돌아가기"); // 취소
+        page.Show("studyDelete",!ready && lastStudy!=""); // 삭제 가능한 경우
+    }
+}

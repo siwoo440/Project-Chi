@@ -42,6 +42,7 @@ public sealed partial class Chi : MonoBehaviour // 저장과 분리한 실습
     }
     void FinishPractice() // 기존 세이브 보존
     {
+        FinishStudy(); // 동의와 완료 여부 확인
         lesson=0; // 종료
         practice=null; // 연습품 해제
         ResetRun(); // 연습 자원 정리

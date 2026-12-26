@@ -38,6 +38,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             if(command=="moreRecord"){detailsOpen=true; return;} // 세부 기록
             if(detailsOpen){if(command=="summary") detailsOpen=false; return;} // 요약 버튼
         }
+        if(StudyAction(command)) return; // 실습 측정 창
         if(LevelAction(command)) return; // 난이도 입력
         if(StoreAction(command)) return; // 상점 거래 입력
         if(command=="descend") // 숲 완료 후
@@ -249,6 +250,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         else if(mode=="town") TownView(); // 마을 배치
         else if (mode=="title") // 시작 화면
         {
+            StudyView(); // 동의 화면
             LevelView(); // 난이도 표시
             page.Shift("emblem",0,motion?Sin(Time.unscaledTime*1.8f)*3:0); // 은은한 로고 움직임
             string saved=ResumeLabel(); bool canResume=saved!=null; // 저장 확인

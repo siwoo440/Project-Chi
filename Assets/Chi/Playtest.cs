@@ -490,7 +490,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         yield return Ready(); // 메뉴
         var oldRandom=Rng.state; // 기존 조건 보존
         Check(page["emblem"].image.texture.name=="SmithLogo","게임 로고"); // 메인 화면 그림
-        Press("practice","play"); // 실습 진입
+        PlayerPrefs.DeleteKey(StudyKey); // 실습 검사 환경 초기화
+        Press("study","title"); yield return Shot("study"); // 동의 화면
+        Press("studyGo","play"); // 실습 진입
         yield return Ready(); // 전투 로드
         Press("roll","play"); // 뽑기
         PracticeTick(1); // 이동
@@ -515,6 +517,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         Check(lesson==0 && mode=="title" && gems==5,"실습 수료"); // 완료
         yield return Ready(); // 메뉴 복귀
+        Check(studyOpen && !PlayerPrefs.HasKey(StudyKey),"동의 전 기록 없음"); // 자동 저장 방지
+        yield return Shot("study-result"); // 저장 안내
+        Press("studyGo","title"); yield return Ready(); // 명시적 저장
+        Check(PlayerPrefs.GetString(StudyKey).Contains("10단계"),"실습 최근 기록"); // 실습 확인
+        Press("studyDelete","title"); yield return Ready(); // 삭제
+        Check(!PlayerPrefs.HasKey(StudyKey),"실습 삭제"); // 삭제 확인
+        Press("studyGo","play"); yield return Ready(); Press("skip","title"); yield return Ready(); // 중단
+        Check(!measuring && !studyOpen && !PlayerPrefs.HasKey(StudyKey),"실습 중단"); // 임시 기록 없음
         Press("options","options"); // 재진입
         yield return Ready(); // 설정
         Press("practice","play"); // 반복
