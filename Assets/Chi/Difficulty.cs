@@ -4,8 +4,8 @@ public sealed partial class Chi // 다음 도전 설정과 진행 중인 난이�
     static readonly string[] levels={"일반","길잡이","시련"}; // 이전 저장은 0으로 복구
     int difficulty,nextDifficulty; // 현재 도전과 새 도전
     bool pickingLevel; // 메뉴의 선택창
-    static int LevelHealth(int raw,int level)=>level==1?Mathf.Max(1,raw*85/100):level==2?(raw*115+99)/100:raw; // 소수점은 유리한 방향으로
-    static int LevelPower(int raw,int level)=>Mathf.Max(1,raw+(level==1?-1:level==2?1:0)); // 적 기본 공격
+    static int LevelHealth(int raw,int level)=>level==1?Mathf.Max(1,raw*85/100):level==2?(raw*125+99)/100:raw; // 소수점은 유리한 방향으로
+    static int LevelPower(int raw,int level)=>Mathf.Max(1,raw+(level==1?-1:level==2?2:0)); // 적 기본 공격
     bool LevelAction(string key) // 메뉴 전용 입력
     {
         if(mode!="title") return false; // 게임 중 변경 불가

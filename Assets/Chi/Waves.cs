@@ -76,9 +76,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             spawnTime = wave==3 ? region.rest : 2; // 정비 시간
             if (wave==3) // 보스 전 회복
             {
-                hp = Min(MaxHp,hp+MaxHp/4); // 최대 체력의 사분의 일 회복
+                hp = Min(MaxHp,hp+RestGain()); // 최대 체력의 사분의 일 회복
             }
-            Tell("웨이브 완료 · 20 G와 보석 1개 획득"); // 진행 알림
+            Tell(wave==3?$"보스 준비   ·   최대 체력의 1/{(difficulty==1?3:difficulty==2?6:4)} 회복   ·   20 G + 보석 1개":"웨이브 완료 · 20 G와 보석 1개 획득"); // 진행 알림
         }
     }
 }

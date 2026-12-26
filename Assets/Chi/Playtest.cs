@@ -75,11 +75,17 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         Debug.Log("CHI_ROLES_OK"); // 전체 확인
     }
-    void Walkthrough(bool equipped,bool useDrops=false,int seed=291,bool batch=false,bool unarmedBoss=false,int job=-1) // 숲 전투 자동 진행
+    void Walkthrough(bool equipped,bool useDrops=false,int seed=291,bool batch=false,bool unarmedBoss=false,int job=-1,int level=0,bool vary=false) // 숲 전투 자동 진행
     {
         Rng.InitState(seed); // 재현용 난수
         mode = "play"; // 진행 시작
         ResetRun(); // 초기화
+        difficulty=level; // 새 게임 난이도 적용
+        if(vary) // 고정 난수에 편향되지 않도록 독립 추첨
+        {
+            runeBag=new System.Random(seed*31+11); // 룬
+            draft=new System.Random(seed*47+3); // 특성
+        }
         if(job>=0) BeginRole(job); // 직업별 검증
         if (equipped) // 성장 후 생존 검사
         {

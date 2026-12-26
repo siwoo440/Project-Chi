@@ -76,7 +76,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 Walkthrough(true); // 사전 장비
                 Benchmarks(); // 장비 전략
                 RoleSamples(); // 직업별 표본
-                if(Testing && Array.IndexOf(Environment.GetCommandLineArgs(),"-chiBalance")>=0) TestPairedMine(); // 여섯 직업
+                if(Testing && Array.IndexOf(Environment.GetCommandLineArgs(),"-chiBalance")>=0) TestPairedMine(); // 동일 출발점 비교
+            if(Testing && Array.IndexOf(Environment.GetCommandLineArgs(),"-chiTiers")>=0) TierTrials(); // 여섯 직업
                 Application.Quit(0); // 정상 종료
             }
             catch (Exception error) // 실패 보고

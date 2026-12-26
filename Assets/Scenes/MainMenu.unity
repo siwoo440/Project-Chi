@@ -1560,7 +1560,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\uCCAB \uB3C4\uC804\uC774\uB098 \uC870\uC791 \uC5F0\uC2B5\uC5D0 \uCD94\uCC9C"
+  m_Text: "\uBCF4\uC2A4 \uC804 \uCD5C\uB300 \uCCB4\uB825\uC758 1/3 \uD68C\uBCF5"
 --- !u!114 &269835539
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5286,7 +5286,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\uC801 \uCCB4\uB825 +15%    \uACF5\uACA9 +1"
+  m_Text: "\uC801 \uCCB4\uB825 +25%    \uACF5\uACA9 +2"
 --- !u!114 &935159322
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6981,7 +6981,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\uC7A5\uBE44\uC640 \uAE30\uC220\uC744 \uC870\uD569\uD574 \uBCF4\uC138\uC694"
+  m_Text: "\uBCF4\uC2A4 \uC804 \uCD5C\uB300 \uCCB4\uB825\uC758 1/4 \uD68C\uBCF5"
 --- !u!114 &1151721474
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13216,7 +13216,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\uC57D\uC810\uACFC \uBC29\uC5B4 \uD0C0\uC774\uBC0D\uC774 \uC911\uC694\uD569\uB2C8\uB2E4"
+  m_Text: "\uBCF4\uC2A4 \uC804 \uCD5C\uB300 \uCCB4\uB825\uC758 1/6 \uD68C\uBCF5"
 --- !u!114 &2019941437
 MonoBehaviour:
   m_ObjectHideFlags: 0
