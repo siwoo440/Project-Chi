@@ -44,6 +44,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 fallSeen=true; // 중복 방지
                 yield return Shot("collapse"); // 실제 낙석
                 Check(page["hazard2"].rect.gameObject.activeInHierarchy && page["landing"].rect.gameObject.activeInHierarchy,"낙석 전조"); // 촬영
+                bool oldPhase=phaseTwo; float oldSlam=slam,oldShield=shield,oldFall=collapse,oldSlow=king.slow; // 진행 중인 보스 상태 보존
+                phaseTwo=true; slam=0.8f; collapse=1.6f; shield=1.1f; king.slow=0; // 첫 강타만 막히는 시간
+                yield return Shot("double-warning"); // 두 예고 순서와 안전 범위
+                Check(page["hazard1Text"].text.text.Contains("① 강타") && page["hazard1Text"].text.text.Contains("유지") && page["hazard2Text"].text.text.Contains("② 낙석") && page["hazard2Text"].text.text.Contains("만료") && page["landing"].image.color.r>0.8f,"첫 공격만 방어 시 위험"); // 마지막 공격 기준
+                collapse=0.4f; Threats(); // 낙석이 먼저 도착하고 두 공격이 모두 막히는 조건
+                Check(page["hazard2Text"].text.text.Contains("① 낙석") && page["hazard1Text"].text.text.Contains("② 강타") && page["landing"].image.color.r<0.3f,"예고 역순과 완전 방어"); // 시간 순서 재평가
+                phaseTwo=oldPhase; slam=oldSlam; shield=oldShield; collapse=oldFall; king.slow=oldSlow; Threats(); // 자동 전투에서 원래 상태 유지
             }
         }
         Debug.Log($"CHI_MINE {mode} hp={hp} kills={kills} time={clock:F2}"); // 통합 기록

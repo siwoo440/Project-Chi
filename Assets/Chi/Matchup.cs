@@ -25,7 +25,7 @@ public sealed partial class Chi : MonoBehaviour // 무기 상성
         {
             1=>foe.plating?"방어 +2":"철갑 해제", // 절반 체력으로 전환
             2=>foe.x>6?"돌진 준비":foe.x>3?"돌진 중":"돌진 종료", // 접근 구간
-            3=>foe.heavy?"첫 강타 +3":"강타 소진", // 일반 공격으로 복귀
+            3=>foe.heavy?"첫 강타 +"+OpeningForce(foe):"강타 소진", // 일반 공격으로 복귀
             _=>underground?(foe.cracked?"파괴":tactics[foe.kind]):"" // 일반 적 안내
         };
         string label=(foe.elite?"정예 ":"")+species[foe.kind].name+(effect!=""?" ["+effect+"]":""); // 정예 이름과 예고
