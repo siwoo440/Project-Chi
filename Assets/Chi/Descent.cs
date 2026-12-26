@@ -5,6 +5,11 @@ public sealed partial class Chi : MonoBehaviour // 숲에서 광산으로
     bool choosingWeapon; // 광산 첫 보상 선택
     static readonly int[] heirlooms={7,10,15,18,11,9}; // 각 직업 전용 세 번째 후보
     int MineGift(int index)=>index==0?27:index==1?28:heirlooms[Mathf.Max(0,role)]; // 후보 번호
+    int GiftBonus(int pick) // 광산 보상에만 적용되는 가공량
+    {
+        if(pick!=2) return 0; // 광산 전용 무기는 고유 효과 유지
+        return role==5?3:role==1?4:6; // 연타 단검과 두 명을 치는 도끼의 가공량 차등 적용
+    }
     int PromotionGain(Item it) // 광산에서 뒤처진 기사·사냥꾼의 기본 무기 보정
     {
         bool starter=role==0 && it.type==1 || role==2 && it.type==4; // 직업과 장비를 함께 확인
@@ -28,7 +33,11 @@ public sealed partial class Chi : MonoBehaviour // 숲에서 광산으로
             w.tier=Mathf.Max(2,w.tier+1); // 최소 희귀 등급
             w.bonus+=PromotionGain(w); Imbue(w); // 기존 제작 수치 유지
         }
-        else Imbue(Make(MineGift(pick),2,Queue)); // 선택한 장비 한 개만 공급
+        else // 희귀 무기 한 개 지급
+        {
+            var gift=Imbue(Make(MineGift(pick),2,Queue)); // 선택한 무기만 대기열에 공급
+            gift.bonus=GiftBonus(pick); // 미리보기와 같은 수치 적용
+        }
         choosingWeapon=false; // 일반 특성 화면으로 이동
     }
     void GiftView() // 광산 선택지
@@ -40,9 +49,10 @@ public sealed partial class Chi : MonoBehaviour // 숲에서 광산으로
         {
             int id=MineGift(i); // 종류
             page["present"+i].image.texture=page.equipment[id]; // 원본 그림
-            page.Label("giftName"+i,gear[id].name); // 이름
+            int bonus=GiftBonus(i); // 보상 전용 추가 가공
+            page.Label("giftName"+i,gear[id].name+(bonus>0?$"  ·  가공 +{bonus}":"")); // 선택한 무기에만 적용
             page.Label("giftNote"+i,gear[id].effect); // 고유 효과
-            page.Label("giftPower"+i,$"공격 {Rating(new Item{type=id,tier=2})}    /    {gear[id].gap:0.##}초"); // 실제 수치
+            page.Label("giftPower"+i,$"공격 {Rating(new Item{type=id,tier=2,bonus=bonus})}  ·  {gear[id].gap:0.##}초  ·  {gear[id].reach:0.##}칸"); // 실제 수치
         }
         var w=At(12); // 승급 조건
         page["gift3"].button.interactable=w!=null && w.tier<4; // 최대 등급은 제외
