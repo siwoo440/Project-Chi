@@ -62,10 +62,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     bool GoodSave(Snapshot save) // 복원 전 검사
     {
         if(save==null || save.items==null || save.pool==null || save.hp<=0) return false; // 사망 저장 거부
-        if(save.challenge<0 || save.challenge>2 || save.jobIndex<0 || save.jobIndex>6 || save.traits<0 || save.traits>255 || save.gold<0 || save.gems<0 || save.iron<0 || save.dust<0 || save.stones<0 || save.lost<0) return false; // 범위 검사
+        if(save.challenge<0 || save.challenge>2 || save.jobIndex<0 || save.jobIndex>6 || save.traits<0 || save.traits>=(1<<names.Length) || save.gold<0 || save.gems<0 || save.iron<0 || save.dust<0 || save.stones<0 || save.lost<0) return false; // 범위 검사
         if(float.IsNaN(save.clock) || float.IsInfinity(save.clock) || save.clock<0 || !(save.feed>=0 && save.feed<1000) || !(save.travel>=0 && save.travel<1000000)) return false; // 시간 검사
         int selectedCount=0; // 보유 특성 수
-        for(int i=0;i<8;i++) if((save.traits&(1<<i))!=0) selectedCount++; // 특성 비트
+        for(int i=0;i<names.Length;i++) if((save.traits&(1<<i))!=0) selectedCount++; // 특성 비트
         if(selectedCount>(save.mine?6:3)) return false; // 다음 선택 후보 수 보장
         int held=0; // 레일 수
         var seen=new HashSet<int>(); // 무기 중복
@@ -128,7 +128,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             if(report.injuries?.Length!=24 || report.sources?.Length!=24){report.injuries=new int[24]; report.sources=new string[24];} // 손상된 세부 항목만 초기화
             difficulty=save.challenge; // 메뉴 설정과 별개
             role=Clamp(save.jobIndex-1,-1,5); // 도전 직업 복원
-            traits=save.traits&255; // 기존 저장은 0으로 복원
+            traits=save.traits; // 범위 검사한 선택 내역을 보상 재지급 없이 복원
             hp = save.hp; // 체력 복원
             gold = save.gold; // 골드 복원
             gems = save.gems; // 보석 복원

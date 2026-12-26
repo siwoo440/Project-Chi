@@ -57,7 +57,7 @@ public sealed partial class Chi : MonoBehaviour // 마을 거점
             if(index>=total) continue; // 마지막 장
             if(shelf==3 && index==5) index=7; // 마지막 칸 족장
             var enemy=shelf==3?libraryMine[index]:shelf==0?libraryWoods[index]:null; // 적 정보
-            string value=shelf==1?names[index]+"\n"+perks[index].Replace("\n"," "):shelf==2?setNames[index]+"  ·  "+benefits[index]+"\n"+components[index]:enemy.name+"  ·  약점 "+(shelf==3?oreWeak[index]:weakness[index])+"\n체력 "+enemy.hp+"    공격 "+enemy.power+"    방어 "+enemy.armor; // 원본 값
+            string value=shelf==1?names[index]+"\n"+perks[index].Replace("\n"," ")+(index>=8?"\n<color=#7EFAD2>"+LinkNote(index,true)+"</color>":""):shelf==2?setNames[index]+"  ·  "+benefits[index]+"\n"+components[index]:enemy.name+"  ·  약점 "+(shelf==3?oreWeak[index]:weakness[index])+"\n체력 "+enemy.hp+"    공격 "+enemy.power+"    방어 "+enemy.armor; // 원본 값
             page["entry"+i].button.interactable=true; // 이전 상태 해제
             page.Label("entry"+i+"Text",value); // 설명
             if(shelf==0 || shelf==3) CreatureArt(page["medal"+i].image,index,shelf==3); // 적의 시트

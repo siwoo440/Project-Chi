@@ -497,6 +497,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Check(page["entry5Text"].text.text.Contains("오크 족장"),"광산 도감"); // 보스
         Press("perk","town"); // 특성
         yield return Shot("perks"); // 목록
+        Press("turn","town"); // 특성 두 번째 쪽
+        yield return Shot("perks-more"); // 신규 특성과 짝
+        Check(page["entry5Text"].text.text.Contains(names[11]),"신규 특성 서고"); // 마지막 항목 표시
         Press("family","town"); // 세트
         yield return Shot("families"); // 목록
         Press("armory","collection"); // 장비
@@ -571,6 +574,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         autoRoll=false; // 자동 해제
         Press("pick0","play"); // 실제 클릭
         Check(Has(offers[0]) && !choosing,"특성 획득"); // 반영
+        traits=1; wave=1; Offer(); // 첫 카드가 숙련된 대장장이인 두 번째 선택
+        offers[0]=8; offers[1]=9; offers[2]=11; // 신규 보상 비교
+        yield return Shot("trait-combo"); // 획득 가능한 조합 표시
+        Check(!page["sets"].rect.gameObject.activeInHierarchy && page["traitInfo0"].text.text.Contains("조합 완성"),"특성 조합 미리보기"); // 추가 철 획득 표시
         ResetRun(); // 다른 검사 격리
         yield return Ready(); // 화면 갱신
         yield return CheckAutoToggle(); // 자동 조건 확인

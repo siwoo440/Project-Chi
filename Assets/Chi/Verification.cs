@@ -68,6 +68,20 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Check(At(18).remaining==0 && At(21).remaining==0 && iron==1,"동시 가공"); // 재료와 완료
         ResetRun(); // 새 세션
         Check(traits==0 && At(21)==null,"특성 초기화"); // 이월 방지
+        foreach(bool reverse in new[]{true,false}) // 카드 선택 순서 두 방향 비교
+        {
+            for(int id=8;id<12;id++) // 자원 특성 네 종류
+            {
+                ResetRun(); // 이전 자원과 특성 제거
+                int ore=iron,crystal=stones,powder=dust,money=gold,jewels=gems; // 초기 자원
+                choosing=true; offers[0]=reverse?id:partners[id]; Choose(0); // 첫 카드
+                choosing=true; offers[0]=reverse?partners[id]:id; Choose(0); Choose(0); // 조합 완성과 중복 클릭
+                Check(iron-ore==(id==8?6:0) && stones-crystal==(id==9?3:0) && dust-powder==(id==10?4:0) && gold-money==(id==11?30:0) && gems-jewels==(id==11?1:0),"특성 보상과 조합 순서"); // 실제 자원
+                SaveRun(); ResetRun(); ResumeRun(); // 다시 불러올 때 보너스 중복 방지
+                Check(Has(id) && Has(partners[id]) && iron+stones+dust+gold+gems==ore+crystal+powder+money+jewels+(id==8?6:id==9?3:id==10?4:31),"조합 복원"); // 상위 비트와 자원 검증
+            }
+        }
+        ResetRun(); // 기존 저장의 복원도 별도로 검증
         traits=65; // 시간 단축과 두 번째 모루
         BeginJob(Make(1,0,0),0); // 첫 작업
         BeginJob(Make(1,0,1),0); // 보조 작업
@@ -76,6 +90,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         ResumeRun(); // 복원
         var copy=JsonUtility.FromJson<Snapshot>(PlayerPrefs.GetString(SaveKey)); // 저장 복제
         Check(GoodSave(copy),"유효한 저장"); // 정상
+        copy.traits|=1<<names.Length; // 등록되지 않은 특성
+        Check(!GoodSave(copy),"미등록 특성 거절"); // 범위 초과 검사
+        copy.traits=65; // 정상 값 복구
         copy.items[0].tier=5; // 잘못된 등급
         Check(!GoodSave(copy),"잘못된 등급 거절"); // 범위
         copy.items[0].tier=0; // 복구
