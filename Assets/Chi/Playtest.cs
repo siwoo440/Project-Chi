@@ -633,9 +633,16 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         At(12).type=11; // 망치
         Spawn(2,2.1f); // 방패병
         yield return Shot("weakness"); // 일반 개체
-        Promote(mobs[0]); // 정예 전환
-        yield return Shot("elite"); // 상성 안내
         Check(EffectiveHit(10,11,2)==12 && EffectiveHit(10,11,1)==10 && page["matchText"].text.text.Contains("+20%"),"약점 보정"); // 비교
+        ResetRun(); At(12).type=3; Spawn(1,2); Promote(mobs[0]); // 철갑 고블린과 창
+        yield return Shot("elite"); // 첫 정예의 방어 보정
+        Check(page["matchText"].text.text.Contains("방어 +2"),"철갑 상태"); // 방어 표시
+        ResetRun(); wave=1; Spawn(4,4); Promote(mobs[0]); // 두 번째 웨이브 늑대
+        yield return Shot("elite-rush"); // 돌진 구간
+        Check(page["matchText"].text.text.Contains("돌진 중"),"돌진 상태"); // 현재 거리 반영
+        ResetRun(); wave=2; Spawn(4,1); Promote(mobs[0]); mobs[0].delay=1.3f; // 첫 공격 준비
+        yield return Shot("elite-hit"); // 세 번째 웨이브 늑대
+        Check(page["matchText"].text.text.Contains("첫 강타"),"강타 상태"); // 공격 예고
         ResetRun(); // 복구
         Debug.Log("CHI_OPTIONS_OK"); // 기존 조건
         Press("rule","play"); // 조건 열기

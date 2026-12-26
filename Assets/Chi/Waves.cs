@@ -44,7 +44,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void Promote(Mob foe) // 정예 변형
     {
-        foe.elite=true; // 구분
+        if(foe.elite || wave>=3) return; // 이미 승격된 적과 보스 제외
+        foe.rank=wave+1; // 출현 시점의 웨이브 보존
+        foe.plating=foe.rank==1; // 첫 정예만 철갑
+        if(foe.plating) foe.armor+=2; // 절반 체력까지 방어 가산
         foe.hp=foe.limit=foe.limit*3/2; // 체력 보정
         foe.power+=2; // 공격 보정
     }

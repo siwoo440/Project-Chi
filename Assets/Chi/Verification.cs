@@ -130,11 +130,23 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Check(shield>=3 && roar==15 && cooldown[0]>0 && king.hp<king.limit,"직업 기술과 포효 차단"); // 공통 동작
             Check(id switch {0=>king.weak>0,1=>hp==47,2=>Evade>0.25f,3=>king.chill>0,4=>hp==44,_=>king.venom>0 && riposte},"고유 효과"); // 직업 효과
         }
+        ResetRun(); mode="play"; Spawn(1,5); // 첫 웨이브 정예 검사
+        var guard=mobs[0]; int baseArmor=guard.armor; Promote(guard); Promote(guard); // 중복 승격 시도
+        Check(guard.plating && guard.armor==baseArmor+2,"정예 철갑 1회"); // 추가 방어
+        guard.hp=guard.limit/2; Advance(0.01f); Advance(0.01f); // 절반 경계와 이후
+        Check(!guard.plating && guard.armor==baseArmor,"철갑 원상 복구"); // 원래 방어 보존
+        wave=1; Spawn(4,4); var wolf=mobs[1]; Promote(wolf); // 중거리 접근
+        Check(Approximately(Pace(wolf),1.5f),"정예 중거리 돌진"); // 가속
+        wolf.x=2; Check(Approximately(Pace(wolf),SpeciesPace(wolf)),"정예 돌진 해제"); // 종별 동작 보존
         ResetRun(); mode="play"; cleared=true; Descend(); EquipGift(0); // 광산
         Spawn(4,4); var bone=mobs[0]; int originalArmor=bone.armor; bone.hp=bone.limit/2; // 절반
         Advance(0.1f); Advance(0.1f); // 두 차례 판정
         Check(bone.cracked && bone.armor==Max(0,originalArmor-4),"갑옷 일회 파괴"); // 이중 파괴 방지
         Spawn(2,3); Advance(0.01f); Check(mobs[1].delay>1,"트롤 예고"); // 전조 시간
+        wave=2; var troll=mobs[1]; Promote(troll); Advance(0.01f); // 광산 세 번째 웨이브
+        Check(troll.delay>1.4f && OpeningForce(troll)==6,"정예 트롤 강타 예고"); // 종별 가산 포함
+        troll.x=troll.reach; troll.delay=0; Advance(0.01f); // 첫 타격
+        Check(!troll.first && OpeningForce(troll)==0,"정예 강타 일회 적용"); // 두 번째 타격은 일반 공격
         ResetRun(); mode="play"; BeginRole(2); wave=3; // 저장 전 전투 기록
         At(12).magic=63; At(12).mods=68; report.stardust=2; report.potions=8; // 옵션과 상점
         fired=4; RecordStrike(18,-10); RecordInjury(7,"고블린 왕"); report.taken=7; // 초과 피해 제외
