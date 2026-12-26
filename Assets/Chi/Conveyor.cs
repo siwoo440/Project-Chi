@@ -49,6 +49,15 @@ public sealed partial class Chi : MonoBehaviour // 장비 운송
         beltOrder.Clear(); // 임시 참조 정리
     }
 
+    bool AutoScrap(Item it)=>it.tier<scrapRule && !it.locked && it.magic==0 && it.bonus==0 && it.level==0; // 안내와 실제 분해에 같은 판정 적용
+    string ExitHint(Item it)=>AutoScrap(it)?"자동 분해 예정  ·  "+YieldText(it):it.tier>=2?"희귀 이상 장비 폐기 임박!":"장비 폐기 2초 전"; // 획득 수량 또는 손실 구분
+    void NextScrapRule() // 경고가 보이는 동안 설정 변경
+    {
+        scrapRule=(scrapRule+1)%3; // 끄기와 일반 및 고급 이하 순환
+        Item first=null; // 가장 먼저 닿는 물건
+        foreach(var it in items) if(it.slot==Belt && it!=hand && it.warned && (first==null || it.pos<first.pos)) first=it; // 경고 대상 검색
+        if(first!=null) Tell(ExitHint(first)); // 이전 문구를 즉시 갱신
+    }
     void AdvanceRail(float dt) // 기존 장비 이동
     {
         Item resting = null; // 복귀 직후 보호 대상
@@ -64,7 +73,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 운송
             it.pos -= (dt-pause)*Speed; // 왼쪽으로 이동
             if (it.pos<=0) // 폐기구 도착
             {
-                if(it.tier<scrapRule && !it.locked && it.magic==0 && it.bonus==0 && it.level==0) // 설정 이하 미가공품
+                if(AutoScrap(it)) // 설정 이하 미가공품
                 {
                     Salvage(it); // 해당 장비만 제거
                     continue; // 폐기 제외
@@ -81,7 +90,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 운송
             {
                 PlayCue(it.tier>=2?Cue.Alarm:Cue.Wood); // 등급별 경고
                 it.warned = true; // 중복 경고 방지
-                Tell(it.tier>=2 ? "희귀 장비 폐기 임박!" : "장비 폐기 2초 전"); // 손실 안내
+                Tell(ExitHint(it)); // 손실 안내
             }
         }
         if (resting!=null) // 복귀한 장비와 충돌 가능성

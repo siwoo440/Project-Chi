@@ -134,7 +134,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             PlayerPrefs.Save(); // 환경설정 저장
             mode = back; // 이전 화면 복원
             break; // 복귀 처리 끝
-            case "scrapRule": scrapRule=(scrapRule+1)%3; break; // 회수 기준 순환
+            case "scrapRule": NextScrapRule(); break; // 회수 기준 순환
             case "rule": // 설정 펼치기
                 showRules=!showRules; // 현재 상태 반전
                 break; // 다른 메뉴 차단

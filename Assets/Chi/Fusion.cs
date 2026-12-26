@@ -12,6 +12,11 @@ public sealed partial class Chi : MonoBehaviour // 보관함 합성
         }
         return null; // 적합한 재료 없음
     }
+    string FusionHint(Item keep,Item material) // 소모 전 손실 미리보기
+    {
+        string cost=material.mods==0?"":"\n<color=#FFAC95>사라질 옵션   "+ModLine(material).Trim()+"</color>"; // 재료의 무작위 옵션은 승계되지 않음
+        return "<color=#FFDA73>F  합성  ·  "+(material.slot+1)+"번 칸 소모  →  "+Grades[keep.tier+1]+"</color>"+cost; // 목표 등급과 재료 위치
+    }
     void Fuse(Item keep) // 직접 확정
     {
         var material=Partner(keep); // 입력 시 재검사

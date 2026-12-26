@@ -180,7 +180,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             }
             page.Show("cargo"+j,it!=hand); // 드래그 중 원본 숨김
             page.Shift("cargo"+j,Round(it.pos*RailUnit)); // 레일 진행 거리
-            page["cargo"+j].image.color = it.warned ? Color.red : Rim(it.tier); // 폐기 경고 색상
+            page["cargo"+j].image.color = it.warned ? AutoScrap(it)?new Color32(94,241,211,255):Color.red : Rim(it.tier); // 폐기 경고 색상
             Icon("load"+j,it); // 현재 화물
             j++; // 다음 화물
         }
@@ -196,7 +196,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             bool upgrade=hand!=null && Station(2).Contains(pointer); // 강화 투입 직전
             page.Label("description",recycling && item.locked?"잠금 해제 필요  ·  L":recycling?"분해 시 소모  ·  "+gear[item.type].name+"\n획득  "+YieldText(item)+"\n우클릭으로 취소":upgrade?PreviewUpgrade(item):(king==null?Description(item)+"\n":"")+CompareGear(item)); // 실제 장비 능력
-            if(pair!=null && king==null) page.Label("description",Description(item)+"\n<color=#FFDA73>F  합성  ·  "+(pair.slot+1)+"번 칸 소모  →  "+Grades[item.tier+1]+"</color>\n"+CompareGear(item)); // 소모 전 안내
+            if(pair!=null) page.Label("description",(king==null?Description(item)+"\n":"")+FusionHint(item,pair)+"\n"+CompareGear(item)); // 보스전에서도 소모 옵션을 표시
             int lines=page["description"].text.text.Split('\n').Length; // 옵션별 가변 높이
             float height=Clamp(30+lines*24,104,310); // 접힌 비교와 상세 구분
             page.Shift("tip",king!=null || hand!=null || capture ? 355 : Clamp(pointer.x+22,12,692),king!=null ? 148 : hand!=null ? 62 : capture ? 120 : Clamp(pointer.y-height-12,12,700-height)); // 화면 밖으로 벗어나지 않게 처리

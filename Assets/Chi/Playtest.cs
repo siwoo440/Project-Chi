@@ -178,7 +178,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     System.Collections.IEnumerator Shot(string title) // 실제 화면 저장
     {
         example = title; // 장면 기록
-        if (title!="warning") // 폐기 경고 예외
+        if (title!="warning" && title!="auto-salvage") // 폐기 경고 예외
         {
             notice = 0; // 기존 안내 정리
         }
@@ -612,9 +612,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         var other=Make(1,2,1); // 소모품
         other.locked=true; // 잠금
         Check(Partner(baseItem)==null,"잠금 재료 제외"); // 보호
+        other.mods=1|4; // 재료의 공격 및 체력 옵션
         other.locked=false; // 해제
         pointer=Slot(0).center; // 칸 선택
         yield return Shot("fusion"); // 안내 기록
+        Check(page["description"].text.text.Contains("사라질 옵션") && page["description"].text.text.Contains("체력 +6"),"합성 재료 옵션 노출"); // 합성 전 안내 확인
         Fuse(baseItem); // 실제 합성
         Check(baseItem.tier==3 && baseItem.level==2 && At(1)==null && report.fusions==1,"합성과 가공 보존"); // 결과
         hovered=null; // 선택 해제
@@ -636,7 +638,14 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Release(keep,Bin.center); // 폐기 방지
         Release(keep,page.Area("salvage").center); // 분해 방지
         BeginJob(keep,2); // 파손 방지
-        Make(4,1,Belt).pos=0.01f; // 자동 분해 대상
+        var recycle=Make(4,1,Belt); recycle.pos=1.85f; // 분해 경계
+        Transport(0.1f); // 2초 전 경고
+        Check(note.Contains("자동 분해 예정") && note.Contains("철 2"),"자동 회수량 안내"); // 표기 검사
+        NextScrapRule(); Check(note.Contains("폐기"),"분해 해제 즉시 경고 갱신"); // 설정 변경
+        NextScrapRule(); NextScrapRule(); // 고급 포함으로 복원
+        yield return Shot("auto-salvage"); // 청록 표시
+        Check(page["alert"].rect.gameObject.activeInHierarchy && page["note"].text.text.Contains("철 2"),"분해 예고 화면 반영"); // 화면 표시 확인
+        recycle.pos=0.01f; // 자동 분해 대상
         hand=Make(1,0,Belt); // 집은 장비 보호
         Transport(0.1f); // 회수 진행
         Check(At(0)==keep && report.salvaged==1 && iron==5 && items.Contains(hand),"잠금과 선택 보호"); // 검증
