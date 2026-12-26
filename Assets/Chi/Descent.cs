@@ -5,6 +5,19 @@ public sealed partial class Chi : MonoBehaviour // 숲에서 광산으로
     bool choosingWeapon; // 광산 첫 보상 선택
     static readonly int[] heirlooms={7,10,15,18,11,9}; // 각 직업 전용 세 번째 후보
     int MineGift(int index)=>index==0?27:index==1?28:heirlooms[Mathf.Max(0,role)]; // 후보 번호
+    int PromotionGain(Item it) // 광산에서 뒤처진 기사·사냥꾼의 기본 무기 보정
+    {
+        bool starter=role==0 && it.type==1 || role==2 && it.type==4; // 직업과 장비를 함께 확인
+        return starter?Mathf.Max(4,7-Mathf.Max(0,it.bonus)):4; // 기존 가공이 높을수록 추가 지원 축소
+    }
+    string PromotionNote(Item it) // 확인 전 실제 등급과 기본 공격력 비교
+    {
+        if(it==null) return "승급할 무기를 착용하지 않았습니다"; // 맨손
+        if(it.tier>=4) return "최고 등급 무기입니다"; // 전설
+        int gain=PromotionGain(it); // 추가 가공량
+        var next=new Item{type=it.type,level=it.level,bonus=it.bonus+gain,tier=Mathf.Max(2,it.tier+1)}; // 선택 전 복사
+        return $"{gear[it.type].name} 승급     {Grades[it.tier]} → {Grades[next.tier]}      공격 {Rating(it)} → {Rating(next)}      가공 +{gain}"; // 숫자로 안내
+    }
     void EquipGift(int pick) // 하나만 선택
     {
         if(!choosingWeapon || pick<0 || pick>3) return; // 중복 및 잘못된 입력 거부
@@ -13,7 +26,7 @@ public sealed partial class Chi : MonoBehaviour // 숲에서 광산으로
             var w=At(12); // 착용 중 장비
             if(w==null || w.tier>=4) return; // 대상 확인
             w.tier=Mathf.Max(2,w.tier+1); // 최소 희귀 등급
-            w.bonus+=4; Imbue(w); // 기존 제작 수치 유지
+            w.bonus+=PromotionGain(w); Imbue(w); // 기존 제작 수치 유지
         }
         else Imbue(Make(MineGift(pick),2,Queue)); // 선택한 장비 한 개만 공급
         choosingWeapon=false; // 일반 특성 화면으로 이동
@@ -33,7 +46,7 @@ public sealed partial class Chi : MonoBehaviour // 숲에서 광산으로
         }
         var w=At(12); // 승급 조건
         page["gift3"].button.interactable=w!=null && w.tier<4; // 최대 등급은 제외
-        page.Label("gift3Text",w==null?"착용 무기 없음":w.tier==4?"최고 등급":"기존 "+gear[w.type].name+" 승급    ·    최소 희귀, 등급 +1 및 가공 +4"); // 대안
+        page.Label("gift3Text",PromotionNote(w)); // 확정 전후 수치
     }
     float collapse; // 낙석까지 남은 시간
     void Descend() // 보상과 장비를 보존하는 전환

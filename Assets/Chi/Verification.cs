@@ -128,6 +128,15 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         SaveRun(); ResetRun(); ResumeRun(); // 설정이 다른 경우
         Check(difficulty==2 && ResumeLabel().Contains("시련"),"난이도 복구"); // 도전 중 변경 방지
         Debug.Log("CHI_DAY93_LEVEL_OK"); // 비교 완료
+        foreach(int job in new[]{0,2,4}) // 추가 지원과 기존 보상 비교
+        {
+            ResetRun(); mode="play"; BeginRole(job); var blade=At(12); // 기본 장비
+            int gain=job==4?4:7; // 무가공 보정
+            Check(PromotionNote(blade).Contains("가공 +"+gain) && blade.bonus==0,"승급 미리보기 원본"); // 선택 전 원본 보호
+            blade.bonus=5; Check(PromotionGain(blade)==4,"가공 보존"); // 기본 상승은 항상 4
+            blade.bonus=0; cleared=true; Descend(); EquipGift(3); // 실제 승급
+            Check(blade.bonus==gain && blade.tier==2 && At(12)==blade,"기본 무기 승급 실적"); // 승급 수치
+        }
         CheckMotion(); // 전투 거리와 복귀 검사
         CheckAutoRoll(); // 자동 뽑기 대기와 재개 검사
         Rng.InitState(211); // 재현 가능한 난수
