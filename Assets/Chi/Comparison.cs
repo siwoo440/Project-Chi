@@ -87,7 +87,9 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
             int after=ActiveMask(); // 교체한 세트
             for(int i=0;i<5;i++) // 종류별 비교
             {
-                if(((active^after)&(1<<i))!=0) changes+="  "+setNames[i]+(SetActive(i)?" 완성":" 해제"); // 변동만 추가
+                if(((active^after)&(1<<i))==0) continue; // 효과가 바뀌는 세트만 표시
+                bool gain=SetActive(i); // 장착 후 완성 여부
+                changes+=(gain?"\n<color=#79F7C2>완성   ":"\n<color=#FFA18D>해제   ")+setNames[i]+"   ·   "+benefits[i]+(gain?" 획득":" 소멸")+"</color>"; // 기존 효과 손실과 신규 효과 분리 // 변동만 추가
             }
             string core=$"공격 {Delta(power,Power)}    방어 {Delta(guard,Guard)}    체력 {Delta(life,MaxHp)}"; // 생존과 화력
             string rate=$"기본 초당 피해 {Delta(dps,BaseDps)}"+changes; // 장비 조합

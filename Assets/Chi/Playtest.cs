@@ -661,6 +661,10 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         yield return Shot("sets"); // 기사단 효과
         Check(page["benefit0"].text.text.Contains("적용 중") && setsOpen,"세트 현황"); // 표시 확인
         Press("closeSets","play"); // 복귀
+        var swapAxe=hand=Make(2,1,0); pointer=Slot(12).center; // 세트 일부를 교체할 때 미리보기
+        yield return Shot("set-loss"); // 기사단 방어력 손실 안내
+        Check(page["description"].text.text.Contains("해제   기사단") && SetActive(0),"교체 전 효과 손실 표시"); // 비교 중 장비 유지
+        EndDrag(); items.Remove(swapAxe); // 임시 도끼 회수
         At(12).magic=37; report.stardust=1; // 두 저주와 화염
         yield return Ready(); // 이전 세트 패널 닫기
         Press("merchant","play"); // 상점 열기
@@ -669,10 +673,15 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Press("cleanse","play"); Press("refine","play"); // 교환 수행
         StoreAction("cleanse"); StoreAction("refine"); // 연속 입력
         Check(clock==frozen && At(12).magic==1 && gold==paid-20 && stones==ore+2 && report.stardust==0,"정화 및 중복 차감"); // 효과 확인
-        hp-=33; int had=iron; // 물약 여유
+        hp=MaxHp-1; // 체력이 거의 가득 찬 상태
+        yield return Shot("small-heal"); // 실제 회복량 촬영
+        Check(page["buy0Text"].text.text.Contains("체력 +1  ·  1회") && HealGain==1,"초과 회복 사전 안내"); // 결제 전 확인
+        hp=MaxHp-33; int had=iron; // 물약 여유
         yield return Shot("merchant"); // 물품 정보
         Press("buy0","play"); Press("buy1","play"); StoreAction("buy0"); // 같은 구간 추가 구매 시도
         Check(hp==MaxHp-8 && iron==had+3 && gold==paid-67,"상인 회복 한도와 재료 구매"); // 결제 검사
+        TraderView(); // 구매 반영
+        Check(page["buy0Text"].text.text.Contains("0회") && !page["buy0"].button.interactable,"구간당 한 번만 회복"); // 수량 확인
         Press("closeTrade","play"); // 닫기
         ResetRun(); // 원래 장비
         yield return Ready(); // 갱신 // 화면 검사

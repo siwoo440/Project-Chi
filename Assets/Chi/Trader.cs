@@ -18,7 +18,8 @@ public sealed partial class Chi // 교환과 정화
         return false; // 일반 입력
     }
     static readonly int[] prices={35,12,20,30}; // 회복, 철, 가루, 강화석
-    static readonly string[] wares={"체력 +25","철 +3","마력 가루 +2","강화석 +1"}; // 수령량
+    static readonly string[] wares={"회복","철 +3","마력 가루 +2","강화석 +1"}; // 수령량
+    int HealGain=>Mathf.Clamp(MaxHp-hp,0,25); // 실제로 채울 수 있는 체력
     int PotionFlag=>1<<((underground?4:0)+Mathf.Min(3,wave)); // 각 지역 세 웨이브와 보스 전 정비
     string Limit(int id) // 불가 사유와 결제 조건 일치
     {
@@ -30,7 +31,7 @@ public sealed partial class Chi // 교환과 정화
     {
         if(id<0 || id>=prices.Length || Limit(id)!="") return; // 재검증
         gold-=prices[id]; // 결제
-        int gain=Mathf.Min(25,MaxHp-hp); // 실제 회복
+        int gain=HealGain; // 실제 회복
         if(id==0){hp+=gain; report.potions|=PotionFlag;} // 웨이브 잠금
         if(id==1) iron+=3; // 철
         if(id==2) dust+=2; // 가루
@@ -73,7 +74,8 @@ public sealed partial class Chi // 교환과 정화
         {
             string why=Limit(id); // 제한 사유
             page["buy"+id].button.interactable=why==""; // 구매 조건
-            page.Label("buy"+id+"Text",wares[id]+"\n"+(why==""?prices[id]+" G":why)); // 가격
+            string itemName=id==0?$"체력 +{HealGain}  ·  {((report.potions&PotionFlag)==0?1:0)}회":wares[id]; // 구매 전에 회복량과 구간 잔여량 확인
+            page.Label("buy"+id+"Text",itemName+"\n"+(why==""?prices[id]+" G":why)); // 가격
         }
         page.Label("stock",$"체력 {hp} / {MaxHp}     철 {iron}     가루 {dust}"); // 현재 보유량
         page.Label("funds",$"{gold:N0} G    ·    별가루 {report.stardust}    ·    강화석 {stones}"); // 자원
