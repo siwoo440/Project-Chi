@@ -35,6 +35,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         if(mode=="win" || mode=="dead") // 결과 표시 중
         {
+            if(RatingAction(command)) return; // 결과 평가 우선
             if(command=="moreRecord"){detailsOpen=true; return;} // 세부 기록
             if(detailsOpen){if(command=="summary") detailsOpen=false; return;} // 요약 버튼
         }
@@ -276,6 +277,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         else if (mode=="dead" || mode=="win") // 결과 화면
         {
+            RatingView(); // 직접 평가
             ShowReport(); // 진행 기록
         }
     }

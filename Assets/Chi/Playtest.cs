@@ -842,7 +842,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         Walkthrough(false,unarmedBoss:true); // 기본 철검 자동 전투
         Check(mode=="dead","맨손 보스전 패배 확인"); // 종료 상태 확인
+        PlayerPrefs.DeleteKey(FeelingKey); // 이전 시험 응답 제외
         yield return Shot("dead"); // 패배 화면
+        Press("rate","dead"); yield return Ready(); // 미선택
+        Check(!page["rateSave"].button.interactable,"평가 기본값 없음"); // 강제 선택 방지
+        Press("score5","dead"); yield return Ready(); Press("rateBack","dead"); yield return Ready(); // 취소
+        Check(!PlayerPrefs.HasKey(FeelingKey),"평가 취소"); // 저장되지 않음 // 패배 화면
         Press("moreRecord","dead"); // 사망 원인
         yield return Shot("failure"); // 상세
         Check(page["ending"].text.text.Contains("마지막 피해") && !string.IsNullOrEmpty(report.finalBlow),"패배 원인"); // 실제 기록
@@ -850,7 +855,15 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Press("restart","play"); // 재도전
         yield return Ready(); // 전투 준비
         Walkthrough(true); // 강화 장비 자동 전투
-        yield return Shot("win"); // 실제 완료 화면
+        yield return Shot("win"); // 승리
+        Press("rate","win"); yield return Ready(); Press("score2","win"); yield return Ready(); // 선택
+        Press("score3","win"); yield return Shot("rating"); // 선택 변경
+        Press("rateSave","win"); yield return Ready(); // 로컬 저장
+        Check(PlayerPrefs.GetString(FeelingKey).Contains("3/5 보통"),"변경 후 평가 저장"); // 결과
+        Press("rate","win"); yield return Shot("rating-history"); // 최근 기록
+        Press("rateClear","win"); yield return Ready(); // 삭제
+        Check(!PlayerPrefs.HasKey(FeelingKey) && PlayerPrefs.HasKey(SaveKey),"평가만 삭제"); // 본편 보호
+        Press("rateBack","win"); yield return Ready(); // 실제 완료 화면
         Press("title","title"); // 완료 후 메뉴 이동
         yield return Shot("continue"); // 이어하기 가능 메뉴
         Press("start","confirm"); // 저장 경고 버튼
