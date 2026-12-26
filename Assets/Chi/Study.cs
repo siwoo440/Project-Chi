@@ -2,11 +2,16 @@ using UnityEngine; // 기기 내 실습 기록
 public sealed partial class Chi // 동의한 회차만 측정
 {
     int attempts,misses,cancels; // 놓기와 명시적 취소를 분리
+    int wrongPick; // 목표와 다른 물건을 집은 횟수
+    float waited; // 조작이 불가능한 시간
+    string retryMessage=""; // 구체적인 실패 이유
     float retryUntil; // 잘못 놓은 직후 목표 안내
-    void CountPlacement(bool valid) // 실습의 네 장비 이동 단계
+    void CountPlacement(bool valid,bool wrongItem) // 실습의 네 장비 이동 단계
     {
-        if(!valid) retryUntil=clock+2; // 실패해도 원래 칸에서 다시 시도
+        retryUntil=valid?0:clock+2; // 성공 시 이전 경고 해제
+        retryMessage=wrongItem?"다른 장비입니다  ·  금빛 표시의 검을 집으세요":"위치가 다릅니다  ·  청록색 밑줄 칸에 놓으세요"; // 실패해도 원래 칸에서 다시 시도
         if(!measuring) return; // 동의 없는 실습은 숫자 수집 제외
+        if(wrongItem) wrongPick++; // 출발 물건 오류 우선 집계
         attempts++; // 왼쪽 버튼으로 직접 놓은 횟수
         if(!valid) misses++; // 목표 밖
     }
@@ -22,7 +27,7 @@ public sealed partial class Chi // 동의한 회차만 측정
         if(!measuring) return; // 기본 실습은 기록 안 함
         measuring=false; // 중단도 즉시 해제
         if(lesson!=11) return; // 단계 미완료
-        pendingStudy=$"실습 10단계 완료     ·     {clock:F1}초\n놓기 {attempts}회     목표 밖 {misses}회 ({100f*misses/Mathf.Max(1,attempts):F0}%)     취소 {cancels}회"; // 진행 시간
+        pendingStudy=$"실습 10단계 완료   ·   조작 {clock-waited:F1}초   ·   가공 대기 {waited:F1}초\n놓기 {attempts}회   ·   선택 오류 {wrongPick}회   ·   위치 오류 {misses-wrongPick}회   ·   취소 {cancels}회"; // 진행 시간
         studyOpen=true; // 저장 전 확인
     }
     bool StudyAction(string cmd) // 동의 창의 명령만 허용
@@ -59,7 +64,7 @@ public sealed partial class Chi // 동의한 회차만 측정
         if(!studyOpen) return; // 갱신 생략
         bool ready=pendingStudy!=""; // 완료 결과
         page.Label("studyHeadline",ready?"실습을 마쳤습니다":"조작 테스트"); // 화면 제목
-        page.Label("studyDescription",ready?"저장하면 이 기기의 최근 기록 한 건을 교체합니다.":"10단계를 직접 따라 하며 시간과 놓기, 목표 밖, 취소 횟수를 확인합니다."); // 동의 범위
+        page.Label("studyDescription",ready?"저장하면 이 기기의 최근 기록 한 건을 교체합니다.":"조작과 대기 시간, 놓기와 선택·위치 오류, 취소 횟수를 확인합니다."); // 동의 범위
         page.Label("studyTag",ready?"이번 결과   /   저장 전":"최근에 저장한 결과"); // 구분
         page.Label("studySummary",ready?pendingStudy:lastStudy==""?"저장된 기록이 없습니다":lastStudy); // 임시 결과 구분
         page.Label("studyGoText",ready?"기기에 저장":"측정 시작"); // 저장 전 확인

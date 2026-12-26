@@ -33,7 +33,7 @@ public sealed partial class Chi : MonoBehaviour // 장비 끌기와 놓기
         {
             if(lesson!=2 && lesson!=5 && lesson!=6 && lesson!=7) return; // 잠금 및 기술 단계 제외
             bool valid=it==practice && page.Area(focusKeys[lesson]).Contains(p); // 장비와 목적지 확인
-            CountPlacement(valid); // 시도 단위 기록
+            CountPlacement(valid,it!=practice); // 시도 단위 기록
             if(!valid) return; // 취소와 동일한 위치 복귀
         }
         if(it.locked && (Bin.Contains(p) || page.Area("salvage").Contains(p))) // 파괴 제한

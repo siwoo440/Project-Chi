@@ -515,6 +515,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         hand=practice; OnApplicationFocus(false); // 창 전환
         hand=practice; EndDrag(Slot(1).center); // 잘못 놓기
         Check(misses==1 && attempts==1 && cancels==1 && practice.slot==Belt,"목표 밖과 포커스 복귀 구별"); // 실제 대상
+        Release(reels[1],Slot(0).center); // 출발 장비가 다른 경우
+        Check(wrongPick==1 && misses==2 && At(0)==null,"출발과 도착 오류 분리"); // 잘못된 장비를 옮기지 않음
         yield return Shot("practice"); // 보관 안내
         Release(practice,Slot(0).center); // 보관
         PracticeTick(0); // 잠금
@@ -536,7 +538,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         Check(lesson==0 && mode=="title" && gems==5,"실습 수료"); // 완료
         yield return Ready(); // 메뉴 복귀
-        Check(attempts==5 && misses==1 && cancels==1 && pendingStudy.Contains("20%"),"실습 네 번과 실패 한 번"); // 분모 확인
+        Check(attempts==6 && misses==2 && cancels==1 && pendingStudy.Contains("위치 오류 1회") && Approximately(waited,2.5f),"실습 네 번과 두 오류 및 대기 시간 분리"); // 분모 확인
         Check(studyOpen && !PlayerPrefs.HasKey(StudyKey),"동의 전 기록 없음"); // 자동 저장 방지
         yield return Shot("study-result"); // 저장 안내
         Press("studyGo","title"); yield return Ready(); // 명시적 저장
