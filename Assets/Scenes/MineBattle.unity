@@ -24303,7 +24303,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\uC7A5\uBE44 \uBF51\uAE30 \xB7 \uBCF4\uC11D 1"
+  m_Text: "\uBF51\uAE30 \xB7 \uBCF4\uC11D 1"
 --- !u!114 &705795352
 MonoBehaviour:
   m_ObjectHideFlags: 0

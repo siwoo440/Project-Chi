@@ -189,6 +189,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         yield return null; // 표시 갱신 대기
         yield return new WaitForEndOfFrame(); // 그리기 완료 대기
+        foreach(var skin in page.surface.GetComponentsInChildren<ForgeButton>()) // 화면별 버튼 장식 연결
+        {
+            Check(skin.plate.sprite!=null && skin.disabled!=null && !skin.plate.raycastTarget,"버튼 입력과 그림 분리 "+skin.name); // 클릭 통과
+            Check(skin.caption.transform.GetSiblingIndex()>skin.plate.transform.GetSiblingIndex(),"버튼 글자 가림 "+skin.name); // 하이라키 순서
+        }
         Debug.Log("SCENE "+page.screen+" "+page.links.Length+" "+Screen.width+" "+Screen.height); // 실제 렌더링 확인
         yield return SaveScreen(page.GetComponentInParent<Canvas>(),title); // 현재 게임 화면 저장
     }
@@ -196,6 +201,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     {
         yield return new WaitForSecondsRealtime(1f); // 메뉴 표시까지 대기
         Check(mode=="title" && page.screen=="title","메인 메뉴 도착"); // 첫 화면
+        if(Array.IndexOf(Environment.GetCommandLineArgs(),"-chiStudy")>=0) Check(studyOpen && !measuring && page["studyShade"].rect.gameObject.activeInHierarchy,"동의 전 자동 실행 방지"); // 바로 가기
         Debug.Log("CHI_EXIT_OK pipeline="+(UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline?.name??"BuiltIn")); // 실제 렌더링 방식
         Application.Quit(0); // 정상 종료
     }
@@ -535,6 +541,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         yield return Shot("study-result"); // 저장 안내
         Press("studyGo","title"); yield return Ready(); // 명시적 저장
         Check(PlayerPrefs.GetString(StudyKey).Contains("10단계"),"실습 최근 기록"); // 실습 확인
+        yield return Shot("study-saved"); // 기록 관리
         Press("studyDelete","title"); yield return Ready(); // 삭제
         Check(!PlayerPrefs.HasKey(StudyKey),"실습 삭제"); // 삭제 확인
         Press("studyGo","play"); yield return Ready(); Press("skip","title"); yield return Ready(); // 중단
@@ -543,6 +550,8 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         yield return Ready(); // 설정
         Press("practice","play"); // 반복
         yield return Ready(); // 안내
+        Check(!measuring && !page["trialCounter"].rect.gameObject.activeInHierarchy,"기본 실습 측정 끔"); // 실습 종류
+        yield return Shot("practice-basic"); // 일반 실습
         Press("skip","title"); // 건너뛰기
         Check(lesson==0 && !PlayerPrefs.HasKey(SaveKey),"실습 종료와 본편 분리"); // 일반 도전과 분리
         yield return Ready(); // 복귀

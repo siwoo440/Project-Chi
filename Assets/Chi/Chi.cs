@@ -56,6 +56,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             }
             else Offer(); // 첫 선택
         }
+        if(mode=="title" && Array.IndexOf(Environment.GetCommandLineArgs(),"-chiStudy")>=0) // 실습 바로 가기
+        {
+            StudyAction("study"); // 동의 화면만 표시
+            Debug.Log("CHI_STUDY_READY"); // 사용자 기록과 분리된 진입 확인
+        }
         if(Array.IndexOf(Environment.GetCommandLineArgs(),"-chiExit")>=0) // 촬영 없이 부트와 메뉴만 검사
         {
             Application.runInBackground=true; // 검증 창이 가려져도 진행
