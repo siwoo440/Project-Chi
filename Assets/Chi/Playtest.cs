@@ -802,6 +802,15 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         glow=0; // 연출 정리
         king.hp = 224; // 단계 전환
         Boss(0.1f); // 부하 소환
+        Check(Approximately(SlamTime(1,0.5f),1.15f) && Approximately(SlamTime(0.7f,2),1),"둔화 중 강타 시각"); // 중도 해제와 유지 구분
+        float savedSlow=king.slow; king.slow=0; // 실제 1초 전
+        slam=1; shield=0.2f; cooldown[2]=12; // 방어막이 더 일찍 끝나는 경우
+        yield return Shot("ward-expiry"); // 만료 예고와 지면색
+        Check(page["landing"].image.color.r>0.8f && page["hazard1Text"].text.text.Contains("만료"),"방벽 만료 경고 일치"); // 위험 표시 확인
+        shield=1; Check(!Covered(1),"동시 만료는 위험"); // 경계값
+        shield=2; Threats(); // 방어 가능
+        Check(page["landing"].image.color.r<0.3f && page["hazard1Text"].text.text.Contains("유지"),"방벽 유지 표시 일치"); // 안전색 확인
+        shield=cooldown[2]=0; king.slow=savedSlow; // 포효 차단 후 상태 복원
         slam = 1.2f; // 강타 전조
         yield return Shot("phase"); // 강타
         Check(page["hazard1"].rect.gameObject.activeInHierarchy && page["hazard1Text"].text.text.Contains("강타"),"강타 표시"); // 보스 전조
