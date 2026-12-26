@@ -58,7 +58,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Step(1f/60); // 한 프레임 판정
         Victory(); // 지연된 승리 호출도 검사
         Check(mode=="dead" && !cleared && hp==0 && tokens==beforeTie && !PlayerPrefs.HasKey(SaveKey),"동시 사망 우선 처리"); // 중복 지급 및 무효 저장 방지
-        Debug.Log("CHI_DAY71_TIE_OK"); // 판정 기록
+        Debug.Log("CHI_TIE_OK"); // 판정 기록
         mode="play"; ResetRun(); // 뒤 시험 분리
         traits=255; // 여덟 효과 동시 적용
         Check(Power==18 && MaxHp==102 && Approximately(Speed,0.8f) && Approximately(Success(4),0.45f),"특성 수치"); // 능력치
@@ -122,12 +122,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Check(role==2 && At(12).magic==63 && At(12).mods==68 && report.stardust==2 && Limit(0)=="구매 완료","거래와 옵션 저장"); // 현재 지역 한도
         Check(report.strikes[4]==18 && report.injuries[0]==7 && report.finalBlow=="고블린 왕","피해 기록 복원"); // 집계
         Descend(); EquipGift(1); Check(At(12).mods==68 && (report.potions&PotionFlag)==0,"도전 유지와 구간별 구매 한도"); // 광산 입장
-        Debug.Log("CHI_DAY90_SAVE_OK"); // 자동 검증
+        Debug.Log("CHI_SAVE_OK"); // 자동 검증
         ResetRun(); mode="play"; difficulty=2; BeginRole(0); Spawn(7,4); // 시련
         Check(mobs[0].hp==625 && mobs[0].power==20 && LevelHealth(500,1)==425,"난이도 체력과 공격"); // 단계 비교
         SaveRun(); ResetRun(); ResumeRun(); // 설정이 다른 경우
         Check(difficulty==2 && ResumeLabel().Contains("시련"),"난이도 복구"); // 도전 중 변경 방지
-        Debug.Log("CHI_DAY93_LEVEL_OK"); // 비교 완료
+        Debug.Log("CHI_LEVEL_OK"); // 비교 완료
         foreach(int job in new[]{0,2,4}) // 추가 지원과 기존 보상 비교
         {
             ResetRun(); mode="play"; BeginRole(job); var blade=At(12); // 기본 장비

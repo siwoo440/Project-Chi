@@ -18,7 +18,6 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
         }
     }
     RunReport report; // 이번 도전
-    bool oldTempo; // 검증 전용 비교 조건
     bool switchGear; // 전략을 분리한 시험 조건
 
     void ManageSample(int step) // 실제 아이템으로만 진행하는 자동 검사
@@ -73,32 +72,27 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
     }
     void Benchmarks() // 실제 사용자 저장과 분리한 비교
     {
-        for(int phase=0;phase<2;phase++) // 변경 전후
+        for(int plan=0;plan<4;plan++) // 네 가지 장비 전략
         {
-            oldTempo=phase==0; // 간격만 전환
-            for(int plan=0;plan<4;plan++) // 세 전략
+            switchGear=plan==3; // 교체 실험
+            float seconds=0,remaining=0,losses=0; // 합계
+            int wins=0; // 성공 수
+            for(int seed=291;seed<311;seed++) // 같은 스무 난수
             {
-                switchGear=plan==3; // 교체 실험
-                float seconds=0,remaining=0,losses=0; // 합계
-                int wins=0; // 성공 수
-                for(int seed=291;seed<311;seed++) // 같은 스무 난수
+                Walkthrough(plan==1,plan>=2,seed,true); // 자동 스킬 동일
+                Check(mode=="win" || mode=="dead","시험 제한 시간"); // 미완료 제외
+                seconds+=clock; // 전투 시간
+                remaining+=hp; // 최종 체력
+                losses+=lost; // 소멸량
+                wins+=cleared?1:0; // 승패
+                if(plan==2) // 실제 결제 및 강화
                 {
-                    Walkthrough(plan==1,plan>=2,seed,true); // 자동 스킬 동일
-                    Check(mode=="win" || mode=="dead","시험 제한 시간"); // 미완료 제외
-                    seconds+=clock; // 전투 시간
-                    remaining+=hp; // 최종 체력
-                    losses+=lost; // 소멸량
-                    wins+=cleared?1:0; // 승패
-                    if(plan==2) // 실제 결제 및 강화
-                    {
-                        Check(report.rolls>0 && report.attempts==1,"장비 수급 시험"); // 진행 확인
-                    }
+                    Check(report.rolls>0 && report.attempts==1,"장비 수급 시험"); // 진행 확인
                 }
-                Debug.Log($"CHI_BENCH phase={phase} plan={plan} wins={wins}/20 seconds={seconds/20:F2} hp={remaining/20:F2} lost={losses/20:F2}"); // 비교 요약
             }
+            Debug.Log($"CHI_BENCH plan={plan} wins={wins}/20 seconds={seconds/20:F2} hp={remaining/20:F2} lost={losses/20:F2}"); // 비교 요약
         }
         switchGear=false; // 시험 상태 해제
-        oldTempo=false; // 기본값
         Debug.Log("CHI_BENCH_OK"); // 검증 완료
     }
 }

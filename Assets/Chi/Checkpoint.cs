@@ -105,7 +105,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             ResetRun(); // 임시 상태 초기화
             items.Clear(); // 시작 장비 제거
             underground=save.mine; // 구버전은 숲
-            if(underground) LoadRegion(2); // 광산 복원
+            if(underground) LoadRegion(); // 광산 복원
             items.AddRange(save.items); // 장비 복원
             pool.Clear(); // 해금 갱신 보류
             pool.AddRange(save.pool); // 이전 목록 복원

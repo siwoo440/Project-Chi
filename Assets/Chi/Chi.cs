@@ -141,7 +141,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Make(1,0,12); // 기본 철검 생성
         Wallet(); // 초기 자원 준비
         hp = MaxHp; // 체력 회복
-        LoadRegion(oldTempo?1:0); // 비교 시험이나 정규 숲
+        LoadRegion(); // 숲의 전투 편성
         poison = trap = 0; // 상태 해제
         mobs.Clear(); // 기존 적 정리
         cleared = false; // 지역 보상 초기화

@@ -30,9 +30,10 @@ public sealed partial class Chi : MonoBehaviour // 지역 선택과 데이터 �
     Region region; // 현재 편성
     int EnemyGoal => region.Count; // 표시와 검증 공통
     float SpawnGap => region.intervals[wave]; // 출현 간격
-    void LoadRegion(int index) // 실제 전투와 자동 검증 공통
+    void LoadRegion() // 실제 전투와 자동 검증 공통
     {
         mapData??=JsonUtility.FromJson<RegionTable>(Resources.Load<TextAsset>("Regions").text); // 자료 로드
+        int index=underground?1:0; // 진행 상태로 숲과 광산 선택
         var next=mapData.areas[index]; // 지정 지역
         if(!next.Valid()) throw new System.FormatException("지역 설정 오류 "+index); // 잘못된 진행 방지
         if(region?.foes!=next.foes) species=JsonUtility.FromJson<Bestiary>(Resources.Load<TextAsset>(next.foes).text).entries; // 변경 시 적 목록 교체
