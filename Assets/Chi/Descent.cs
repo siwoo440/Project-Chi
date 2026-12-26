@@ -53,6 +53,7 @@ public sealed partial class Chi : MonoBehaviour // 숲에서 광산으로
     {
         if(!cleared || underground || (mode!="win" && mode!="play")) return; // 중복 입장 금지
         EndDrag(); // 손에 든 장비 복귀
+        if(mode=="play" && !page.mine) SaveRest(); // 숲 정비 이후 장비와 가공 상태 반영
         underground=true; // 광산
         LoadRegion(); // 몬스터와 편성
         pool.Add(27); // 망치

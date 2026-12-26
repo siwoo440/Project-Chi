@@ -25,7 +25,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         motion = PlayerPrefs.GetInt("chi.motion",1)==1; // 배경 움직임 설정
         volume = PlayerPrefs.GetFloat("chi.volume",0.55f); // 소리 크기 복원
         musicVolume=Testing?0.55f:PlayerPrefs.GetFloat("chi.music",volume); // 이전 통합 음량 호환
-        vibration=Testing || PlayerPrefs.GetInt("chi.shake",motion?1:0)==1; // 기존 해제 유지
+        vibration=Testing || PlayerPrefs.GetInt("chi.shake",1)==1; // 기존 해제 유지
         speaker = GetComponent<AudioSource>(); // 기존 효과음 채널
         Compose(); // 재생 장치
         bell = AudioClip.Create("모루",7938,1,44100,false); // 짧은 효과음 생성
@@ -89,6 +89,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void Open(string screen) // 화면 이동
     {
+        if(screen=="title" && mode=="pause") SaveRest(); // 자유 정비 중 메뉴로 나갈 때 자동 저장
         back = mode; // 이전 화면 기억
         mode = screen; // 화면 전환
         notice = 0; // 전투 알림 숨김

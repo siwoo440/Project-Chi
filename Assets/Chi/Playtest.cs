@@ -895,12 +895,28 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Press("rateBack","win"); yield return Ready(); // 실제 완료 화면
         Press("title","title"); // 완료 후 메뉴 이동
         yield return Shot("continue"); // 이어하기 가능 메뉴
+        string safeRun=PlayerPrefs.GetString(SaveKey); // 정상 검사본 보존
+        PlayerPrefs.SetString(SaveKey,"{}"); // 필수 필드 누락
+        yield return Ready(); // 메뉴 갱신
+        Check(ResumeLabel()==null && SaveStatus()=="기록 손상" && !page["resume"].button.interactable,"손상 기록 구분"); // 진행 차단
+        PlayerPrefs.SetString(SaveKey,safeRun); // 정상 저장 복구
+        yield return Ready(); // 확인 화면 준비
         Press("start","confirm"); // 저장 경고 버튼
         yield return Shot("confirm"); // 기존 기록 확인
         Check(page["savedName"].text.text.Contains("숲"),"교체할 저장 이름"); // 확인 화면
         Press("back","title"); // 저장 유지
         yield return Ready(); // 메뉴 준비
         Press("resume","play"); // 저장 복원
+        yield return Ready(); // 정비 전투 씬의 버튼 연결을 기다림
+        Check(!page["q"].button.interactable && page["wait2"].text.text=="전투 전용","정비 기술 잠금"); // 정비에서 시전 금지
+        int restCoins=gold; gold--; // 정비 중 자원 변경
+        Press("pause","pause"); yield return Ready(); // 정비 종료 전 안내
+        Check(page["titleText"].text.text.Contains("저장"),"저장 안내"); // 종료 방식 명시
+        yield return Shot("rest-pause"); // 정비 정지 화면
+        Press("title","title"); yield return Ready(); // 저장 후 이동
+        Press("resume","play"); yield return Ready(); // 실제 메뉴로 재개
+        Check(gold==restCoins-1 && ResumeLabel().Contains(":"),"정비 자원과 저장 시각 복구"); // 보스 보상 중복 방지
+        gold=restCoins; // 비교 검사 자원 복구
         yield return Shot("rest"); // 자유 정비
         Check(report.rolls==0 && report.taken>0,"기록 저장 복원"); // 누적 피해 보존
         Check(traits!=0 && !choosing,"특성 저장 복원"); // 지역 완료

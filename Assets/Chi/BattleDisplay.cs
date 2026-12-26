@@ -147,11 +147,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             Icon("product"+i,job!=null && job.remaining<=0 ? job : null); // 완료 장비
             page.Fill("recast"+i,1-cooldown[i]/Max(0.01f,recast[i])); // 시전 시점의 대기 시간
             page["skill"+i].image.uvRect=new Rect(portrait/6f,(2-i)/3f,1f/6,1f/3); // 분리된 테두리는 유지
-            page["skill"+i].image.color = cooldown[i]>0 ? Color.gray : Color.white; // 그림만 어둡게 표시
+            page["qwe"[i].ToString()].button.interactable=!cleared; // 정비가 끝나면 기술 복구
+            page["skill"+i].image.color = cleared || cooldown[i]>0 ? Color.gray : Color.white; // 그림만 어둡게 표시
             string label = "QWE"[i]+"  "+ArtName(i); // 스킬 구분
             page.Label("qwe"[i]+"Text",label); // 기술명 고정
-            page.Label("wait"+i,cooldown[i]>0 ? cooldown[i].ToString("0.0")+"초" : "준비"); // 대기 시간 전용 줄
-            page["wait"+i].text.color=cooldown[i]>0?new Color32(255,191,113,255):new Color32(123,218,186,255); // 상태 구분
+            page.Label("wait"+i,cleared?"전투 전용":cooldown[i]>0 ? cooldown[i].ToString("0.0")+"초" : "준비"); // 대기 시간 전용 줄
+            page["wait"+i].text.color=cleared?Color.gray:cooldown[i]>0?new Color32(255,191,113,255):new Color32(123,218,186,255); // 상태 구분
         }
         ForgeEffects(); // 가공과 폐기 상태
         page.Show("cast",glow>0 && hand==null); // 기술 연출 표시

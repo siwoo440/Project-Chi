@@ -248,6 +248,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             if(touring) page.Label("stage","수정 광산  ·  탐방"); // 임시 입장
             PracticeView(); TraderView(); // 전투와 제작 갱신
         }
+        else if(mode=="pause" && cleared) page.Label("titleText","정비 저장 후 메뉴로"); // 나가기 전 저장 여부 안내
         else if(mode=="town") TownView(); // 마을 배치
         else if (mode=="title") // 시작 화면
         {
@@ -256,11 +257,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             page.Shift("emblem",0,motion?Sin(Time.unscaledTime*1.8f)*3:0); // 은은한 로고 움직임
             string saved=ResumeLabel(); bool canResume=saved!=null; // 저장 확인
             page["resume"].button.interactable = canResume; // 사용 가능 상태
-            page.Label("resumeText",canResume ? "이어하기\n<size=15>"+saved+"</size>" : "이어하기   ·   저장 없음"); // 버튼 안내
+            page.Label("resumeText",canResume ? "이어하기\n<size=15>"+saved+"</size>" : "이어하기   ·   "+SaveStatus()); // 버튼 안내
         }
         else if(mode=="confirm") // 덮어쓰는 기록 명시
         {
-            page.Label("savedName",ResumeLabel()??"불러올 수 없는 저장 기록"); // 삭제 대상
+            page.Label("savedName",ResumeLabel()??SaveStatus()); // 삭제 대상
         }
         else if (mode=="options") // 설정 화면
         {
