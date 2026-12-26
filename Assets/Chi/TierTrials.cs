@@ -20,6 +20,17 @@ public sealed partial class Chi // 두 번째 시드 집합
             }
             Debug.Log($"CHI_TIER {levels[level]} wins={total}/120 jobs={string.Join(",",wins)} firstLoss={early} hpPerRun={health/120f:F1}"); // 사망은 생존 체력 0으로 계산
         }
+        foreach(int job in new[]{0,5}) // 근접 직업은 방어 시점을 바꿔 교차 확인
+        {
+            int wins=0; // 일반 적 공격 직전 방어와 포효 차단 검사
+            for(int seed=501;seed<=520;seed++) // 비교 시험과 같은 난수
+            {
+                Walkthrough(false,true,seed,true,false,job,2,true,true); // 시련 대응 시험
+                Check(mode=="win" || mode=="dead","대응형 전투 종결"); // 제한 시간 안에 완료
+                if(cleared) wins++; // 성공 누적
+            }
+            Debug.Log($"CHI_TIER_REACT {roles[job]} {wins}/20"); // 조작 전략별 기록
+        }
         Debug.Log("CHI_TIERS_OK"); // 전체 검사
     }
 }

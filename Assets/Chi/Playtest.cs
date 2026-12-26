@@ -75,7 +75,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         Debug.Log("CHI_ROLES_OK"); // 전체 확인
     }
-    void Walkthrough(bool equipped,bool useDrops=false,int seed=291,bool batch=false,bool unarmedBoss=false,int job=-1,int level=0,bool vary=false) // 숲 전투 자동 진행
+    void Walkthrough(bool equipped,bool useDrops=false,int seed=291,bool batch=false,bool unarmedBoss=false,int job=-1,int level=0,bool vary=false,bool reactive=false) // 숲 전투 자동 진행
     {
         Rng.InitState(seed); // 재현용 난수
         mode = "play"; // 진행 시작
@@ -121,11 +121,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
                 {
                     Cast(0); // 회전 베기
                 }
-                if (cooldown[1]==0) // 제어 가능
+                if (cooldown[1]==0 && (!reactive || king==null || roar<=2.2f)) // 비교군은 포효 차단을 우선
                 {
                     Cast(1); // 빙결 사슬
                 }
-                if (cooldown[2]==0 && (wave<3 || king!=null && king.delay<1)) // 방어 시점
+                bool incoming=mobs.Exists(m=>m.x<=m.reach+0.1f && m.delay>0 && m.delay<=0.45f) || phaseTwo && slam<0.75f; // 피격 직전 방벽 사용 조건
+                if (cooldown[2]==0 && (reactive?incoming:wave<3 || king!=null && king.delay<1)) // 방어 시점
                 {
                     Cast(2); // 방벽 사용
                 }

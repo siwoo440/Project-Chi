@@ -25,7 +25,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         if(role==5) // 도적 연타
         {
             pending+=hits%3==0?6:0; // 같은 적 세 번째 공격 추가 피해
-            if(riposte) pending+=Max(6,Power); // 회피 성공 후 추가 피해
+            if(riposte) // 첫 유효 명중에서 반격
+            {
+                pending+=Max(6,Power); // 반격 피해
+                if(hp>0 && hp<MaxHp){hp++; Pop(370+HeroStep,"회복 +1",3);} // 반격에 성공하면 한 칸 회복
+            }
             riposte=false; // 공격 한 번에 소모
         } // 추가 타격까지 합산
         target.hp -= EffectiveHit(pending,fired,target.kind); // 주 대상 피해

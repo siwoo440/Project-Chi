@@ -36,6 +36,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         hp = Max(0,hp-Max(1,FloorToInt(Damage(amount,Guard)*(shield>0 ? WardRatio : 1)))); // 피해만큼 체력 감소
         report.taken+=before-hp; RecordInjury(before-hp,source); // 실제 피격 피해
         Pop(370+HeroStep,"-"+(before-hp),2); // 방어와 방벽 반영
+        RecoverOnGuard(); // 피해와 회복 기록 분리
         if (hp == 0) // 패배 확인
         {
             Defeat(); // 진행 중단

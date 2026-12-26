@@ -11,8 +11,18 @@ public sealed partial class Chi // 같은 키로 같은 역할 수행
     };
     string ArtName(int i)=>arts[Mathf.Max(0,role),i]; // 실습과 기본 동작은 기사
     float WardRatio=>role==0?0.28f:role==3?0.32f:0.4f; // 방벽 피해 배율
+    bool guardedHeal; // 기사 방벽마다 첫 유효 방어 한 번만 회복
+    void RecoverOnGuard() // 방어 성공 보상
+    {
+        if(!guardedHeal || role!=0 || shield<=0 || hp<=0) return; // 사망 및 미방어 제외
+        guardedHeal=false; // 중복 처리 방지
+        int gain=Mathf.Min(2,MaxHp-hp); // 실제로 회복 가능한 양
+        hp+=gain; // 남은 체력 한도 반영
+        Pop(370+HeroStep,"회복 +"+gain,3); // 방어 성공 안내
+    }
     void Ward() // 방어 스킬별 부가 효과
     {
+        guardedHeal=role==0; // 다음 방어에서만 발동
         shield=role==3?4:3; // 마법사 방벽 연장
         if(role==1 && hp*2<=MaxHp) hp=Mathf.Min(MaxHp,hp+7); // 불굴의 회복
         if(role==4) hp=Mathf.Min(MaxHp,hp+4); // 응급 수리

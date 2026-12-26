@@ -7,7 +7,7 @@ public sealed partial class Chi : MonoBehaviour // 마을 거점
     int nextRole,role=-1; // 다음 도전과 현재 직업
     static readonly string[] roles={"기사","광전사","사냥꾼","마법사","대장장이","도적"}; // 여섯 직업
     static readonly int[] starters={1,2,4,5,11,0}; // 주무기
-    static readonly string[] talents={"방어 +2","공격 +20% · 최대 체력 -10","사거리 +1 · 원거리 관통","스킬 피해 +25%","초기 철 +3 · 골드 +20","회피 +15%p · 연타와 반격"}; // 고유 효과
+    static readonly string[] talents={"방어 +2 · 첫 방어 회복 +2","공격 +20% · 최대 체력 -10","사거리 +1 · 원거리 관통","스킬 피해 +25%","초기 철 +3 · 골드 +20","회피 +15%p · 반격 회복 +1"}; // 고유 효과
     void PickRole(int id) // 다음 도전에 적용
     {
         nextRole=id; // 선택 표시
