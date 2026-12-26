@@ -33,9 +33,9 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         var m = new Mob(); // 개별 적 생성
         m.kind = kind; // 그림 번호
         var data = species[kind]; // 적 수치 선택
-        m.hp = m.limit = data.hp; // 체력 설정
+        m.hp = m.limit = LevelHealth(data.hp,difficulty); // 체력 설정
         m.speed = data.speed; // 접근 속도
-        m.power = data.power; // 기본 공격력
+        m.power = LevelPower(data.power,difficulty); // 기본 공격력
         m.armor = data.armor; // 기본 방어력
         m.x = x; // 시작 거리
         mobs.Add(m); // 목록 등록

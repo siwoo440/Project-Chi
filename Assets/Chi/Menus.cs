@@ -47,6 +47,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         PlayerPrefs.DeleteKey(SaveKey); // 이전 런 무효화
         PlayerPrefs.Save(); // 변경 기록
         ResetRun(); // 새 도전
+        difficulty=nextDifficulty; // 새로 시작할 때만 반영
         BeginRole(nextRole); // 직업과 주무기
         Offer(); // 시작 장비와 재화 지급
         mode = "play"; // 전투 시작
@@ -60,6 +61,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         }
         if (Keyboard.current?.escapeKey.wasPressedThisFrame==true) // 메뉴 단축키
         {
+            if(pickingLevel){pickingLevel=false; return;} // 선택 취소
             if(detailsOpen){detailsOpen=false; return;} // 상세 기록 닫기
             if(mode=="town") // 마을에서 나가기
             {

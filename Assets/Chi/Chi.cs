@@ -36,6 +36,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         achieved=Testing?0:PlayerPrefs.GetInt(Key("chi.done")); // 달성 기록
         claimed=Testing?0:PlayerPrefs.GetInt(Key("chi.paid")); // 수령 기록
         nextRole=Testing?0:Mathf.Clamp(PlayerPrefs.GetInt(Key("chi.role")),0,5); // 선택 기록
+        nextDifficulty=Testing?0:Clamp(PlayerPrefs.GetInt("chi.difficulty",0),0,2); // 새 게임 기본값
         if(!Testing) LoadGrowth(); // 마을 복원
         tokens = PlayerPrefs.GetInt(Key("chi.tokens")); // 해금 재료 복구
         unlocks = PlayerPrefs.GetInt(Key("chi.unlocks")); // 무기 목록 복구
@@ -46,6 +47,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         ResetRun(); // 플레이 데이터 준비
         if(mode=="play" && !Testing) // 전투 장면 직접 실행
         {
+            difficulty=nextDifficulty; // 직접 전투 씬 실행
             BeginRole(nextRole); // 편집기에서 직업 적용
             if(page.mine) // 광산 씬 단독 실행
             {
@@ -96,6 +98,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
 
     void ResetRun() // 새 도전 준비
     {
+        difficulty=0; pickingLevel=false; // 체험과 구버전 기본값
         underground=touring=false; // 초입
         role=-1; // 기본 검증과 실습은 직업 효과 제외
         scrapRule=0; // 자동 분해는 직접 활성화

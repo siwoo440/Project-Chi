@@ -123,6 +123,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Check(report.strikes[4]==18 && report.injuries[0]==7 && report.finalBlow=="고블린 왕","피해 기록 복원"); // 집계
         Descend(); EquipGift(1); Check(At(12).mods==68 && (report.potions&PotionFlag)==0,"도전 유지와 구간별 구매 한도"); // 광산 입장
         Debug.Log("CHI_DAY90_SAVE_OK"); // 자동 검증
+        ResetRun(); mode="play"; difficulty=2; BeginRole(0); Spawn(7,4); // 시련
+        Check(mobs[0].hp==575 && mobs[0].power==19 && LevelHealth(500,1)==425,"난이도 체력과 공격"); // 단계 비교
+        SaveRun(); ResetRun(); ResumeRun(); // 설정이 다른 경우
+        Check(difficulty==2 && ResumeLabel().Contains("시련"),"난이도 복구"); // 도전 중 변경 방지
+        Debug.Log("CHI_DAY93_LEVEL_OK"); // 비교 완료
         CheckMotion(); // 전투 거리와 복귀 검사
         CheckAutoRoll(); // 자동 뽑기 대기와 재개 검사
         Rng.InitState(211); // 재현 가능한 난수

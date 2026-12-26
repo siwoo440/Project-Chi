@@ -14,6 +14,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         public int hp,gold,gems,iron,dust,stones,serial,lost; // 체력과 재화 및 번호
         public RunReport report; // 도전 내역
         public bool mine; // 완료 지역
+        public int challenge; // 난이도
         public int jobIndex; // 구버전 0은 직업 없음
         public int traits; // 이번 도전 선택
         public float feed,clock,travel; // 진행 시간
@@ -26,6 +27,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         var save = new Snapshot(); // 저장 대상 생성
         save.report=report; // 누적 저장
         save.mine=underground; // 지역 저장
+        save.challenge=difficulty; // 이어하기용
         save.jobIndex=role+1; // 이전 저장 호환
         save.traits=traits; // 선택 결과
         save.hp = hp; // 현재 체력
@@ -48,7 +50,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     bool GoodSave(Snapshot save) // 복원 전 검사
     {
         if(save==null || save.items==null || save.pool==null || save.hp<=0) return false; // 사망 저장 거부
-        if(save.jobIndex<0 || save.jobIndex>6 || save.traits<0 || save.traits>255 || save.gold<0 || save.gems<0 || save.iron<0 || save.dust<0 || save.stones<0 || save.lost<0) return false; // 범위 검사
+        if(save.challenge<0 || save.challenge>2 || save.jobIndex<0 || save.jobIndex>6 || save.traits<0 || save.traits>255 || save.gold<0 || save.gems<0 || save.iron<0 || save.dust<0 || save.stones<0 || save.lost<0) return false; // 범위 검사
         if(float.IsNaN(save.clock) || float.IsInfinity(save.clock) || save.clock<0 || !(save.feed>=0 && save.feed<1000) || !(save.travel>=0 && save.travel<1000000)) return false; // 시간 검사
         int selectedCount=0; // 보유 특성 수
         for(int i=0;i<8;i++) if((save.traits&(1<<i))!=0) selectedCount++; // 특성 비트
@@ -76,7 +78,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         try // 구버전과 잘못된 자료도 검사
         {
             var file=JsonUtility.FromJson<Snapshot>(source); // 원본 읽기
-            if(GoodSave(file) && file.pool.Count>=10 && UniqueSlots(file)) savedRegion=(file.mine?"수정 광산":"왕국 외곽 숲")+" 완료 · 자유 정비"; // 진행 위치
+            if(GoodSave(file) && file.pool.Count>=10 && UniqueSlots(file)) savedRegion=(file.mine?"수정 광산":"왕국 외곽 숲")+" 완료 · "+levels[file.challenge]; // 진행 위치
         }
         catch(ArgumentException){return null;} // 손상 파일 거부
         return savedRegion; // 버튼 설명
@@ -110,6 +112,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             report=save.report??new RunReport(); // 이전 저장 호환
             if(report.strikes?.Length!=29) report.strikes=new int[29]; // 기존 기록 호환
             if(report.injuries?.Length!=24 || report.sources?.Length!=24){report.injuries=new int[24]; report.sources=new string[24];} // 손상된 세부 항목만 초기화
+            difficulty=save.challenge; // 메뉴 설정과 별개
             role=Clamp(save.jobIndex-1,-1,5); // 도전 직업 복원
             traits=save.traits&255; // 기존 저장은 0으로 복원
             hp = save.hp; // 체력 복원

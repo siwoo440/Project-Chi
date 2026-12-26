@@ -13,7 +13,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 결과 표시
             page["ground"+i].image.texture=page.deepTrack; // 지면
         }
         page.Label("outcome",win?region.title+" 완료":"모험 종료"); // 지역 결과
-        page.Label("route",region.title+"    /    "+(role<0?"모험가":roles[role])+"    /    "+(wave>=3?"보스전":(wave+1)+"웨이브")); // 여정
+        page.Label("route",levels[difficulty]+"    /    "+region.title+"    /    "+(role<0?"모험가":roles[role])+"    /    "+(wave>=3?"보스전":(wave+1)+"웨이브")); // 여정
         page.Label("duration",$"{(int)clock/60:00} : {(int)clock%60:00}"); // 시간
         page.Label("progress",$"{kills} / {EnemyGoal}"); // 지역 처치 수
         if(win) // 광산 클리어 시 두 버튼 재정렬

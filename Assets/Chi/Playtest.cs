@@ -343,7 +343,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         page.Bind(); // 같은 씬의 요소 다시 연결
         Check(page["castle0"].origin==originalCastle,"배경 기준 위치 보존"); // 이동 거리 누적 검사
         Refresh(); // 현재 시간에 맞게 배경 복원
-        yield return Shot("title"); // 시작 화면
+        yield return Shot("title"); // 최초 메뉴
+        Press("tierMenu","title"); yield return Shot("difficulty"); // 세 단계
+        Press("levelPick2","title"); yield return Ready(); // 시련
+        Check(nextDifficulty==2 && difficulty==0,"메뉴 선택과 현재 도전 분리"); // 적용 범위
+        Press("tierMenu","title"); yield return Ready(); Press("levelPick0","title"); yield return Ready(); // 시작 화면
         Check(page.surface.Find("개발사")==null,"이전 하단 문구 삭제"); // 시작 화면 서명 확인
         Check(page["start"].rect.parent.GetComponent<UnityEngine.UI.RawImage>()==null,"메뉴 바탕 삭제"); // 큰 패널 제거 검사
         foreach (string key in "collection help credits".Split(' ')) // 상단 바로가기
