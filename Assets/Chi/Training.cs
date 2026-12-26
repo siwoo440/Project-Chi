@@ -15,7 +15,10 @@ public sealed partial class Chi : MonoBehaviour // 저장과 분리한 실습
         var area=page.Area(focusKeys[lesson]); // 실제 영역
         page.Shift("focusMark",area.x,area.yMax-4); // 아래쪽 강조
         page["focusMark"].rect.sizeDelta=new Vector2(area.width,4); // 폭
-        page.Label("guide",guides[lesson]); // 한 가지 목표
+        string prompt=clock<retryUntil?"다시 시도   ·   ":""; // 원래 자리에서 재시도
+        page.Label("guide",prompt+guides[lesson]); // 목표 안내
+        page.Show("trialCounter",measuring); // 측정 동의한 실습에서만
+        if(measuring) page.Label("trialStats",$"측정 중    {clock:F1}초       놓기 {attempts}회       목표 밖 {misses}회       취소 {cancels}회"); // 실시간 집계 // 한 가지 목표
         page.Label("lessonStep",lesson+" / 10"); // 진행 상황 분리
         page.Fill("lessonMeter",lesson/10f); // 안내
     }
@@ -54,6 +57,7 @@ public sealed partial class Chi : MonoBehaviour // 저장과 분리한 실습
         {
             ResetRun(); // 연습 세션
             mode="play"; // 실습 화면
+            attempts=misses=cancels=0; retryUntil=0; // 이번 회차 초기화
             lesson=1; // 첫 과제
             return true; // 전환 완료
         }

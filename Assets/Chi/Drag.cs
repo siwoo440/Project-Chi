@@ -29,7 +29,13 @@ public sealed partial class Chi : MonoBehaviour // 장비 끌기와 놓기
     }
     void Release(Item it,Vector2 p) // 입력한 목적지에만 이동
     {
-        if(lesson>0 && (it!=practice || lesson!=2 && lesson!=5 && lesson!=6 && lesson!=7 || !page.Area(focusKeys[lesson]).Contains(p))) return; // 연습 목적지만 허용
+        if(lesson>0) // 실습 중 직접 놓기
+        {
+            if(lesson!=2 && lesson!=5 && lesson!=6 && lesson!=7) return; // 잠금 및 기술 단계 제외
+            bool valid=it==practice && page.Area(focusKeys[lesson]).Contains(p); // 장비와 목적지 확인
+            CountPlacement(valid); // 시도 단위 기록
+            if(!valid) return; // 취소와 동일한 위치 복귀
+        }
         if(it.locked && (Bin.Contains(p) || page.Area("salvage").Contains(p))) // 파괴 제한
         {
             Tell("잠긴 장비입니다  ·  L로 해제"); // 안내
@@ -89,6 +95,11 @@ public sealed partial class Chi : MonoBehaviour // 장비 끌기와 놓기
         }
     }
 
+    void CancelPlacement() // 마우스와 키보드 취소
+    {
+        if(measuring && hand!=null) cancels++; // 실제로 잡은 장비만
+        EndDrag(); // 놓기와 분리
+    }
     void OnApplicationFocus(bool focused) // 창 전환 시 입력 정리
     {
         if (!focused && hand!=null) // 드래그 도중 포커스 이탈
@@ -101,7 +112,11 @@ public sealed partial class Chi : MonoBehaviour // 장비 끌기와 놓기
     {
         var mouse = Mouse.current; // 현재 마우스
         hovered = null; // 이전 설명 제거
-        if (mouse==null || mouse.rightButton.wasPressedThisFrame) // 마우스 연결 해제 또는 우클릭
+        if(mouse!=null && mouse.rightButton.wasPressedThisFrame) // 오른쪽 취소
+        {
+            CancelPlacement(); return; // 누락과 구분
+        }
+        if (mouse==null) // 마우스 연결 해제 또는 우클릭
         {
             EndDrag(); // 선택 취소
             return; // 같은 프레임의 놓기 무시

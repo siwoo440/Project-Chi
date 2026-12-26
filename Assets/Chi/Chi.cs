@@ -179,6 +179,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         {
             if(Keyboard.current?.escapeKey.wasPressedThisFrame==true) // 건너뛰기
             {
+                if(hand!=null){CancelPlacement();return;} // 드래그 중 먼저 취소
                 FinishPractice(); // 메인 메뉴
                 return; // 실습 입력 해제
             }
