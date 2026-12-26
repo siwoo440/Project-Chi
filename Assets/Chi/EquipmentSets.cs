@@ -52,7 +52,7 @@ public sealed partial class Chi : MonoBehaviour // 전투 세션 공유
             page.Label("benefit"+i,(on?"적용 중   ":count==3?"체력 조건 대기   ":"미완성   ")+benefits[i]); // 실제 적용 구분
             page["benefit"+i].text.color=on?new Color32(98,255,176,255):new Color32(234,193,121,255); // 활성 강조
         }
-        page.Label("setsText","장비 세트   "+active+" / 5"); // 전투 표시
+        page.Label("setsText","세트 "+active+"/5"); // 전투 표시
     }
     void CheckSets() // 세트 완성과 해제 회귀 검사
     {

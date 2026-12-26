@@ -350,7 +350,16 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         page.Bind(); // 같은 씬의 요소 다시 연결
         Check(page["castle0"].origin==originalCastle,"배경 기준 위치 보존"); // 이동 거리 누적 검사
         Refresh(); // 현재 시간에 맞게 배경 복원
-        yield return Shot("title"); // 최초 메뉴
+        yield return Shot("title"); // 기본 버튼과 비활성
+        var skin=page["start"].button.GetComponent<ForgeButton>(); // 하이라키 재질
+        var off=page["resume"].button.GetComponent<ForgeButton>(); // 저장 없는 상태
+        Check(skin.plate.sprite==skin.face && skin.face.border.x==16 && off.plate.sprite==off.disabled,"버튼 재질과 모서리"); // 스프라이트
+        var buttonInput=new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current); // 마우스
+        skin.OnPointerEnter(buttonInput); skin.OnPointerDown(buttonInput); yield return Ready(); // 누름
+        Check(skin.plate.rectTransform.anchoredPosition.y==-2,"눌림 표시"); // 좌표
+        yield return Shot("pressed"); // 누름 상태
+        skin.OnPointerUp(buttonInput); skin.OnPointerExit(buttonInput); yield return Ready(); // 놓기
+        Check(skin.plate.rectTransform.anchoredPosition==Vector2.zero,"버튼 복원"); // 복구 // 최초 메뉴
         Press("tierMenu","title"); yield return Shot("difficulty"); // 세 단계
         Press("levelPick2","title"); yield return Ready(); // 시련
         Check(nextDifficulty==2 && difficulty==0,"메뉴 선택과 현재 도전 분리"); // 적용 범위

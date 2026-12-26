@@ -52,6 +52,11 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
     }
     void Highlight(string button,string face,bool current) // 선택 표시
     {
+        if(button.StartsWith("tab")) // 분류 버튼은 금속 장식으로 표시
+        {
+            var skin=page[button].rect.GetComponent<ForgeButton>(); // 저장된 테마
+            if(skin!=null){skin.Mark(current);return;} // 선택을 색으로 구분
+        }
         page[button].image.color = current ? new Color32(255,214,107,255) : new Color32(150,106,84,255); // 테두리 강조
         page[face].image.color = current ? new Color32(122,58,31,255) : new Color32(54,38,57,255); // 선택한 칸만 밝게 표시
     }
