@@ -185,6 +185,13 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         Debug.Log("SCENE "+page.screen+" "+page.links.Length+" "+Screen.width+" "+Screen.height); // 실제 렌더링 확인
         yield return SaveScreen(page.GetComponentInParent<Canvas>(),title); // 현재 게임 화면 저장
     }
+    System.Collections.IEnumerator ExitProbe() // 전투와 화면 촬영 없이 종료 경고 검사
+    {
+        yield return new WaitForSecondsRealtime(1f); // 메뉴 표시까지 대기
+        Check(mode=="title" && page.screen=="title","메인 메뉴 도착"); // 첫 화면
+        Debug.Log("CHI_EXIT_OK pipeline="+(UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline?.name??"BuiltIn")); // 실제 렌더링 방식
+        Application.Quit(0); // 정상 종료
+    }
     internal static System.Collections.IEnumerator SaveScreen(Canvas canvas,string title) // 로고와 게임 공용 촬영
     {
         var captureFolder = System.IO.Path.Combine(Application.dataPath,"..","Screens"); // 빌드 전용 폴더
@@ -192,23 +199,35 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
         var lens = Camera.main; // 씬에 배치한 카메라
         var buffer = RenderTexture.GetTemporary(Width,Height,24,RenderTextureFormat.ARGB32); // 숨긴 창에서도 그릴 대상
         var previousBuffer = RenderTexture.active; // 기존 출력 보관
-        lens.targetTexture = buffer; // 카메라 출력 지정
-        canvas.renderMode = RenderMode.ScreenSpaceCamera; // 캡처 중 카메라로 출력
-        canvas.worldCamera = lens; // 현재 카메라 연결
-        canvas.planeDistance = 10; // 카메라와 화면 거리
-        yield return null; // 배치 준비
-        Canvas.ForceUpdateCanvases(); // 글자와 위치 갱신
-        lens.Render(); // 게임 카메라 촬영
-        RenderTexture.active = buffer; // 읽기 대상 선택
-        var photo = new Texture2D(Width,Height,TextureFormat.RGB24,false); // 캡처용 임시 그림
-        photo.ReadPixels(new Rect(0,0,Width,Height),0,0); // 실제 화면 읽기
-        photo.Apply(); // 사진 반영
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay; // 원래 화면 복구
-        lens.targetTexture = null; // 화면 연결 해제
-        RenderTexture.active = previousBuffer; // 기존 출력 복원
-        RenderTexture.ReleaseTemporary(buffer); // 임시 메모리 반환
-        System.IO.File.WriteAllBytes(System.IO.Path.Combine(captureFolder,title+".png"),photo.EncodeToPNG()); // 화면별 사진 저장
-        Destroy(photo); // 임시 그림 해제
+        var oldTarget=lens.targetTexture; var oldMode=canvas.renderMode; // 기존 출력과 렌더 방식
+        var oldCamera=canvas.worldCamera; float oldDistance=canvas.planeDistance; // 카메라 설정
+        Texture2D photo=null; // 생성된 경우만 반환
+        try // 도중에 실패해도 임시 자원 반환
+        {
+            lens.targetTexture = buffer; // 카메라 출력 지정
+            canvas.renderMode = RenderMode.ScreenSpaceCamera; // 캡처 중 카메라로 출력
+            canvas.worldCamera = lens; // 현재 카메라 연결
+            canvas.planeDistance = 10; // 카메라와 화면 거리
+            yield return null; // 배치 준비
+            Canvas.ForceUpdateCanvases(); // 글자와 위치 갱신
+            lens.Render(); // 게임 카메라 촬영
+            RenderTexture.active = buffer; // 읽기 대상 선택
+            photo = new Texture2D(Width,Height,TextureFormat.RGB24,false); // 캡처용 임시 그림
+            photo.ReadPixels(new Rect(0,0,Width,Height),0,0); // 실제 화면 읽기
+            photo.Apply(); // 사진 반영
+            System.IO.File.WriteAllBytes(System.IO.Path.Combine(captureFolder,title+".png"),photo.EncodeToPNG()); // 촬영 완료
+        }
+        finally // 게임 카메라와 캔버스 원상 복구
+        {
+            if(lens!=null) lens.targetTexture=oldTarget; // 연결 복원
+            if(canvas!=null) // 화면이 남아 있는 경우
+            {
+                canvas.worldCamera=oldCamera; canvas.planeDistance=oldDistance; // 원래 시점
+                canvas.renderMode=oldMode; // 화면 모드
+            }
+            RenderTexture.active=previousBuffer; RenderTexture.ReleaseTemporary(buffer); // 출력 메모리 반환
+            if(photo!=null) Destroy(photo); // 그림 해제
+        }
         Debug.Log("SHOT "+title); // 완료 기록
     }
     System.Collections.IEnumerator CheckBook() // 도감 필터와 수치 검사

@@ -7,7 +7,7 @@ using Rng = UnityEngine.Random; // 무작위 추첨
 
 public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 진행 관리
 {
-    static bool Testing => Array.IndexOf(Environment.GetCommandLineArgs(),"-chiTest")>=0 || Array.IndexOf(Environment.GetCommandLineArgs(),"-chiCapture")>=0; // 시험 실행 구분
+    static bool Testing => Array.IndexOf(Environment.GetCommandLineArgs(),"-chiTest")>=0 || Array.IndexOf(Environment.GetCommandLineArgs(),"-chiCapture")>=0 || Array.IndexOf(Environment.GetCommandLineArgs(),"-chiExit")>=0; // 시험 실행 구분
     static string Key(string key) // 저장 경로 분리
     {
         return Testing ? "test."+key : key; // 실제 기록 보호

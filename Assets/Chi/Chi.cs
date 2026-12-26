@@ -54,6 +54,12 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             }
             else Offer(); // 첫 선택
         }
+        if(Array.IndexOf(Environment.GetCommandLineArgs(),"-chiExit")>=0) // 촬영 없이 부트와 메뉴만 검사
+        {
+            Application.runInBackground=true; // 검증 창이 가려져도 진행
+            StartCoroutine(ExitProbe()); // 렌더러 종료 검사
+            return; // 다른 검사와 겹치지 않게 분리
+        }
         if (Array.IndexOf(Environment.GetCommandLineArgs(),"-chiCapture")>=0) // 문서 촬영 요청
         {
             StartCoroutine(Capture()); // 자동 캡처
@@ -63,6 +69,7 @@ public sealed partial class Chi : MonoBehaviour // 룰렛 대장간 화면과 �
             try // 통합 검증 실행
             {
                 Verify(); // 전투와 경제 검증
+                if(Array.IndexOf(Environment.GetCommandLineArgs(),"-chiQuick")>=0){Application.Quit(0); return;} // 회귀 검사만 실행
                 Walkthrough(false); // 기본 장비 검증
                 Walkthrough(true); // 사전 장비
                 Benchmarks(); // 장비 전략
